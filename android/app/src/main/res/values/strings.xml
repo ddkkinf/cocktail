@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Developer\'s Cocktail</string>
+    <string name="title_activity_main">Developer\'s Cocktail</string>
+    <string name="package_name">com.ddkkinf.cocktail</string>
+    <string name="custom_url_scheme">com.ddkkinf.cocktail</string>
+</resources>

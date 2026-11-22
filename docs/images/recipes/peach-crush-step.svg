@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="pcStepBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FFF1F2"/>
+      <stop offset="100%" stop-color="#FCE7F3"/>
+    </radialGradient>
+    <linearGradient id="pcLayer" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="45%" stop-color="#FB7185"/>
+      <stop offset="65%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#FEF08A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#pcStepBg)" rx="18"/>
+  <rect x="16" y="16" width="768" height="418" fill="none" stroke="#F9A8D4" stroke-width="2" stroke-dasharray="6 6" rx="14"/>
+
+  <g transform="translate(400, 248)">
+    <path d="M -70 -125 L -56 125 L 56 125 L 70 -125 Z" fill="url(#pcLayer)" stroke="#881337" stroke-width="3.5"/>
+    <!-- Cranberry Pouring Stream -->
+    <path d="M 35 -175 L 15 -95" stroke="#E11D48" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <rect x="40" y="36" width="335" height="46" rx="23" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2.5"/>
+  <text x="207" y="65" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="15" font-weight="800" fill="#B45309" text-anchor="middle">① 아래층: 피치트리 45ml + 레몬·시럽</text>
+
+  <rect x="425" y="370" width="335" height="46" rx="23" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.5"/>
+  <text x="592" y="399" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="15" font-weight="800" fill="#BE123C" text-anchor="middle">② 위층: 크랜베리 주스 플로팅 그라데이션</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="sbStepBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFE4E6"/>
+    </radialGradient>
+    <linearGradient id="sbStepLayer" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BE123C"/>
+      <stop offset="42%" stop-color="#F43F5E"/>
+      <stop offset="58%" stop-color="#FB923C"/>
+      <stop offset="100%" stop-color="#FACC15"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#sbStepBg)" rx="18"/>
+  <rect x="16" y="16" width="768" height="418" fill="none" stroke="#FDBA74" stroke-width="2" stroke-dasharray="6 6" rx="14"/>
+
+  <g transform="translate(400, 248)">
+    <path d="M -70 -125 L -56 125 L 56 125 L 70 -125 Z" fill="url(#sbStepLayer)" stroke="#9A3412" stroke-width="3.5"/>
+    <!-- Barspoon back floating technique -->
+    <line x1="-85" y1="-155" x2="10" y2="-105" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="14" cy="-103" rx="14" ry="7" fill="#64748B"/>
+    <path d="M 25 -175 L 14 -110" stroke="#BE123C" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <rect x="36" y="36" width="350" height="46" rx="23" fill="#FFFFFF" stroke="#F97316" stroke-width="2.5"/>
+  <text x="211" y="65" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="14.5" font-weight="800" fill="#C2410C" text-anchor="middle">① 1층: 보드카 + 피치트리 + 오렌지주스 스터</text>
+
+  <rect x="415" y="370" width="350" height="46" rx="23" fill="#FFFFFF" stroke="#BE123C" stroke-width="2.5"/>
+  <text x="590" y="399" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="14.5" font-weight="800" fill="#9F1239" text-anchor="middle">② 2층: 얼음 위로 크랜베리 주스 선셋 플로팅!</text>
+</svg>

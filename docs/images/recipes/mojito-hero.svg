@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="mjBg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#064E3B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <linearGradient id="mojitoLiq" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ECFDF5" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#A7F3D0" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#mjBg)" rx="18"/>
+  <circle cx="400" cy="220" r="190" fill="#10B981" opacity="0.14"/>
+  <rect x="20" y="20" width="760" height="410" fill="none" stroke="#047857" stroke-width="2" rx="14"/>
+
+  <ellipse cx="400" cy="390" rx="115" ry="14" fill="#041E17" opacity="0.75"/>
+
+  <!-- Mint Sprig Garnish on Top -->
+  <g transform="translate(370, 66)">
+    <path d="M 0 22 C -30 -5, -45 -32, -12 -38 C 8 -32, 12 -5, 0 22 Z" fill="#22C55E" stroke="#15803D" stroke-width="2.5"/>
+    <path d="M 10 22 C 38 -8, 52 -28, 24 -36 C 5 -28, 4 -5, 10 22 Z" fill="#16A34A" stroke="#14532D" stroke-width="2.5"/>
+    <path d="M 5 18 C -8 -18, 18 -46, 5 -52" fill="none" stroke="#BBF7D0" stroke-width="2"/>
+  </g>
+
+  <!-- Straw -->
+  <line x1="435" y1="38" x2="405" y2="350" stroke="#F43F5E" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Highball Glass -->
+  <path d="M 318 82 L 332 375 C 333 383 342 388 352 388 L 448 388 C 458 388 467 383 468 375 L 482 82 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#E2E8F0" stroke-width="3.5"/>
+
+  <!-- Mojito Liquid -->
+  <path d="M 322 106 L 334 362 L 466 362 L 478 106 Z" fill="url(#mojitoLiq)"/>
+
+  <!-- Crushed Ice & Suspended Mint Leaves & Lime Wedges -->
+  <g>
+    <path d="M 348 165 C 335 148, 358 135, 372 152 C 362 168, 355 170, 348 165 Z" fill="#15803D"/>
+    <path d="M 418 215 C 435 198, 452 212, 434 228 C 422 232, 415 224, 418 215 Z" fill="#16A34A"/>
+    <path d="M 356 268 C 340 252, 366 240, 382 258 Z" fill="#15803D"/>
+    <!-- Lime chunks at bottom -->
+    <path d="M 345 335 A 26 26 0 0 1 395 335 Z" fill="#16A34A" stroke="#14532D" stroke-width="2"/>
+    <path d="M 402 342 A 25 25 0 0 1 452 342 Z" fill="#22C55E" stroke="#14532D" stroke-width="2"/>
+  </g>
+
+  <!-- Crushed Ice Shards -->
+  <g fill="#FFFFFF" fill-opacity="0.45" stroke="#ECFDF5" stroke-width="1.2">
+    <polygon points="342,115 375,112 368,142 338,136"/>
+    <polygon points="392,118 428,114 422,145 388,139"/>
+    <polygon points="432,122 465,126 456,155 426,148"/>
+    <polygon points="350,182 385,176 378,208 345,202"/>
+    <polygon points="395,188 432,182 426,214 390,208"/>
+    <polygon points="348,238 386,234 380,265 344,258"/>
+  </g>
+
+  <path d="M 334 362 L 466 362 L 468 378 C 467 385 458 388 448 388 L 352 388 C 342 388 333 385 332 378 Z" fill="#E2E8F0" fill-opacity="0.45"/>
+
+  <rect x="44" y="42" width="235" height="44" rx="22" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
+  <text x="161" y="70" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="16" font-weight="800" fill="#A7F3D0" text-anchor="middle">🌿 CUBAN MOJITO</text>
+
+  <rect x="500" y="318" width="258" height="44" rx="22" fill="#064E3B" stroke="#10B981" stroke-width="2"/>
+  <text x="629" y="346" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#ECFDF5" text-anchor="middle">생민트 + 생라임 + 화이트 럼 + 탄산</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="cvBg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#451A03"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <linearGradient id="cvLiq" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#D97706" stop-opacity="0.94"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#cvBg)" rx="18"/>
+  <circle cx="400" cy="200" r="180" fill="#F59E0B" opacity="0.16"/>
+  <rect x="20" y="20" width="760" height="410" fill="none" stroke="#D97706" stroke-width="2" rx="14"/>
+  <ellipse cx="400" cy="392" rx="110" ry="14" fill="#090D16" opacity="0.75"/>
+
+  <polygon points="270,125 530,125 400,255" fill="#FFFFFF" fill-opacity="0.15" stroke="#FEF3C7" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="292,145 508,145 400,248" fill="url(#cvLiq)"/>
+  <line x1="400" y1="252" x2="400" y2="382" stroke="#FEF3C7" stroke-width="8" stroke-linecap="round"/>
+  <line x1="335" y1="386" x2="465" y2="386" stroke="#FEF3C7" stroke-width="8" stroke-linecap="round"/>
+
+  <rect x="44" y="42" width="275" height="44" rx="22" fill="#451A03" stroke="#F59E0B" stroke-width="2"/>
+  <text x="181" y="70" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="16" font-weight="800" fill="#FEF3C7" text-anchor="middle">🍏 CALVADOS APPLE CART</text>
+  <rect x="480" y="318" width="278" height="44" rx="22" fill="#451A03" stroke="#FB923C" stroke-width="2"/>
+  <text x="619" y="346" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#FFEDD5" text-anchor="middle">깔바도스 45 + 코인트로 20 + 레몬 20</text>
+</svg>

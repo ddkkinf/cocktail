@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="sbBg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#4C0519"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <linearGradient id="sunsetGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#BE123C" stop-opacity="0.95"/>
+      <stop offset="40%" stop-color="#F43F5E" stop-opacity="0.9"/>
+      <stop offset="68%" stop-color="#FB923C" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#FACC15" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#sbBg)" rx="18"/>
+  <circle cx="400" cy="210" r="195" fill="#FB923C" opacity="0.15"/>
+  <rect x="20" y="20" width="760" height="410" fill="none" stroke="#9F1239" stroke-width="2" rx="14"/>
+
+  <ellipse cx="400" cy="390" rx="115" ry="14" fill="#090D16" opacity="0.75"/>
+
+  <!-- Orange Wheel & Cherry Garnish -->
+  <circle cx="332" cy="84" r="36" fill="#F97316" stroke="#C2410C" stroke-width="3"/>
+  <circle cx="332" cy="84" r="28" fill="#FDBA74"/>
+  <circle cx="445" cy="76" r="14" fill="#E11D48" stroke="#881337" stroke-width="2.5"/>
+
+  <!-- Highball / Hurricane Glass -->
+  <path d="M 316 84 L 332 375 C 333 383 342 388 352 388 L 448 388 C 458 388 467 383 468 375 L 484 84 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FED7AA" stroke-width="3.5"/>
+
+  <!-- Sunset Two-Tone Gradient Fill (Red Cranberry Top -> Golden Orange Bottom) -->
+  <path d="M 320 106 L 334 362 L 466 362 L 480 106 Z" fill="url(#sunsetGrad)"/>
+
+  <!-- Ice Cubes -->
+  <g fill="#FFFFFF" fill-opacity="0.32" stroke="#FEF3C7" stroke-width="1.6">
+    <rect x="342" y="118" width="52" height="48" rx="8" transform="rotate(-7 368 142)"/>
+    <rect x="402" y="132" width="52" height="48" rx="8" transform="rotate(10 428 156)"/>
+    <rect x="348" y="198" width="54" height="50" rx="8" transform="rotate(5 375 223)"/>
+    <rect x="398" y="224" width="52" height="48" rx="8" transform="rotate(-9 424 248)"/>
+    <rect x="352" y="286" width="56" height="50" rx="8" transform="rotate(-4 380 311)"/>
+  </g>
+
+  <path d="M 334 362 L 466 362 L 468 378 C 467 385 458 388 448 388 L 352 388 C 342 388 333 385 332 378 Z" fill="#FED7AA" fill-opacity="0.45"/>
+
+  <rect x="44" y="42" width="250" height="44" rx="22" fill="#4C0519" stroke="#FB923C" stroke-width="2"/>
+  <text x="169" y="70" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="16" font-weight="800" fill="#FFEDD5" text-anchor="middle">🏖️ SEX ON THE BEACH</text>
+
+  <rect x="472" y="318" width="288" height="44" rx="22" fill="#4C0519" stroke="#F43F5E" stroke-width="2"/>
+  <text x="616" y="346" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="14.5" font-weight="700" fill="#FFE4E6" text-anchor="middle">보드카 + 피치트리 + 오렌지 + 크랜베리</text>
+</svg>

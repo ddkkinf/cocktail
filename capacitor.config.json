@@ -1,0 +1,15 @@
+{
+  "appId": "com.ddkkinf.cocktail",
+  "appName": "개발자의칵테일",
+  "webDir": "docs",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "disable",
+      "style": "LIGHT",
+      "hidden": false
+    }
+  }
+}

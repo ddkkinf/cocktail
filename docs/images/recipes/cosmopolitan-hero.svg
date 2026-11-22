@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="cmBg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#500724"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <linearGradient id="cmLiq" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FB7185" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#E11D48" stop-opacity="0.94"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#cmBg)" rx="18"/>
+  <circle cx="400" cy="200" r="180" fill="#F43F5E" opacity="0.16"/>
+  <rect x="20" y="20" width="760" height="410" fill="none" stroke="#E11D48" stroke-width="2" rx="14"/>
+  <ellipse cx="400" cy="392" rx="110" ry="14" fill="#090D16" opacity="0.75"/>
+
+  <polygon points="270,125 530,125 400,255" fill="#FFFFFF" fill-opacity="0.15" stroke="#FFE4E6" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="292,145 508,145 400,248" fill="url(#cmLiq)"/>
+  <line x1="400" y1="252" x2="400" y2="382" stroke="#FFE4E6" stroke-width="8" stroke-linecap="round"/>
+  <line x1="335" y1="386" x2="465" y2="386" stroke="#FFE4E6" stroke-width="8" stroke-linecap="round"/>
+
+  <path d="M 480 116 C 500 94, 528 106, 514 134" fill="none" stroke="#FB923C" stroke-width="7" stroke-linecap="round"/>
+
+  <rect x="44" y="42" width="245" height="44" rx="22" fill="#500724" stroke="#FB7185" stroke-width="2"/>
+  <text x="166" y="70" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="16" font-weight="800" fill="#FFE4E6" text-anchor="middle">🍸 COSMOPOLITAN</text>
+  <rect x="468" y="318" width="290" height="44" rx="22" fill="#500724" stroke="#F43F5E" stroke-width="2"/>
+  <text x="613" y="346" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="14.5" font-weight="700" fill="#FFE4E6" text-anchor="middle">보드카 45 + 코인트로 15 + 라임 15 + 크랜베리 30</text>
+</svg>

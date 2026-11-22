@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="pcBg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#3B0764"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <linearGradient id="peachCrushGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.92"/>
+      <stop offset="48%" stop-color="#FB7185" stop-opacity="0.86"/>
+      <stop offset="82%" stop-color="#FDBA74" stop-opacity="0.84"/>
+      <stop offset="100%" stop-color="#FEF08A" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#pcBg)" rx="18"/>
+  <circle cx="400" cy="215" r="190" fill="#F43F5E" opacity="0.15"/>
+  <rect x="20" y="20" width="760" height="410" fill="none" stroke="#831843" stroke-width="2" rx="14"/>
+
+  <ellipse cx="400" cy="390" rx="115" ry="14" fill="#090D16" opacity="0.75"/>
+
+  <!-- Lemon Wheel & Cherry Garnish -->
+  <circle cx="340" cy="86" r="34" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>
+  <circle cx="340" cy="86" r="26" fill="#FEF08A"/>
+  <circle cx="438" cy="76" r="14" fill="#E11D48" stroke="#881337" stroke-width="2.5"/>
+  <path d="M 438 62 Q 452 38 472 34" fill="none" stroke="#881337" stroke-width="2.5"/>
+
+  <!-- Goblet / Hurricane Style Tall Glass -->
+  <path d="M 316 84 L 332 375 C 333 383 342 388 352 388 L 448 388 C 458 388 467 383 468 375 L 484 84 Z" fill="#FFFFFF" fill-opacity="0.14" stroke="#FBCFE8" stroke-width="3.5"/>
+
+  <!-- Ruby Pink to Golden Peach Gradient Fill -->
+  <path d="M 320 106 L 334 362 L 466 362 L 480 106 Z" fill="url(#peachCrushGrad)"/>
+
+  <!-- Crushed Ice Shards -->
+  <g fill="#FFFFFF" fill-opacity="0.38" stroke="#FFE4E6" stroke-width="1.4">
+    <polygon points="338,118 376,114 370,146 334,140"/>
+    <polygon points="392,120 430,115 424,148 386,142"/>
+    <polygon points="434,124 468,120 462,152 430,146"/>
+    <polygon points="348,176 388,170 380,204 344,198"/>
+    <polygon points="402,184 442,178 434,210 398,204"/>
+    <polygon points="354,242 396,236 390,268 350,262"/>
+    <polygon points="404,256 446,250 438,282 400,276"/>
+  </g>
+
+  <path d="M 334 362 L 466 362 L 468 378 C 467 385 458 388 448 388 L 352 388 C 342 388 333 385 332 378 Z" fill="#FBCFE8" fill-opacity="0.45"/>
+
+  <rect x="44" y="42" width="235" height="44" rx="22" fill="#3B0764" stroke="#FB7185" stroke-width="2"/>
+  <text x="161" y="70" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="16" font-weight="800" fill="#FFE4E6" text-anchor="middle">🍑 PEACH CRUSH</text>
+
+  <rect x="488" y="318" width="272" height="44" rx="22" fill="#3B0764" stroke="#FDBA74" stroke-width="2"/>
+  <text x="624" y="346" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#FFEDD5" text-anchor="middle">피치트리 + 스윗앤사워 + 크랜베리</text>
+</svg>

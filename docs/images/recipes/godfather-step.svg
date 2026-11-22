@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="gfStepBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#F5EFE6"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#gfStepBg)" rx="18"/>
+  <rect x="16" y="16" width="768" height="418" fill="none" stroke="#D6C7B2" stroke-width="2" stroke-dasharray="6 6" rx="14"/>
+
+  <!-- Rocks Glass Center -->
+  <g transform="translate(400, 255)">
+    <path d="M -115 -95 L -98 105 L 98 105 L 115 -95 Z" fill="#D97706" fill-opacity="0.78" stroke="#451A03" stroke-width="4"/>
+    <circle cx="0" cy="12" r="64" fill="#FFFFFF" fill-opacity="0.55" stroke="#FEF3C7" stroke-width="3"/>
+    <!-- Barspoon Stirring Motion -->
+    <line x1="45" y1="-175" x2="12" y2="75" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+    <!-- Circular Stir Arrows -->
+    <path d="M -75 -35 C -40 -65, 40 -65, 75 -35" fill="none" stroke="#B45309" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M 65 -48 L 78 -33 L 58 -28" fill="none" stroke="#B45309" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <rect x="45" y="38" width="310" height="46" rx="23" fill="#FFFFFF" stroke="#D97706" stroke-width="2.5"/>
+  <text x="200" y="67" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="15.5" font-weight="800" fill="#92400E" text-anchor="middle">① 위스키 45ml : 아마레또 15ml (3:1)</text>
+
+  <rect x="435" y="370" width="325" height="46" rx="23" fill="#FEF3C7" stroke="#B45309" stroke-width="2.5"/>
+  <text x="597" y="399" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="15.5" font-weight="800" fill="#78350F" text-anchor="middle">② 큰 얼음과 15~20초 스터해 알코올 안정화</text>
+</svg>

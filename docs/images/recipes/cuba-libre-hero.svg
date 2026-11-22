@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="clBg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#2A1215"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <linearGradient id="colaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7C2D12" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#3B0764" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#1C0905" stop-opacity="0.96"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#clBg)" rx="18"/>
+  <circle cx="400" cy="220" r="185" fill="#EF4444" opacity="0.1"/>
+  <rect x="20" y="20" width="760" height="410" fill="none" stroke="#334155" stroke-width="2" rx="14"/>
+
+  <ellipse cx="400" cy="390" rx="115" ry="14" fill="#090D16" opacity="0.75"/>
+
+  <!-- Fresh Green Lime Wedge on Rim -->
+  <g transform="translate(462, 78) rotate(20)">
+    <path d="M -46 0 A 46 46 0 0 1 46 0 Z" fill="#16A34A" stroke="#14532D" stroke-width="3"/>
+    <path d="M -36 -2 A 36 36 0 0 1 36 -2 Z" fill="#BBF7D0"/>
+    <line x1="0" y1="-2" x2="-22" y2="-24" stroke="#22C55E" stroke-width="2"/>
+    <line x1="0" y1="-2" x2="0" y2="-34" stroke="#22C55E" stroke-width="2"/>
+    <line x1="0" y1="-2" x2="22" y2="-24" stroke="#22C55E" stroke-width="2"/>
+  </g>
+
+  <!-- Highball Glass -->
+  <path d="M 318 82 L 332 375 C 333 383 342 388 352 388 L 448 388 C 458 388 467 383 468 375 L 482 82 Z" fill="#FFFFFF" fill-opacity="0.1" stroke="#E2E8F0" stroke-width="3.5"/>
+
+  <!-- Dark Cola & Rum Liquid -->
+  <path d="M 322 110 L 334 362 L 466 362 L 478 110 Z" fill="url(#colaGrad)"/>
+
+  <!-- Submerged Squeezed Lime Wedge Inside Glass -->
+  <g transform="translate(382, 225) rotate(-25)">
+    <path d="M -28 0 A 28 28 0 0 1 28 0 Z" fill="#22C55E" stroke="#14532D" stroke-width="2"/>
+    <path d="M -21 -2 A 21 21 0 0 1 21 -2 Z" fill="#DCFCE7" opacity="0.85"/>
+  </g>
+
+  <!-- Ice Cubes -->
+  <g fill="#FFFFFF" fill-opacity="0.26" stroke="#FED7AA" stroke-width="1.6">
+    <rect x="342" y="120" width="52" height="48" rx="8" transform="rotate(-8 368 144)"/>
+    <rect x="404" y="138" width="52" height="48" rx="8" transform="rotate(12 430 162)"/>
+    <rect x="398" y="238" width="54" height="50" rx="8" transform="rotate(-10 425 263)"/>
+    <rect x="346" y="286" width="56" height="50" rx="8" transform="rotate(6 374 311)"/>
+  </g>
+
+  <!-- Cola Fizz Bubbles -->
+  <g fill="#FDE68A" opacity="0.8">
+    <circle cx="358" cy="340" r="3"/><circle cx="422" cy="328" r="3.5"/><circle cx="370" cy="272" r="2.8"/>
+    <circle cx="436" cy="210" r="3.2"/><circle cx="364" cy="182" r="3"/><circle cx="408" cy="116" r="3.5"/>
+  </g>
+
+  <path d="M 334 362 L 466 362 L 468 378 C 467 385 458 388 448 388 L 352 388 C 342 388 333 385 332 378 Z" fill="#E2E8F0" fill-opacity="0.4"/>
+
+  <rect x="44" y="42" width="235" height="44" rx="22" fill="#1E293B" stroke="#22C55E" stroke-width="2"/>
+  <text x="161" y="70" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="16" font-weight="800" fill="#86EFAC" text-anchor="middle">🍋‍🟩 CUBA LIBRE</text>
+
+  <rect x="505" y="318" width="252" height="44" rx="22" fill="#1E293B" stroke="#F97316" stroke-width="2"/>
+  <text x="631" y="346" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#FFEDD5" text-anchor="middle">화이트 럼 + 생라임즙 + 차가운 콜라</text>
+</svg>
