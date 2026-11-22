@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Offline-bundled Marked.js & Bundled Recipes -->
     <script src="./vendor/marked.min.js"></script>
-    <script src="./bundled-recipes.js?v=mwri15cx"></script>
+    <script src="./bundled-recipes.js?v=mwrj74ts"></script>
     <style>
         :root {
             --primary: #E63946;
@@ -2950,7 +2950,7 @@
         <div class="view-topbar">
             <div class="view-topbar-left">
                 <button class="back-home-btn" onclick="navigateToTab('home')">← 홈</button>
-                <h2>⚙️ 입맛 & 앱 설정</h2>
+                <h2>⚙️ 알코올 도수 & 홈바 설정</h2>
             </div>
         </div>
         <div id="settings-view-body" class="settings-container"></div>
@@ -5389,12 +5389,18 @@
         if (activeRecipeId && modal.classList.contains('active')) {
             const recipe = allRecipes.find(r => r.id === activeRecipeId);
             if (recipe) {
-                updateServingPortion(currentServings);
+                updateServingPortion(1);
             }
         }
+        document.querySelectorAll('#modal-strength-slider').forEach(sl => {
+            if (!fromSlider) sl.value = Math.round(clamped * 100);
+        });
+        document.querySelectorAll('#modal-strength-readout').forEach(ro => {
+            ro.textContent = `${Math.round(clamped * 100)}%`;
+        });
 
         if (!fromSlider) {
-            showToast(`🍸 알코올 기주 비율이 ${Math.round(clamped * 100)}%로 적용되었습니다!`);
+            showToast(`🍸 알코올 도수(기주 비율)가 ${Math.round(clamped * 100)}%로 적용되었습니다!`);
         }
     }
 
@@ -5402,18 +5408,22 @@
         const pct = Math.round(ratio * 100);
         const exHighball = formatAmountByUnitPreference(scaleAmountText('45ml (1.5oz · 소주잔 9부)', ratio)).fullAmt;
         const exPeach = formatAmountByUnitPreference(scaleAmountText('30ml (1oz · 소주잔 2/3잔)', ratio)).fullAmt;
-        return `📌 <strong>적용 예시 (${pct}%):</strong> 하이볼 위스키 → <strong>${exHighball}</strong> · 우우 보드카 → <strong>${exPeach}</strong>`;
+        const exLong = formatAmountByUnitPreference(scaleAmountText('15ml (0.5oz · 소주잔 1/3잔)', ratio)).fullAmt;
+        return `📌 <strong>현재 도수 (${pct}%) 기주 계량 예시:</strong><br>• 기본 45ml 기주(하이볼·진토닉·마가리타) → <strong>${exHighball}</strong><br>• 기본 30ml 기주(카미카제·우우) → <strong>${exPeach}</strong><br>• 기본 15ml 기주(롱아일랜드·아마레또) → <strong>${exLong}</strong>`;
     }
 
     function buildUnitPreferencePreviewText(pref = appSettings.unitPreference) {
         const jiggerSizes = getJiggerSizesLabel(appSettings.jiggerStandard);
+        const ex45 = formatAmountByUnitPreference('45ml (1.5oz · 소주잔 9부)', pref).primaryAmt;
+        const ex30 = formatAmountByUnitPreference('30ml (1oz · 소주잔 2/3잔)', pref).primaryAmt;
+        const ex15 = formatAmountByUnitPreference('15ml (0.5oz · 1큰술)', pref).primaryAmt;
         if (pref === 'jigger') {
-            return `📌 <strong>현재 표시 방식 (⏳ 지거 [${jiggerSizes}] 계량 우선):</strong> 재료 카드에 <strong>지거 45ml 1회</strong> · <strong>지거 30ml 1회</strong> · <strong>지거 15ml 1회</strong>가 먼저 표시되고, 큰 용량 믹서도 지거 횟수와 ml를 함께 안내합니다.`;
+            return `📌 <strong>현재 표시 방식 (⏳ 지거 [${jiggerSizes}] 계량 우선):</strong><br>• 45ml → <strong>${ex45}</strong> / 30ml → <strong>${ex30}</strong> / 15ml → <strong>${ex15}</strong>로 지거 횟수가 먼저 표시됩니다.`;
         }
         if (pref === 'metric') {
-            return `📌 <strong>현재 표시 방식 (🥃 ml · 소주잔 우선):</strong> 재료 카드에 <strong>45ml</strong> · <strong>150ml</strong>가 먼저 표시되고, 제조 순서에서도 <strong>45ml (지거 45ml 1회 · 소주잔 9부)</strong> 순서로 안내됩니다.`;
+            return `📌 <strong>현재 표시 방식 (🥃 ml · 소주잔 우선):</strong><br>• 재료 카드에 <strong>45ml</strong> · <strong>30ml</strong> · <strong>15ml</strong>가 먼저 표시되고, 상세 정보(i)에 지거·소주잔 환산이 함께 표시됩니다.`;
         }
-        return `📌 <strong>현재 표시 방식 (🍸 oz · 바스푼 우선):</strong> 재료 카드에 <strong>1.5oz · 소주잔 9부</strong>가 먼저 표시되고, 제조 순서에서도 <strong>1.5oz · 소주잔 9부 (45ml)</strong> 순서로 안내됩니다.`;
+        return `📌 <strong>현재 표시 방식 (🍸 oz · 바스푼 우선):</strong><br>• 재료 카드에 <strong>1.5oz · 소주잔 9부</strong>가 먼저 표시되고, 제조 순서에서도 <strong>1.5oz (45ml)</strong> 순서로 안내됩니다.`;
     }
 
     function setJiggerStandard(std, silent = false) {
@@ -5512,65 +5522,45 @@
         if (!container) return;
         const pct = Math.round(appSettings.gochujangRatio * 100);
         const presets = [
-            { val: 0.5, label: '50% (순한 저도수 · 가볍게 한 잔)' },
+            { val: 0.5, label: '50% (순한 저도수 · 기주 절반)' },
             { val: 0.75, label: '75% (마일드 · 술맛 은은하게)' },
             { val: 1.0, label: '100% (바 표준 황금 비율)' },
             { val: 1.25, label: '125% (진한 타격감 · 도수 업)' }
         ];
+        const jiggerPresets = [
+            { std: '15_30_45', title: '⏳ 15 · 30 · 45ml 지거 (기본 표준)', desc: '15ml · 30ml · 45ml 눈금을 모두 사용하여 가장 직관적으로 계량' },
+            { std: '30_45', title: '⏳ 30 / 45ml 양면 지거', desc: '30ml와 45ml 위주로 계량 (15ml는 30ml의 반 잔으로 표시)' },
+            { std: '15_30', title: '⏳ 15 / 30ml 양면 지거', desc: '15ml와 30ml로 조합 계량 (45ml는 30ml 1회 + 15ml 1회로 표시)' }
+        ];
+        const unitPresets = [
+            { pref: 'jigger', title: `⏳ 지거 (${getJiggerSizesLabel()}) 횟수 우선 표시`, desc: '예: 지거 45ml 1회, 지거 30ml 1회, 지거 15ml 1회' },
+            { pref: 'metric', title: '🥃 ml / 소주잔 용량 우선 표시', desc: '예: 45ml (지거 45ml 1회 · 소주잔 9부)' },
+            { pref: 'spoon', title: '🍸 oz(온스) · 바스푼 우선 표시', desc: '예: 1.5oz · 소주잔 9부 (45ml)' }
+        ];
 
         container.innerHTML = `
+            <!-- CARD 1: ALCOHOL STRENGTH (알코올 도수 설정) -->
             <div class="settings-card">
-                <div class="settings-card-title">🍸 선호 계량 단위 & 알코올 도수(기주 비율) 설정</div>
+                <div class="settings-card-title">🍸 알코올 도수 (기주 투입 비율) 설정</div>
                 <p class="settings-card-desc">
-                    홈바에서 편한 <strong>계량 단위(ml·소주잔 vs oz·바스푼)</strong>와 선호하는 <strong>알코올 기주(위스키·럼·보드카·리큐르) 투입 비율</strong>을 설정하면 모든 칵테일의 재료 목록과 제조 순서에 즉시 반영됩니다.
+                    오늘 마실 칵테일의 <strong>알코올 도수(위스키·럼·보드카·진·데킬라·깔바도스·리큐르 투입량)</strong>를 조절합니다. 변경 즉시 모든 레시피의 재료와 제조 순서에 반영됩니다.
                 </p>
 
-                <div class="unit-settings-box">
-                    <div style="font-size:0.86rem; font-weight:800; color:#1E3A8A; margin-bottom:0.55rem;">
-                        📏 계량 도구 & 단위 표시 우선순위 선택
-                    </div>
-                    <div class="unit-preset-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-                        <button class="unit-preset-btn ${appSettings.unitPreference === 'jigger' ? 'active' : ''}" data-unit-pref="jigger" onclick="setUnitPreference('jigger')">
-                            ⏳ 지거 (${getJiggerSizesLabel()}) 우선
-                        </button>
-                        <button class="unit-preset-btn ${appSettings.unitPreference === 'metric' ? 'active' : ''}" data-unit-pref="metric" onclick="setUnitPreference('metric')">
-                            🥃 ml / 소주잔 우선
-                        </button>
-                        <button class="unit-preset-btn ${appSettings.unitPreference === 'spoon' ? 'active' : ''}" data-unit-pref="spoon" onclick="setUnitPreference('spoon')">
-                            🍸 oz(온스) · 바스푼
-                        </button>
-                    </div>
-                    <div style="font-size:0.81rem; font-weight:800; color:#1E3A8A; margin: 0.65rem 0 0.45rem;">
-                        ⏳ 내 홈바 지거(Jigger) 규격 선택
-                    </div>
-                    <div class="unit-preset-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
-                        <button class="unit-preset-btn ${appSettings.jiggerStandard === '15_30_45' ? 'active' : ''}" data-jigger-std="15_30_45" onclick="setJiggerStandard('15_30_45')">
-                            15 · 30 · 45ml (표준)
-                        </button>
-                        <button class="unit-preset-btn ${appSettings.jiggerStandard === '30_45' ? 'active' : ''}" data-jigger-std="30_45" onclick="setJiggerStandard('30_45')">
-                            30 / 45ml 양면 지거
-                        </button>
-                        <button class="unit-preset-btn ${appSettings.jiggerStandard === '15_30' ? 'active' : ''}" data-jigger-std="15_30" onclick="setJiggerStandard('15_30')">
-                            15 / 30ml 양면 지거
-                        </button>
-                    </div>
-                    <div id="settings-unit-preview" class="unit-preview-note">
-                        ${buildUnitPreferencePreviewText(appSettings.unitPreference)}
-                    </div>
-                </div>
-
                 <div class="gochujang-settings-box">
-                    <div class="gochujang-preset-grid">
+                    <div style="font-size:0.86rem; font-weight:800; color:#991B1B; margin-bottom:0.6rem; display:flex; align-items:center; justify-content:space-between;">
+                        <span>🔥 원터치 도수 프리셋 선택</span>
+                        <span id="settings-gochujang-readout" class="gochujang-pct-readout">현재 ${pct}%</span>
+                    </div>
+                    <div class="gochujang-preset-grid" style="display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:0.5rem;">
                         ${presets.map(p => `
                             <button class="gochujang-preset-btn ${Math.abs(appSettings.gochujangRatio - p.val) < 0.01 ? 'active' : ''}" data-gochujang-preset="${p.val}" onclick="setGochujangRatio(${p.val}, false)">
                                 ${p.label}
                             </button>
                         `).join('')}
                     </div>
-                    <div class="gochujang-slider-row">
-                        <span style="font-size:0.8rem; font-weight:700; color:#7F1D1D;">세밀 조절</span>
+                    <div class="gochujang-slider-row" style="margin-top:0.75rem;">
+                        <span style="font-size:0.82rem; font-weight:800; color:#7F1D1D;">세밀 조절 (30%~130%)</span>
                         <input id="settings-gochujang-slider" type="range" min="30" max="130" step="5" value="${pct}" oninput="setGochujangRatio(this.value / 100, true)" onchange="showToast('🍸 알코올 도수(기주 비율)가 ' + this.value + '%로 저장되었습니다!')">
-                        <span id="settings-gochujang-readout" class="gochujang-pct-readout">${pct}%</span>
                     </div>
                     <div id="settings-gochujang-preview" class="gochujang-preview-note">
                         ${buildGochujangPreviewText(appSettings.gochujangRatio)}
@@ -5578,14 +5568,53 @@
                 </div>
             </div>
 
+            <!-- CARD 2: JIGGER STANDARD & UNIT PREFERENCE (지거 규격 & 계량 단위 설정) -->
+            <div class="settings-card">
+                <div class="settings-card-title">⏳ 지거(15·30·45ml) 규격 & 계량 단위 설정</div>
+                <p class="settings-card-desc">
+                    사용하시는 <strong>지거(Jigger) 눈금 규격</strong>과 레시피에서 가장 먼저 보여줄 <strong>계량 단위</strong>를 선택하세요.
+                </p>
+
+                <div class="unit-settings-box">
+                    <div style="font-size:0.86rem; font-weight:800; color:#1E3A8A; margin-bottom:0.55rem;">
+                        1️⃣ 내 홈바 지거(Jigger) 눈금 규격 선택
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:0.45rem; margin-bottom:0.9rem;">
+                        ${jiggerPresets.map(jp => `
+                            <button class="unit-preset-btn ${appSettings.jiggerStandard === jp.std ? 'active' : ''}" data-jigger-std="${jp.std}" onclick="setJiggerStandard('${jp.std}')" style="text-align:left; padding:0.65rem 0.85rem; display:flex; flex-direction:column; gap:0.15rem;">
+                                <span style="font-size:0.88rem; font-weight:800;">${jp.title}</span>
+                                <span style="font-size:0.76rem; font-weight:600; opacity:0.85;">${jp.desc}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div style="font-size:0.86rem; font-weight:800; color:#1E3A8A; margin-bottom:0.55rem;">
+                        2️⃣ 레시피 계량 단위 표시 우선순위
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:0.45rem; margin-bottom:0.75rem;">
+                        ${unitPresets.map(up => `
+                            <button class="unit-preset-btn ${appSettings.unitPreference === up.pref ? 'active' : ''}" data-unit-pref="${up.pref}" onclick="setUnitPreference('${up.pref}')" style="text-align:left; padding:0.65rem 0.85rem; display:flex; flex-direction:column; gap:0.15rem;">
+                                <span style="font-size:0.88rem; font-weight:800;">${up.title}</span>
+                                <span style="font-size:0.76rem; font-weight:600; opacity:0.85;">${up.desc}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div id="settings-unit-preview" class="unit-preview-note">
+                        ${buildUnitPreferencePreviewText(appSettings.unitPreference)}
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3: BAR TIMER & SCREEN WAKELOCK -->
             <div class="settings-card">
                 <div class="settings-card-title">🧊 홈바 제조 화면 & 칠링·스터 타이머 설정</div>
-                <p class="settings-card-desc">요리하는 동안 손에 물이나 양념이 묻어도 편하게 볼 수 있도록 조리 환경을 설정합니다.</p>
+                <p class="settings-card-desc">칵테일을 만드는 동안 손에 얼음물이나 시럽이 묻어도 편하게 볼 수 있도록 홈바 환경을 설정합니다.</p>
 
                 <div class="settings-row">
                     <div class="settings-row-info">
                         <h4>🔆 레시피 열 때 화면 켜짐 유지 자동 ON</h4>
-                        <p>레시피 상세 화면에 들어가면 자동으로 화면 꺼짐 방지(WakeLock)를 켭니다.</p>
+                        <p>칵테일 상세 화면에 들어가면 자동으로 화면 꺼짐 방지(WakeLock)를 켭니다.</p>
                     </div>
                     <label class="toggle-switch">
                         <input type="checkbox" ${appSettings.autoWakeLockOnCook ? 'checked' : ''} onchange="toggleAppSetting('autoWakeLockOnCook', this.checked)">
@@ -5595,8 +5624,8 @@
 
                 <div class="settings-row">
                     <div class="settings-row-info">
-                        <h4>🔔 타이머 완료 알람음 (무음·진동 무관)</h4>
-                        <p>휴대폰이 무음·진동·미디어 음소거 모드여도 안드로이드 알람 전용 채널(STREAM_ALARM)로 소리가 울립니다.</p>
+                        <h4>🔔 바 타이머 완료 알람음 (무음·진동 무관)</h4>
+                        <p>휴대폰이 무음·진동 모드여도 안드로이드 알람 전용 채널(STREAM_ALARM)로 소리가 울립니다.</p>
                     </div>
                     <label class="toggle-switch">
                         <input type="checkbox" ${appSettings.timerSoundEnabled ? 'checked' : ''} onchange="toggleAppSetting('timerSoundEnabled', this.checked)">
@@ -5606,8 +5635,8 @@
 
                 <div class="settings-row">
                     <div class="settings-row-info">
-                        <h4>📳 타이머 완료 진동 알림</h4>
-                        <p>조리 타이머 종료 시 기기 진동으로 함께 알려줍니다.</p>
+                        <h4>📳 바 타이머 완료 진동 알림</h4>
+                        <p>칠링·스터·쉐이킹 타이머 종료 시 기기 진동으로 함께 알려줍니다.</p>
                     </div>
                     <label class="toggle-switch">
                         <input type="checkbox" ${appSettings.timerVibrateEnabled ? 'checked' : ''} onchange="toggleAppSetting('timerVibrateEnabled', this.checked)">
@@ -5622,18 +5651,19 @@
                 </div>
             </div>
 
+            <!-- CARD 4: SYNC & DATA -->
             <div class="settings-card">
                 <div class="settings-card-title">☁️ 웹 동기화 & 데이터 관리</div>
                 <p class="settings-card-desc">
-                    앱 기동 시 웹의 변경된 레시피를 자동으로 가져오며, 오프라인일 때는 기기에 저장된 로컬 보관본을 표시합니다.
+                    앱 기동 시 웹의 변경된 칵테일 레시피를 자동으로 가져오며, 오프라인일 때는 기기에 저장된 로컬 보관본을 표시합니다.
                 </p>
 
                 <div class="settings-btn-row">
                     <button class="settings-action-btn primary" onclick="syncRecipesFromGitHub(true)">
                         🔄 지금 웹 최신 레시피 동기화
                     </button>
-                    <button class="settings-action-btn" onclick="configureGitHubToken(null); renderSettingsView();">
-                        🔑 ${getGitHubToken() ? 'GitHub 토큰 연동됨 (변경)' : 'GitHub 원본 저장 토큰 설정'}
+                    <button class="settings-action-btn" onclick="applyUserCurrentBarPreset()">
+                        🏠 내 홈바 보유 재료 17종 기본 복원
                     </button>
                     <button class="settings-action-btn" onclick="clearRecentViewHistory()">
                         🕘 조회 · 많이 본 기록 초기화
@@ -5966,25 +5996,29 @@
         const outer = m[1].trim();
         const inner = m[2].trim();
 
-        // Check if outer is ml ("45ml", "15ml", "120-135ml")
+        // Check if outer is ml ("45ml", "15ml", "120-135ml", or scaled "33.5ml", "56.5ml")
         const jiggerTxt = formatMlOuterToJigger(outer, appSettings.jiggerStandard);
+        const cleanInner = inner
+            .replace(/^\d+(?:\.\d+)?(?:\s*[~-]\s*\d+(?:\.\d+)?)?\s*oz\s*·\s*/i, '')
+            .replace(/지거\s*[\d·]+ml[^\s)]*\s*/g, '')
+            .trim();
         if (jiggerTxt) {
             if (unitPref === 'jigger') {
                 return {
-                    fullAmt: `${jiggerTxt} (${outer} · ${inner})`,
-                    primaryAmt: jiggerTxt,
-                    secondaryAmt: `${outer} (${inner})`,
+                    fullAmt: `${jiggerTxt} (${outer}${cleanInner ? ' · ' + cleanInner : ''})`,
+                    primaryAmt: `${jiggerTxt} (${outer})`,
+                    secondaryAmt: cleanInner || outer,
                     drawerIcon: '🥃',
-                    drawerLabel: 'ml · 소주잔·oz 환산'
+                    drawerLabel: '보조 계량 참고'
                 };
             }
             if (unitPref === 'metric') {
                 return {
-                    fullAmt: `${outer} (${jiggerTxt} · ${inner})`,
+                    fullAmt: `${outer} (${jiggerTxt}${cleanInner ? ' · ' + cleanInner : ''})`,
                     primaryAmt: outer,
-                    secondaryAmt: `${jiggerTxt} · ${inner}`,
+                    secondaryAmt: `${jiggerTxt}${cleanInner ? ' · ' + cleanInner : ''}`,
                     drawerIcon: '⏳',
-                    drawerLabel: '지거(15·30·45ml)·소주잔 환산'
+                    drawerLabel: '지거·소주잔 환산'
                 };
             }
         }
@@ -6450,8 +6484,8 @@
             return `
                 <li class="prep-container-item ${hasInfo ? 'has-info' : ''}" data-ct-key="${ctKey}" ${hasInfo ? 'onclick="toggleInfoCard(this)"' : ''}>
                     <div class="ing-row-main">
-                        <span class="prep-container-name">🥣 ${addonDot}${ctName}</span>
-                        ${hasInfo ? '<span class="ing-right-group"><span class="ing-info-btn" aria-label="용기 용도 보기">i</span></span>' : ''}
+                        <span class="prep-container-name">🍸 ${addonDot}${ctName}</span>
+                        ${hasInfo ? '<span class="ing-right-group"><span class="ing-info-btn" aria-label="도구 용도 보기">i</span></span>' : ''}
                     </div>
                     ${hasInfo ? `<div class="ing-info-drawer">${infoLines.join('')}</div>` : ''}
                 </li>
@@ -6461,7 +6495,7 @@
         return `
             <div class="prep-containers-card">
                 <div class="prep-containers-header">
-                    <span class="prep-containers-title">🥣 미리 준비할 용기 · 조리도구</span>
+                    <span class="prep-containers-title">🍸 미리 준비할 글라스 · 바 도구</span>
                     <span class="prep-containers-sub">항목을 누르면 용도가 펼쳐져요</span>
                 </div>
                 <ul class="prep-containers-list">
@@ -6903,25 +6937,25 @@
                 <div class="serving-top-row">
                     <div class="serving-title-group">
                         <h4>🍸 알코올 도수(기주 비율) & 지거 계량 설정</h4>
-                        <span class="serving-base-hint">1잔 기준 · 도수나 계량 단위 변경 시 재료와 제조 순서의 지거·ml 분량이 즉시 바뀝니다</span>
+                        <span class="serving-base-hint">1잔 기준 · 도수나 지거 규격 변경 시 아래 재료와 제조 순서의 분량이 즉시 바뀝니다</span>
                     </div>
                 </div>
-                ${recipeHasGochujang(recipe) ? `
                 <div class="gochujang-inline-bar" style="margin-top:0.65rem; padding-top:0.65rem;">
-                    <span class="gochujang-inline-label">🍸 알코올 도수(기주량):</span>
+                    <span class="gochujang-inline-label">🍸 알코올 도수(기주량): <strong id="modal-strength-readout" style="color:#DC2626;">${Math.round(appSettings.gochujangRatio * 100)}%</strong></span>
                     <div class="gochujang-chip-group">
                         ${[0.5, 0.75, 1.0, 1.25].map(val => `
                             <button class="gochujang-chip ${Math.abs(appSettings.gochujangRatio - val) < 0.01 ? 'active' : ''}" data-gochujang-preset="${val}" onclick="setGochujangRatio(${val}, false)">
                                 ${Math.round(val * 100)}%${val === 0.5 ? ' (순하게)' : (val === 1.0 ? ' (기본)' : (val === 1.25 ? ' (진하게)' : ''))}
                             </button>
                         `).join('')}
-                        <button class="gochujang-chip" onclick="closeModal(); navigateToTab('settings');" title="설정에서 세밀 조절">
-                            ⚙️ 세밀 조절
-                        </button>
                     </div>
-                </div>` : ''}
+                </div>
+                <div class="gochujang-slider-row" style="margin-top:0.55rem; margin-bottom:0.2rem;">
+                    <span style="font-size:0.78rem; font-weight:700; color:#7F1D1D;">도수 슬라이더</span>
+                    <input id="modal-strength-slider" type="range" min="30" max="130" step="5" value="${Math.round(appSettings.gochujangRatio * 100)}" oninput="setGochujangRatio(this.value / 100, true)" onchange="showToast('🍸 알코올 도수가 ' + this.value + '%로 적용되었습니다!')">
+                </div>
                 <div class="unit-pref-inline-bar">
-                    <span class="unit-pref-inline-label">⏳ 계량 단위 표시:</span>
+                    <span class="unit-pref-inline-label">⏳ 계량 표시 & 지거:</span>
                     <div class="unit-pref-chip-group">
                         <button class="unit-pref-chip ${appSettings.unitPreference === 'jigger' ? 'active' : ''}" data-unit-pref="jigger" onclick="setUnitPreference('jigger')">
                             ⏳ 지거(${getJiggerSizesLabel()})
@@ -6931,6 +6965,9 @@
                         </button>
                         <button class="unit-pref-chip ${appSettings.unitPreference === 'spoon' ? 'active' : ''}" data-unit-pref="spoon" onclick="setUnitPreference('spoon')">
                             🍸 oz · 바스푼
+                        </button>
+                        <button class="unit-pref-chip" onclick="closeModal(); navigateToTab('settings');" title="지거 규격(15·30·45) 변경">
+                            ⚙️ 지거 규격
                         </button>
                     </div>
                 </div>
@@ -6971,10 +7008,10 @@
                 </div>` : ''}
             </div>
 
-            <!-- Personal Cooking Memo Panel -->
+            <!-- Personal Tasting Memo Panel -->
             <div class="interactive-status-panel">
                 <h4>
-                    <span>📝 나만의 조리 메모 기록</span>
+                    <span>📝 나만의 테이스팅 · 바 메모 기록</span>
                     <span style="display:flex; align-items:center; gap:0.45rem;">
                         <span style="font-size:0.76rem; color:var(--text-muted); font-weight:500;">${getGitHubToken() ? '🟢 GitHub + 기기 저장' : '💾 기기 자동 저장'}</span>
                         <button onclick="configureGitHubToken('${escapedId}')" style="background:none; border:1px solid #D1D5DB; border-radius:6px; padding:0.2rem 0.5rem; font-size:0.74rem; cursor:pointer; color:#4B5563;">
