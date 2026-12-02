@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Offline-bundled Marked.js & Bundled Recipes -->
     <script src="./vendor/marked.min.js"></script>
-    <script src="./bundled-recipes.js?v=mx668f7s"></script>
+    <script src="./bundled-recipes.js?v=mx67anec"></script>
     <style>
         :root {
             --primary: #E63946;
@@ -717,18 +717,197 @@
 
         .mybar-summary-bar {
             margin-top: 0.75rem;
-            padding: 0.6rem 0.85rem;
+            padding: 0.7rem 0.85rem;
             border-radius: 12px;
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.96);
             border: 1px solid #A7F3D0;
             font-size: 0.83rem;
             color: #064E3B;
-            line-height: 1.5;
+            line-height: 1.45;
             display: none;
         }
 
         .mybar-summary-bar.visible {
             display: block;
+        }
+
+        .mybar-summary-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.45rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .mybar-summary-counts {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .mybar-count-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.22rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+
+        .mybar-count-pill.ready {
+            background: #D1FAE5;
+            color: #065F46;
+            border: 1px solid #6EE7B7;
+        }
+
+        .mybar-count-pill.almost {
+            background: #FEF3C7;
+            color: #92400E;
+            border: 1px solid #FCD34D;
+        }
+
+        .mybar-summary-hint {
+            font-size: 0.73rem;
+            color: #64748B;
+            font-weight: 600;
+        }
+
+        .mybar-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid #D1FAE5;
+            border-radius: 10px;
+            background: #FFFFFF;
+        }
+
+        .mybar-result-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            text-align: left;
+        }
+
+        .mybar-result-table thead th {
+            background: #ECFDF5;
+            color: #065F46;
+            font-weight: 800;
+            font-size: 0.75rem;
+            padding: 0.5rem 0.55rem;
+            border-bottom: 1.5px solid #A7F3D0;
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.15s ease;
+        }
+
+        .mybar-result-table thead th:hover {
+            background: #D1FAE5;
+        }
+
+        .mybar-result-table thead th .sort-arrow {
+            font-size: 0.68rem;
+            margin-left: 0.2rem;
+            opacity: 0.75;
+        }
+
+        .mybar-result-table tbody tr {
+            border-bottom: 1px solid #EEF2F6;
+            cursor: pointer;
+            transition: background 0.14s ease;
+        }
+
+        .mybar-result-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .mybar-result-table tbody tr:nth-child(even) {
+            background: #FAFCFB;
+        }
+
+        .mybar-result-table tbody tr:hover {
+            background: #ECFDF5;
+        }
+
+        .mybar-result-table tbody tr:active {
+            background: #D1FAE5;
+        }
+
+        .mybar-result-table tbody td {
+            padding: 0.52rem 0.55rem;
+            vertical-align: middle;
+        }
+
+        .mybar-status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.16rem 0.45rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .mybar-status-badge.ready {
+            background: #DCFCE7;
+            color: #166534;
+            border: 1px solid #86EFAC;
+        }
+
+        .mybar-status-badge.almost {
+            background: #FEF3C7;
+            color: #92400E;
+            border: 1px solid #FDE68A;
+        }
+
+        .mybar-cocktail-cell {
+            min-width: 130px;
+        }
+
+        .mybar-cocktail-name {
+            font-weight: 800;
+            color: #0F172A;
+            line-height: 1.3;
+            word-break: keep-all;
+        }
+
+        .mybar-cocktail-sub {
+            margin-top: 0.15rem;
+            font-size: 0.71rem;
+            font-weight: 600;
+            color: #059669;
+            line-height: 1.3;
+        }
+
+        .mybar-cocktail-sub.missing {
+            color: #B45309;
+        }
+
+        .mybar-col-compact {
+            white-space: nowrap;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #334155;
+        }
+
+        @media (max-width: 480px) {
+            .mybar-summary-bar {
+                padding: 0.6rem 0.65rem;
+            }
+            .mybar-result-table {
+                font-size: 0.76rem;
+            }
+            .mybar-result-table thead th,
+            .mybar-result-table tbody td {
+                padding: 0.45rem 0.4rem;
+            }
+            .mybar-col-compact {
+                font-size: 0.71rem;
+            }
         }
 
         .card-match-box {
@@ -5122,6 +5301,29 @@
         showToast('🍸 내 홈바 보유 재료 17종(+기본 부재료)이 일괄 선택되었습니다!');
     }
 
+    let myBarTableSortKey = 'status'; // 'status' | 'title' | 'glass' | 'category'
+    let myBarTableSortDir = 'asc';    // 'asc' | 'desc'
+
+    function setMyBarTableSort(key) {
+        if (myBarTableSortKey === key) {
+            myBarTableSortDir = myBarTableSortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+            myBarTableSortKey = key;
+            myBarTableSortDir = 'asc';
+        }
+        renderMyBarMatchers();
+    }
+
+    function shortGlassLabel(glassType) {
+        if (!glassType) return '하이볼';
+        return glassType.replace(/\s*글라스$/g, '').trim();
+    }
+
+    function shortBaseLabel(category) {
+        if (!category) return '기타';
+        return category.replace(/\s*베이스$/g, '').replace(/\/.*$/, '').trim();
+    }
+
     function buildMyBarMatcherHtml(mountContext) {
         const inputId = `mybar-input-${mountContext}`;
         const groups = ['기주/리큐르', '탄산/주스', '과일/부재료'];
@@ -5133,24 +5335,96 @@
             for (const r of allRecipes) {
                 const ev = evaluateRecipeAgainstMyBar(r);
                 if (!ev) continue;
-                if (ev.isReady) readyRecipes.push({ recipe: r, ev });
-                else if (ev.isAlmost) almostRecipes.push({ recipe: r, ev });
+                if (ev.isReady) readyRecipes.push({ recipe: r, ev, statusRank: 0 });
+                else if (ev.isAlmost) almostRecipes.push({ recipe: r, ev, statusRank: 1 });
             }
         }
 
         let summaryHtml = '';
         if (myBarItems.length > 0) {
-            const readyLinks = readyRecipes.map(({ recipe, ev }) =>
-                `<a href="javascript:void(0)" onclick="openRecipe('${recipe.id.replace(/'/g, "\\'")}')" style="color:#047857; font-weight:800; text-decoration:underline;">${recipe.icon}${recipe.title}${ev.modeLabel !== '기본 레시피' ? `(${ev.modeLabel.replace(/^[^\w가-힣]+/, '')})` : ''}</a>`
-            ).join(', ');
-            const almostLinks = almostRecipes.map(({ recipe, ev }) =>
-                `<a href="javascript:void(0)" onclick="openRecipe('${recipe.id.replace(/'/g, "\\'")}')" style="color:#B45309; font-weight:700; text-decoration:underline;">${recipe.icon}${recipe.title}(+${ev.missingNames[0]}만 있으면 가능)</a>`
-            ).join(', ');
+            const combinedRows = [...readyRecipes, ...almostRecipes];
+            const dirMul = myBarTableSortDir === 'asc' ? 1 : -1;
+            combinedRows.sort((a, b) => {
+                if (myBarTableSortKey === 'title') {
+                    return a.recipe.title.localeCompare(b.recipe.title, 'ko') * dirMul;
+                }
+                if (myBarTableSortKey === 'glass') {
+                    const cmp = (a.recipe.glassType || '').localeCompare(b.recipe.glassType || '', 'ko');
+                    return (cmp !== 0 ? cmp : a.statusRank - b.statusRank) * dirMul;
+                }
+                if (myBarTableSortKey === 'category') {
+                    const cmp = (a.recipe.category || '').localeCompare(b.recipe.category || '', 'ko');
+                    return (cmp !== 0 ? cmp : a.statusRank - b.statusRank) * dirMul;
+                }
+                // default: 'status' (제조 가능 먼저, 그 안에서 베이스 -> 이름순)
+                if (a.statusRank !== b.statusRank) return (a.statusRank - b.statusRank) * dirMul;
+                const catCmp = (a.recipe.category || '').localeCompare(b.recipe.category || '', 'ko');
+                if (catCmp !== 0) return catCmp;
+                return a.recipe.title.localeCompare(b.recipe.title, 'ko');
+            });
+
+            const sortArrow = (k) => {
+                if (myBarTableSortKey !== k) return '<span class="sort-arrow" style="opacity:0.35;">⇅</span>';
+                return `<span class="sort-arrow">${myBarTableSortDir === 'asc' ? '▲' : '▼'}</span>`;
+            };
+
+            const tableRowsHtml = combinedRows.map(({ recipe, ev }) => {
+                const safeId = recipe.id.replace(/'/g, "\\'");
+                const badgeHtml = ev.isReady
+                    ? '<span class="mybar-status-badge ready">✅ 가능</span>'
+                    : '<span class="mybar-status-badge almost">🤏 1개 부족</span>';
+                const cleanMode = (ev.modeLabel && ev.modeLabel !== '기본 레시피')
+                    ? ev.modeLabel.replace(/^[^\w가-힣]+/, '').trim()
+                    : '';
+                const subNoteHtml = ev.isReady
+                    ? (cleanMode ? `<div class="mybar-cocktail-sub">🎛️ ${cleanMode}</div>` : '')
+                    : `<div class="mybar-cocktail-sub missing">+ ${ev.missingNames.join(', ')} 필요</div>`;
+                const glassTxt = `${getGlassIcon(recipe.glassType)} ${shortGlassLabel(recipe.glassType)}`;
+                const baseTxt = shortBaseLabel(recipe.category);
+
+                return `
+                    <tr onclick="openRecipe('${safeId}')">
+                        <td>${badgeHtml}</td>
+                        <td class="mybar-cocktail-cell">
+                            <div class="mybar-cocktail-name">${recipe.icon} ${recipe.title}</div>
+                            ${subNoteHtml}
+                        </td>
+                        <td class="mybar-col-compact">${glassTxt}</td>
+                        <td class="mybar-col-compact">${baseTxt}</td>
+                    </tr>
+                `;
+            }).join('');
 
             summaryHtml = `
                 <div class="mybar-summary-bar visible">
-                    <div>✅ <strong>지금 바로 제조 가능 (${readyRecipes.length}종):</strong> ${readyRecipes.length > 0 ? readyLinks : '<span style="color:#64748B;">아직 모든 필수 재료가 모인 칵테일이 없습니다. 재료를 더 선택해 보세요!</span>'}</div>
-                    ${almostRecipes.length > 0 ? `<div style="margin-top:0.28rem;">🤏 <strong>재료 1개만 더 있으면 가능 (${almostRecipes.length}종):</strong> ${almostLinks}</div>` : ''}
+                    <div class="mybar-summary-head">
+                        <div class="mybar-summary-counts">
+                            <span class="mybar-count-pill ready">✅ 지금 바로 제조 가능 ${readyRecipes.length}종</span>
+                            ${almostRecipes.length > 0 ? `<span class="mybar-count-pill almost">🤏 재료 1개 부족 ${almostRecipes.length}종</span>` : ''}
+                        </div>
+                        <span class="mybar-summary-hint">항목 터치 시 레시피 열기 · 열 제목 터치 시 정렬</span>
+                    </div>
+                    ${combinedRows.length > 0 ? `
+                        <div class="mybar-table-wrap">
+                            <table class="mybar-result-table">
+                                <thead>
+                                    <tr>
+                                        <th onclick="setMyBarTableSort('status')">상태${sortArrow('status')}</th>
+                                        <th onclick="setMyBarTableSort('title')">칵테일${sortArrow('title')}</th>
+                                        <th onclick="setMyBarTableSort('glass')">글라스${sortArrow('glass')}</th>
+                                        <th onclick="setMyBarTableSort('category')">베이스${sortArrow('category')}</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${tableRowsHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                    ` : `
+                        <div style="color:#64748B; font-size:0.82rem; padding:0.4rem 0.2rem;">
+                            아직 모든 필수 재료가 모인 칵테일이 없습니다. 위에서 보유 재료를 더 선택해 보세요!
+                        </div>
+                    `}
                 </div>
             `;
         }
@@ -5303,7 +5577,7 @@
                 }
             } else {
                 // 'recent_viewed'
-                if (recentHeading) recentHeading.textContent = '🕘 최근에 본 요리';
+                if (recentHeading) recentHeading.textContent = '🕘 최근에 본 칵테일';
                 if (hasAnyRecent) {
                     displayItems = sortRecipeList(
                         allRecipes.filter(r => !!recentMap[r.id]),
@@ -5352,7 +5626,7 @@
                             <div class="home-recent-info">
                                 <h4>${r.title}</h4>
                                 <div class="home-recent-meta">
-                                    <span>🍽️ ${r.category}</span>
+                                    <span>🍸 ${r.category}</span>
                                     <span>🍸 기본 ${r.baseServings}잔</span>
                                     <span>🕒 ${r.time}</span>
                                     ${badgeHtml}
