@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#0F172A">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="개발자의칵테일">
+    <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/png" href="./images/app-icon-192.png">
     <link rel="apple-touch-icon" href="./images/app-icon-192.png">
     <title>개발자의칵테일 · Developer's Cocktail</title>
@@ -17,7 +19,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Offline-bundled Marked.js & Bundled Recipes -->
     <script src="./vendor/marked.min.js"></script>
-    <script src="./bundled-recipes.js?v=mx64viy8"></script>
+    <script src="./bundled-recipes.js?v=mx668f7s"></script>
     <style>
         :root {
             --primary: #E63946;
@@ -7295,6 +7297,17 @@
     window.addEventListener('online', () => {
         syncRecipesFromGitHub(false, 'network_online');
     });
+
+    // Register PWA Service Worker on web browsers (skip inside Capacitor native Android WebView)
+    (function registerPwaServiceWorker() {
+        const isNativeCapacitor = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+        if (isNativeCapacitor) return;
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+            });
+        }
+    })();
 
     // Initialize app immediately with local recipes + instant web diff sync
     loadInitialRecipes();

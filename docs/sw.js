@@ -1,0 +1,155 @@
+// Service Worker for 개발자의칵테일 (Developer's Cocktail) PWA
+// Enables offline launch on iOS Safari "Add to Home Screen" & mobile browsers
+// while always fetching the latest recipes/UI when online.
+
+const CACHE_VERSION = 'dev-cocktail-pwa-v1';
+
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './vendor/marked.min.js',
+  './bundled-recipes.js',
+  './recipes-manifest.json',
+  './images/app-icon-192.png',
+  './images/app-icon-512.png',
+  './images/app-icon.svg',
+  './images/recipes/amaretto-sour-hero.svg',
+  './images/recipes/black-russian-hero.svg',
+  './images/recipes/calvados-sidecar-hero.svg',
+  './images/recipes/cosmopolitan-hero.svg',
+  './images/recipes/cuba-libre-hero.svg',
+  './images/recipes/cuba-libre-step.svg',
+  './images/recipes/daiquiri-hero.svg',
+  './images/recipes/gin-tonic-hero.svg',
+  './images/recipes/godfather-hero.svg',
+  './images/recipes/godfather-step.svg',
+  './images/recipes/highball-hero.svg',
+  './images/recipes/highball-step.svg',
+  './images/recipes/long-island-iced-tea-hero.svg',
+  './images/recipes/margarita-hero.svg',
+  './images/recipes/mojito-hero.svg',
+  './images/recipes/mojito-step.svg',
+  './images/recipes/moscow-mule-hero.svg',
+  './images/recipes/peach-crush-hero.svg',
+  './images/recipes/peach-crush-step.svg',
+  './images/recipes/sex-on-the-beach-hero.svg',
+  './images/recipes/sex-on-the-beach-step.svg',
+  './images/recipes/tequila-sunrise-hero.svg',
+  './images/recipes/white-lady-hero.svg'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_VERSION).then((cache) =>
+      Promise.allSettled(
+        CORE_ASSETS.map((url) =>
+          cache.add(new Request(url, { cache: 'reload' })).catch(() => null)
+        )
+      )
+    ).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key !== CACHE_VERSION)
+          .map((key) => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
+  );
+});
+
+const RUNTIME_CDN_HOSTS = new Set([
+  'fonts.googleapis.com',
+  'fonts.gstatic.com',
+  'cdnjs.cloudflare.com'
+]);
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+
+  // Never intercept GitHub API / raw update checks
+  if (url.hostname === 'api.github.com' || url.hostname === 'raw.githubusercontent.com') {
+    return;
+  }
+
+  // Same-origin requests
+  if (url.origin === self.location.origin) {
+    const isNavigation = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+    const isDynamicData = url.pathname.endsWith('.js') || url.pathname.endsWith('.json') || url.pathname.endsWith('.html');
+
+    if (isNavigation || isDynamicData) {
+      // Network-first: always pull latest when online, fall back to cache when offline
+      event.respondWith(
+        fetch(req)
+          .then((res) => {
+            if (res && res.ok && res.type !== 'opaque') {
+              const copy = res.clone();
+              // Store under clean pathname key so query-busted URLs (?v=..., ?t=...) match offline too
+              const cleanUrl = new URL(url.pathname, url.origin).href;
+              caches.open(CACHE_VERSION).then((cache) => {
+                cache.put(cleanUrl, copy).catch(() => {});
+              });
+            }
+            return res;
+          })
+          .catch(async () => {
+            const cache = await caches.open(CACHE_VERSION);
+            const cached = await cache.match(req, { ignoreSearch: true });
+            if (cached) return cached;
+            if (isNavigation) {
+              const fallback = await cache.match('./index.html', { ignoreSearch: true });
+              if (fallback) return fallback;
+            }
+            return new Response('Offline', { status: 503, statusText: 'Offline' });
+          })
+      );
+      return;
+    }
+
+    // Images & static assets: cache-first with background refresh (stale-while-revalidate)
+    event.respondWith(
+      caches.open(CACHE_VERSION).then(async (cache) => {
+        const cached = await cache.match(req, { ignoreSearch: true });
+        const networkPromise = fetch(req)
+          .then((res) => {
+            if (res && res.ok) {
+              const cleanUrl = new URL(url.pathname, url.origin).href;
+              cache.put(cleanUrl, res.clone()).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => null);
+
+        return cached || (await networkPromise) || new Response('', { status: 404 });
+      })
+    );
+    return;
+  }
+
+  // External fonts / FontAwesome CDN: stale-while-revalidate so icons & fonts stay crisp offline
+  if (RUNTIME_CDN_HOSTS.has(url.hostname)) {
+    event.respondWith(
+      caches.open(CACHE_VERSION).then(async (cache) => {
+        const cached = await cache.match(req);
+        const networkPromise = fetch(req)
+          .then((res) => {
+            if (res && (res.ok || res.type === 'opaque')) {
+              cache.put(req, res.clone()).catch(() => {});
+            }
+            return res;
+          })
+          .catch(() => null);
+
+        return cached || (await networkPromise) || new Response('', { status: 503 });
+      })
+    );
+  }
+});
