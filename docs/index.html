@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Offline-bundled Marked.js & Bundled Recipes -->
     <script src="./vendor/marked.min.js"></script>
-    <script src="./bundled-recipes.js?v=mwrj7nq1"></script>
+    <script src="./bundled-recipes.js?v=mx64viy8"></script>
     <style>
         :root {
             --primary: #E63946;
@@ -3072,25 +3072,6 @@
     let onlyMakeableFilter = false; // 내 재료로 만들 수 있는(또는 1개 부족한) 칵테일만 보기
     const MY_BAR_STORAGE_KEY = 'cocktail_my_bar_items_v1';
 
-    function loadMyBarItems() {
-        try {
-            const raw = localStorage.getItem(MY_BAR_STORAGE_KEY);
-            if (!raw) return [...USER_CURRENT_BAR_PRESET];
-            const arr = JSON.parse(raw);
-            return Array.isArray(arr) ? arr.filter(Boolean) : [...USER_CURRENT_BAR_PRESET];
-        } catch (_) {
-            return [...USER_CURRENT_BAR_PRESET];
-        }
-    }
-
-    let myBarItems = loadMyBarItems(); // Array of canonical keys or custom ingredient tokens
-
-    function saveMyBarItems() {
-        try {
-            localStorage.setItem(MY_BAR_STORAGE_KEY, JSON.stringify(myBarItems));
-        } catch (_) {}
-    }
-
     // Canonical ingredient catalog for My Bar Quick Selection & Synonym Matching
     const USER_CURRENT_BAR_PRESET = [
         'calvados', 'rum', 'vodka', 'gin', 'tequila',
@@ -3123,6 +3104,25 @@
         { key: 'sugar_syrup', label: '🍯 설탕·시럽·소금(기본부재료)', group: '과일/부재료', regex: /설탕|심플시럽|시럽|소금|우유|생크림|에스프레소|블랙커피/i },
         { key: 'mint', label: '🌿 민트(허브)', group: '과일/부재료', regex: /민트/i }
     ];
+
+    function loadMyBarItems() {
+        try {
+            const raw = localStorage.getItem(MY_BAR_STORAGE_KEY);
+            if (!raw) return [...USER_CURRENT_BAR_PRESET];
+            const arr = JSON.parse(raw);
+            return Array.isArray(arr) ? arr.filter(Boolean) : [...USER_CURRENT_BAR_PRESET];
+        } catch (_) {
+            return [...USER_CURRENT_BAR_PRESET];
+        }
+    }
+
+    let myBarItems = loadMyBarItems(); // Array of canonical keys or custom ingredient tokens
+
+    function saveMyBarItems() {
+        try {
+            localStorage.setItem(MY_BAR_STORAGE_KEY, JSON.stringify(myBarItems));
+        } catch (_) {}
+    }
 
     function getGlassIcon(glassType) {
         if (/온더락/.test(glassType || '')) return '🥃';
