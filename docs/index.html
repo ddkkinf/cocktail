@@ -22,18 +22,21 @@
     <script src="./bundled-recipes.js?v=mx67anec"></script>
     <style>
         :root {
-            --primary: #E63946;
-            --primary-dark: #C1121F;
-            --bg: #F8F9FA;
+            --primary: #B45309;
+            --primary-light: #D97706;
+            --primary-dark: #92400E;
+            --lounge-dark: #0F172A;
+            --lounge-surface: #1E293B;
+            --bg: #F4F1EA;
             --card-bg: #FFFFFF;
-            --text-main: #1D3557;
-            --text-muted: #457B9D;
-            --accent: #A8DADC;
-            --teal: #2A9D8F;
-            --amber: #E76F51;
-            --border-radius: 16px;
-            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.06);
-            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --accent: #FDE68A;
+            --teal: #0F766E;
+            --amber: #D97706;
+            --border-radius: 18px;
+            --shadow: 0 10px 26px -6px rgba(15, 23, 42, 0.09), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+            --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
             --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
             --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
         }
@@ -218,10 +221,10 @@
         }
 
         .category-tab.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-            box-shadow: 0 4px 12px rgba(230, 57, 70, 0.3);
+            background: var(--lounge-dark);
+            color: #FDE68A;
+            border-color: var(--lounge-dark);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.26);
         }
 
         .sort-tab {
@@ -408,7 +411,7 @@
 
         .card-image {
             height: 175px;
-            background: linear-gradient(135deg, #FFF8EB, #F3E5D0);
+            background: linear-gradient(135deg, #0F172A, #1E293B);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -432,15 +435,17 @@
 
         .card-badge {
             position: absolute;
-            top: 0.9rem;
-            right: 0.9rem;
-            background: rgba(255, 255, 255, 0.95);
-            padding: 0.25rem 0.75rem;
+            top: 0.85rem;
+            right: 0.85rem;
+            background: rgba(15, 23, 42, 0.84);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(253, 230, 138, 0.35);
+            padding: 0.25rem 0.72rem;
             border-radius: 50px;
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 700;
-            color: var(--primary);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            color: #FDE68A;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.22);
         }
 
         .card-content {
@@ -2219,12 +2224,13 @@
         }
 
         .home-hero-card {
-            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            background: linear-gradient(145deg, #0B1120 0%, #162033 58%, #261C15 100%);
             color: #F8FAFC;
-            border-radius: 22px;
-            padding: 1.45rem 1.4rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+            border-radius: 24px;
+            padding: 1.4rem 1.35rem 1.25rem;
+            margin-bottom: 1.25rem;
+            border: 1px solid rgba(245, 158, 11, 0.22);
+            box-shadow: 0 18px 38px rgba(15, 23, 42, 0.22);
             position: relative;
             overflow: hidden;
         }
@@ -2232,12 +2238,930 @@
         .home-hero-card::after {
             content: '';
             position: absolute;
-            right: -30px;
-            bottom: -40px;
-            width: 170px;
-            height: 170px;
-            background: radial-gradient(circle, rgba(230, 57, 70, 0.28) 0%, rgba(230, 57, 70, 0) 70%);
+            right: -35px;
+            top: -45px;
+            width: 210px;
+            height: 210px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, rgba(15, 118, 110, 0.08) 45%, rgba(15, 23, 42, 0) 72%);
             pointer-events: none;
+        }
+
+        .home-hero-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .home-hero-timer-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.44rem 0.82rem;
+            border-radius: 12px;
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.42);
+            color: #FDE68A;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .home-hero-timer-btn:hover {
+            background: rgba(245, 158, 11, 0.28);
+            transform: translateY(-1px);
+        }
+
+        .home-stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.55rem;
+            margin-bottom: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .home-stat-tile {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 0.62rem 0.7rem;
+            text-align: left;
+            cursor: pointer;
+            transition: var(--transition);
+            color: #F8FAFC;
+        }
+
+        .home-stat-tile:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(251, 191, 36, 0.4);
+        }
+
+        .home-stat-value {
+            font-size: 1.2rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: #FDE68A;
+        }
+
+        .home-stat-value.emerald {
+            color: #6EE7B7;
+        }
+
+        .home-stat-value.sky {
+            color: #7DD3FC;
+        }
+
+        .home-stat-label {
+            font-size: 0.72rem;
+            color: #CBD5E1;
+            font-weight: 600;
+            margin-top: 0.14rem;
+        }
+
+        /* Lounge Quick Launch Dual Banner */
+        .lounge-entry-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .lounge-entry-card {
+            border-radius: 18px;
+            padding: 1rem 1.05rem;
+            border: 1.5px solid #E5DFD3;
+            background: #FFFFFF;
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lounge-entry-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.1);
+        }
+
+        .lounge-entry-card.finder-cta {
+            background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 65%, #FEF3C7 100%);
+            border-color: #F59E0B;
+        }
+
+        .lounge-entry-card.mybar-cta {
+            background: linear-gradient(135deg, #F0FDFA 0%, #FFFFFF 65%, #CCFBF1 100%);
+            border-color: #14B8A6;
+        }
+
+        .lounge-entry-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+        }
+
+        .lounge-entry-badge {
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 0.16rem 0.5rem;
+            border-radius: 999px;
+            background: #0F172A;
+            color: #FDE68A;
+        }
+
+        .lounge-entry-card.mybar-cta .lounge-entry-badge {
+            background: #0F766E;
+            color: #CCFBF1;
+        }
+
+        .lounge-entry-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #0F172A;
+            line-height: 1.25;
+        }
+
+        .lounge-entry-desc {
+            font-size: 0.78rem;
+            color: #475569;
+            line-height: 1.4;
+            word-break: keep-all;
+        }
+
+        /* Horizontal Makeable Drink Carousel */
+        .lounge-carousel {
+            display: flex;
+            gap: 0.85rem;
+            overflow-x: auto;
+            padding: 0.15rem 0.1rem 0.65rem;
+            scroll-snap-type: x proximity;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }
+
+        .lounge-drink-card {
+            flex: 0 0 218px;
+            scroll-snap-align: start;
+            background: #FFFFFF;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lounge-drink-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 26px rgba(15, 23, 42, 0.13);
+        }
+
+        .lounge-drink-media {
+            height: 122px;
+            background: #0F172A;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+        }
+
+        .lounge-drink-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lounge-drink-pill {
+            position: absolute;
+            top: 0.55rem;
+            left: 0.55rem;
+            padding: 0.18rem 0.52rem;
+            border-radius: 999px;
+            font-size: 0.69rem;
+            font-weight: 800;
+            background: rgba(6, 95, 70, 0.9);
+            color: #ECFDF5;
+            backdrop-filter: blur(4px);
+        }
+
+        .lounge-drink-pill.almost {
+            background: rgba(180, 83, 9, 0.92);
+            color: #FFFBEB;
+        }
+
+        .lounge-drink-body {
+            padding: 0.78rem 0.85rem 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            flex: 1;
+        }
+
+        .lounge-drink-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #0F172A;
+            line-height: 1.28;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .lounge-drink-sub {
+            font-size: 0.74rem;
+            color: #64748B;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .lounge-drink-mode {
+            margin-top: auto;
+            padding-top: 0.35rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #0F766E;
+        }
+
+        .lounge-drink-mode.missing {
+            color: #B45309;
+        }
+
+        /* Unified Bar Cabinet Shelf Card */
+        .bar-cabinet-card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 1rem 1.05rem 1.1rem;
+            border: 1px solid rgba(15, 23, 42, 0.07);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .cabinet-seg-tabs {
+            display: inline-flex;
+            background: #F1EFEA;
+            padding: 0.24rem;
+            border-radius: 12px;
+            gap: 0.2rem;
+            margin-bottom: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .cabinet-seg-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            padding: 0.4rem 0.78rem;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cabinet-seg-btn.active {
+            background: #0F172A;
+            color: #FDE68A;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+        }
+
+        /* Slim MyBar Strip in Recipes View */
+        .recipes-mybar-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            color: #F8FAFC;
+            padding: 0.72rem 1rem;
+            border-radius: 16px;
+            margin-bottom: 1.15rem;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+        }
+
+        .recipes-mybar-strip-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .recipes-mybar-strip-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.42rem;
+            flex-wrap: wrap;
+        }
+
+        .strip-btn {
+            padding: 0.34rem 0.74rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #F8FAFC;
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .strip-btn.active {
+            background: #10B981;
+            border-color: #10B981;
+            color: #FFFFFF;
+        }
+
+        .strip-btn.amber {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: rgba(251, 191, 36, 0.45);
+            color: #FDE68A;
+        }
+
+        /* ==========================================
+           NEW TAB: ONE-BY-ONE INGREDIENT FINDER
+           ========================================== */
+        .finder-hero {
+            background: linear-gradient(140deg, #0F172A 0%, #1E293B 65%, #3B2214 100%);
+            color: #F8FAFC;
+            border-radius: 22px;
+            padding: 1.25rem 1.3rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(245, 158, 11, 0.26);
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+        }
+
+        .finder-hero-title {
+            font-size: 1.22rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .finder-hero-desc {
+            font-size: 0.83rem;
+            color: #CBD5E1;
+            line-height: 1.45;
+            margin-bottom: 0.95rem;
+            word-break: keep-all;
+        }
+
+        .finder-search-wrap {
+            position: relative;
+        }
+
+        .finder-search-box {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 0.35rem 0.45rem 0.35rem 0.95rem;
+            border: 2px solid transparent;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+            transition: var(--transition);
+        }
+
+        .finder-search-box:focus-within {
+            border-color: #F59E0B;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
+        }
+
+        .finder-search-input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            font-size: 0.96rem;
+            font-family: inherit;
+            color: #0F172A;
+            background: transparent;
+            padding: 0.48rem 0;
+        }
+
+        .finder-search-submit {
+            padding: 0.56rem 0.95rem;
+            border-radius: 12px;
+            border: none;
+            background: #0F172A;
+            color: #FDE68A;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .finder-search-submit:hover {
+            background: #B45309;
+            color: #FFFFFF;
+        }
+
+        .finder-dropdown {
+            position: absolute;
+            top: calc(100% + 0.45rem);
+            left: 0;
+            right: 0;
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 16px;
+            box-shadow: 0 18px 38px rgba(15, 23, 42, 0.22);
+            z-index: 120;
+            max-height: 310px;
+            overflow-y: auto;
+            display: none;
+            padding: 0.35rem;
+        }
+
+        .finder-dropdown.open {
+            display: block;
+        }
+
+        .finder-dropdown-item {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 0.62rem 0.78rem;
+            border-radius: 11px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            text-align: left;
+            font-family: inherit;
+            transition: background 0.14s ease;
+        }
+
+        .finder-dropdown-item:hover,
+        .finder-dropdown-item.highlighted {
+            background: #FFFBEB;
+        }
+
+        .finder-dd-left {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-width: 0;
+        }
+
+        .finder-dd-icon {
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .finder-dd-name {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #0F172A;
+        }
+
+        .finder-dd-group {
+            font-size: 0.72rem;
+            color: #64748B;
+            font-weight: 600;
+        }
+
+        .finder-dd-count {
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 0.18rem 0.55rem;
+            border-radius: 999px;
+            background: #F1F5F9;
+            color: #0F172A;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .finder-dd-count.pairing {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .finder-selected-card {
+            background: #FFFFFF;
+            border-radius: 18px;
+            padding: 0.95rem 1.05rem;
+            margin-bottom: 1rem;
+            border: 1.5px solid #FDE68A;
+            box-shadow: 0 6px 18px rgba(180, 83, 9, 0.07);
+        }
+
+        .finder-selected-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.65rem;
+        }
+
+        .finder-selected-title {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #0F172A;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .finder-selected-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .finder-mini-action {
+            padding: 0.28rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid #CBD5E1;
+            background: #F8FAFC;
+            color: #334155;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .finder-mini-action:hover {
+            border-color: #0F766E;
+            color: #0F766E;
+        }
+
+        .finder-selected-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .finder-selected-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+            padding: 0.42rem 0.78rem;
+            border-radius: 999px;
+            background: #0F172A;
+            color: #FDE68A;
+            font-size: 0.83rem;
+            font-weight: 800;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .finder-selected-pill:hover {
+            background: #991B1B;
+            color: #FFFFFF;
+            border-color: #991B1B;
+        }
+
+        .finder-next-strip {
+            margin-top: 0.8rem;
+            padding-top: 0.75rem;
+            border-top: 1px dashed #E2E8F0;
+        }
+
+        .finder-next-label {
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #64748B;
+            margin-bottom: 0.45rem;
+            display: block;
+        }
+
+        .finder-next-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.38rem;
+        }
+
+        .finder-next-chip {
+            padding: 0.3rem 0.68rem;
+            border-radius: 999px;
+            border: 1px dashed #D97706;
+            background: #FFFBEB;
+            color: #92400E;
+            font-size: 0.77rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: var(--transition);
+        }
+
+        .finder-next-chip:hover {
+            background: #D97706;
+            color: #FFFFFF;
+            border-style: solid;
+        }
+
+        .finder-mode-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.9rem;
+        }
+
+        .finder-mode-tabs {
+            display: inline-flex;
+            background: #E8E3D9;
+            padding: 0.22rem;
+            border-radius: 12px;
+            gap: 0.2rem;
+        }
+
+        .finder-mode-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            padding: 0.38rem 0.78rem;
+            border-radius: 9px;
+            font-size: 0.79rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .finder-mode-btn.active {
+            background: #0F172A;
+            color: #FFFFFF;
+        }
+
+        .finder-section-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #0F172A;
+            margin: 1.05rem 0 0.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .finder-results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 0.9rem;
+        }
+
+        .finder-result-card {
+            background: #FFFFFF;
+            border-radius: 18px;
+            border: 1.5px solid rgba(15, 23, 42, 0.07);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+            overflow: hidden;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .finder-result-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.11);
+            border-color: #D97706;
+        }
+
+        .finder-result-card.ready {
+            border-color: #34D399;
+            background: linear-gradient(180deg, #F0FDF4 0%, #FFFFFF 36%);
+        }
+
+        .finder-result-top {
+            display: flex;
+            gap: 0.8rem;
+            padding: 0.85rem 0.9rem 0.65rem;
+            align-items: center;
+        }
+
+        .finder-result-thumb {
+            width: 68px;
+            height: 68px;
+            border-radius: 14px;
+            background: #0F172A;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            flex-shrink: 0;
+        }
+
+        .finder-result-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .finder-result-meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .finder-result-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-bottom: 0.28rem;
+        }
+
+        .finder-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            padding: 0.14rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+
+        .finder-badge.ready {
+            background: #DCFCE7;
+            color: #166534;
+            border: 1px solid #86EFAC;
+        }
+
+        .finder-badge.match {
+            background: #FEF3C7;
+            color: #92400E;
+            border: 1px solid #FCD34D;
+        }
+
+        .finder-badge.mode {
+            background: #EDE9FE;
+            color: #5B21B6;
+            border: 1px solid #DDD6FE;
+        }
+
+        .finder-result-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #0F172A;
+            line-height: 1.3;
+            margin-bottom: 0.18rem;
+            word-break: keep-all;
+        }
+
+        .finder-result-sub {
+            font-size: 0.76rem;
+            color: #64748B;
+            font-weight: 600;
+        }
+
+        .finder-result-ings {
+            padding: 0 0.9rem 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.42rem;
+        }
+
+        .finder-ing-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.32rem;
+            align-items: center;
+        }
+
+        .finder-ing-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.22rem;
+            padding: 0.22rem 0.56rem;
+            border-radius: 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+
+        .finder-ing-tag.matched {
+            background: #ECFDF5;
+            color: #065F46;
+            border: 1px solid #A7F3D0;
+        }
+
+        .finder-ing-tag.missing {
+            background: #F8FAFC;
+            color: #475569;
+            border: 1px dashed #CBD5E1;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .finder-ing-tag.missing:hover {
+            background: #FFFBEB;
+            border-color: #D97706;
+            color: #92400E;
+        }
+
+        .finder-explore-card {
+            background: #FFFFFF;
+            border-radius: 18px;
+            padding: 1rem 1.05rem;
+            border: 1px solid rgba(15, 23, 42, 0.07);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .finder-explore-group {
+            margin-bottom: 0.9rem;
+        }
+
+        .finder-explore-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .finder-explore-group-title {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #475569;
+            margin-bottom: 0.48rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .finder-quick-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.42rem;
+        }
+
+        .finder-quick-chip {
+            padding: 0.38rem 0.76rem;
+            border-radius: 999px;
+            border: 1.5px solid #E2E8F0;
+            background: #FAFAF8;
+            color: #0F172A;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.32rem;
+            transition: var(--transition);
+        }
+
+        .finder-quick-chip:hover {
+            border-color: #D97706;
+            background: #FFFBEB;
+            transform: translateY(-1px);
+        }
+
+        .finder-quick-cnt {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.08rem 0.4rem;
+            border-radius: 999px;
+            background: #E2E8F0;
+            color: #334155;
+        }
+
+        /* MyBar view mode switcher */
+        .mybar-view-toggle {
+            display: inline-flex;
+            background: #E8E3D9;
+            padding: 0.2rem;
+            border-radius: 10px;
+            gap: 0.18rem;
+        }
+
+        .mybar-view-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            padding: 0.3rem 0.65rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .mybar-view-btn.active {
+            background: #0F172A;
+            color: #FDE68A;
         }
 
         .home-hero-brand {
@@ -2257,7 +3181,7 @@
         }
 
         .home-hero-titles h1 {
-            font-size: 1.65rem;
+            font-size: 1.48rem;
             font-weight: 800;
             color: #FFFFFF;
             letter-spacing: -0.5px;
@@ -2265,19 +3189,22 @@
             margin: 0 0 0.15rem 0;
             background: none;
             -webkit-text-fill-color: initial;
+            white-space: nowrap;
         }
 
         .home-hero-titles .en-sub {
             font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-            font-size: 0.8rem;
+            font-size: 0.74rem;
             color: #94A3B8;
             font-weight: 700;
+            white-space: nowrap;
         }
 
         .home-hero-desc {
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             color: #CBD5E1;
             margin-bottom: 1rem;
+            word-break: keep-all;
         }
 
         .home-status-bar {
@@ -2908,61 +3835,84 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(12px);
-            border-top: 1px solid rgba(0, 0, 0, 0.08);
-            padding: 0.38rem 0.75rem calc(0.38rem + var(--safe-bottom));
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(14px);
+            border-top: 1px solid rgba(251, 191, 36, 0.18);
+            padding: 0.38rem 0.5rem calc(0.42rem + var(--safe-bottom));
             z-index: 900;
             display: flex;
             justify-content: center;
-            box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+            box-shadow: 0 -8px 26px rgba(15, 23, 42, 0.24);
         }
 
         .bottom-tab-inner {
             width: 100%;
-            max-width: 540px;
+            max-width: 600px;
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.35rem;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.22rem;
         }
 
         .bottom-tab-btn {
             border: none;
             background: transparent;
-            padding: 0.35rem 0.5rem;
-            border-radius: 12px;
+            padding: 0.36rem 0.25rem;
+            border-radius: 13px;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.12rem;
-            color: #64748B;
+            gap: 0.14rem;
+            color: #94A3B8;
             font-family: inherit;
             transition: var(--transition);
+            position: relative;
         }
 
         .bottom-tab-btn .tab-icon {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             line-height: 1.1;
         }
 
         .bottom-tab-btn .tab-label {
-            font-size: 0.74rem;
+            font-size: 0.69rem;
             font-weight: 700;
+            white-space: nowrap;
         }
 
         .bottom-tab-btn.active {
-            color: var(--primary);
-            background: #FFF5F5;
+            color: #FDE68A;
+            background: rgba(245, 158, 11, 0.16);
+        }
+
+        .bottom-tab-btn.active::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 2.5px;
+            border-radius: 999px;
+            background: #F59E0B;
         }
 
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes fadeInDown { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
 
         @media (max-width: 640px) {
-            .container { padding: 1.15rem 0.95rem; }
+            .container { padding: 1.05rem 0.9rem; }
             header h1 { font-size: 2.1rem; }
             .home-menu-grid { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+            .lounge-entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+            .lounge-entry-card { padding: 0.85rem 0.85rem; }
+            .lounge-entry-title { font-size: 0.91rem; }
+            .lounge-entry-desc { font-size: 0.74rem; }
+            .home-hero-icon { width: 48px; height: 48px; border-radius: 13px; }
+            .home-hero-titles h1 { font-size: 1.32rem; }
+            .home-hero-timer-btn { padding: 0.38rem 0.68rem; font-size: 0.74rem; }
+            .home-stat-value { font-size: 1.08rem; }
+            .finder-results-grid { grid-template-columns: 1fr; }
             .modal-content { height: 100vh; height: 100dvh; max-width: 100%; border-radius: 0; }
             .modal-body { padding: 1.1rem 1.05rem 2.5rem; }
             .recipe-header h2 { font-size: 1.55rem; }
@@ -2980,18 +3930,39 @@
 
 <div class="container">
     <!-- ==========================================
-         VIEW 1: HOME MENU DASHBOARD (앱 시작 홈 화면)
+         VIEW 1: COCKTAIL LOUNGE HOME (홈 라운지 화면)
          ========================================== -->
     <section id="view-home" class="app-view active">
         <div class="home-hero-card">
-            <div class="home-hero-brand">
-                <img class="home-hero-icon" src="./images/app-icon-192.png" alt="Developer's Cocktail Icon">
-                <div class="home-hero-titles">
-                    <h1>개발자의칵테일</h1>
-                    <span class="en-sub">&lt;/&gt; Developer's Cocktail · v1.0</span>
+            <div class="home-hero-top-row">
+                <div class="home-hero-brand" style="margin-bottom:0;">
+                    <img class="home-hero-icon" src="./images/app-icon-192.png" alt="Developer's Cocktail Icon">
+                    <div class="home-hero-titles">
+                        <h1>개발자의칵테일</h1>
+                        <span class="en-sub">&lt;/&gt; Home Bar Lounge · v1.1</span>
+                    </div>
                 </div>
+                <button id="home-hero-timer-btn" class="home-hero-timer-btn" onclick="openCustomTimerPrompt()" title="칠링·스터 독립 멀티 타이머 실행">
+                    ⏱️ 바 타이머
+                </button>
             </div>
-            <p class="home-hero-desc">지거(15·30·45ml) 계량과 알코올 도수 조절, 칠링·스터 바 타이머를 지원하는 나만의 홈바 가이드</p>
+            <p class="home-hero-desc">보유한 병과 재료로 오늘 밤 한 잔을 찾는 나만의 홈바 가이드</p>
+
+            <div class="home-stats-strip">
+                <button class="home-stat-tile" onclick="navigateToTab('mybar')">
+                    <div class="home-stat-value emerald" id="home-stat-mybar">0종</div>
+                    <div class="home-stat-label">내 홈바 재료</div>
+                </button>
+                <button class="home-stat-tile" onclick="navigateToTab('mybar')">
+                    <div class="home-stat-value" id="home-stat-ready">0잔</div>
+                    <div class="home-stat-label">바로 제조 가능</div>
+                </button>
+                <button class="home-stat-tile" onclick="openRecipesMenu({ category: 'all', glassType: 'all', mealPrepOnly: false })">
+                    <div class="home-stat-value sky" id="home-stat-total">0종</div>
+                    <div class="home-stat-label">전체 칵테일</div>
+                </button>
+            </div>
+
             <div class="home-status-bar">
                 <button id="sync-status-btn" class="sync-pill" onclick="syncRecipesFromGitHub(true)" title="웹 최신 레시피 확인 및 동기화">
                     <span id="sync-status-icon">🔄</span> <span id="sync-status-label">최신 레시피 확인 중</span>
@@ -3005,68 +3976,56 @@
             </div>
         </div>
 
+        <!-- Dual Lounge Entry: New One-by-One Search vs Existing Chip My Bar -->
+        <div class="lounge-entry-grid">
+            <button class="lounge-entry-card finder-cta" onclick="navigateToTab('finder', { focusSearch: true })">
+                <div class="lounge-entry-top">
+                    <span style="font-size:1.35rem;">🔍</span>
+                    <span class="lounge-entry-badge">NEW · 하나씩 검색</span>
+                </div>
+                <div class="lounge-entry-title">재료별 칵테일 검색</div>
+                <div class="lounge-entry-desc">재료를 하나씩 검색해 만들 수 있는 칵테일을 바로 조합해 보세요</div>
+            </button>
+            <button class="lounge-entry-card mybar-cta" onclick="navigateToTab('mybar')">
+                <div class="lounge-entry-top">
+                    <span style="font-size:1.35rem;">🧊</span>
+                    <span class="lounge-entry-badge" id="home-mybar-entry-badge">칩 선택</span>
+                </div>
+                <div class="lounge-entry-title">내 홈바 일괄 선택</div>
+                <div class="lounge-entry-desc">가진 술·음료 칩을 한눈에 체크하고 제조 가능 표로 확인</div>
+            </button>
+        </div>
+
+        <!-- Horizontal Bar Rail: Ready-to-Make Showcase -->
         <div class="home-section-block">
             <div class="home-section-header">
-                <h2>🧭 메인 메뉴</h2>
+                <h2 id="home-carousel-heading">🍸 지금 바로 만들 수 있는 한 잔</h2>
+                <button class="home-more-link" onclick="navigateToTab('mybar')">전체 표 보기 →</button>
             </div>
-            <div class="home-menu-grid">
-                <button class="home-menu-card primary-menu" onclick="openRecipesMenu({ category: 'all', mealPrepOnly: false })">
-                    <span class="home-menu-icon">📖</span>
-                    <div>
-                        <div class="home-menu-title">전체 레시피 보기 <span>›</span></div>
-                        <div class="home-menu-sub" id="home-total-recipes-sub">등록된 모든 칵테일 둘러보기</div>
-                    </div>
-                </button>
-                <button class="home-menu-card" onclick="openRecipesMenu({ category: 'all', mealPrepOnly: true })">
-                    <span class="home-menu-icon">🍃</span>
-                    <div>
-                        <div class="home-menu-title">논알콜 · 입문 모드 <span>›</span></div>
-                        <div class="home-menu-sub">버진 모히또·이지 믹스 모아보기</div>
-                    </div>
-                </button>
-                <button class="home-menu-card" onclick="openCustomTimerPrompt()">
-                    <span class="home-menu-icon">⏱️</span>
-                    <div>
-                        <div class="home-menu-title">홈바 스터 · 칠링 타이머 <span>›</span></div>
-                        <div class="home-menu-sub" id="home-timer-sub">독립 멀티 타이머 바로 실행</div>
-                    </div>
-                </button>
-                <button class="home-menu-card" onclick="navigateToTab('settings')">
-                    <span class="home-menu-icon">⚙️</span>
-                    <div>
-                        <div class="home-menu-title">도수 & 홈바 설정 <span>›</span></div>
-                        <div class="home-menu-sub" id="home-settings-sub">알코올 도수 · 계량단위 · 동기화</div>
-                    </div>
-                </button>
+            <div id="home-makeable-carousel" class="lounge-carousel"></div>
+        </div>
+
+        <!-- Unified Bar Cabinet Explorer (Base / Glass / Easy Mix) -->
+        <div class="home-section-block">
+            <div class="home-section-header">
+                <h2>🥃 바 캐비닛 탐색</h2>
+                <button class="home-more-link" onclick="openRecipesMenu({ category: 'all', glassType: 'all', mealPrepOnly: false })">전체 메뉴 →</button>
+            </div>
+            <div class="bar-cabinet-card">
+                <div class="cabinet-seg-tabs" id="home-cabinet-tabs">
+                    <button class="cabinet-seg-btn active" data-cabinet="base" onclick="setHomeCabinetTab('base')">🍸 베이스 기주별</button>
+                    <button class="cabinet-seg-btn" data-cabinet="glass" onclick="setHomeCabinetTab('glass')">🥃 글라스 종류별</button>
+                    <button class="cabinet-seg-btn" data-cabinet="easy" onclick="openRecipesMenu({ category: 'all', mealPrepOnly: true })">🍃 논알콜 · 이지믹스</button>
+                </div>
+                <div id="home-cabinet-grid" class="home-cat-grid"></div>
             </div>
         </div>
 
-        <div class="home-section-block">
-            <div class="home-section-header">
-                <h2>🧊 내 홈바 재료로 만들 수 있는 칵테일 찾기</h2>
-                <button class="home-more-link" onclick="openRecipesMenu({ category: 'all', glassType: 'all', focusMyBar: true })">상세 목록으로 보기 →</button>
-            </div>
-            <div id="home-mybar-mount"></div>
-        </div>
-
-        <div class="home-section-block">
-            <div class="home-section-header">
-                <h2>🥃 글라스 종류별 바로가기</h2>
-            </div>
-            <div id="home-glass-grid" class="home-cat-grid"></div>
-        </div>
-
-        <div class="home-section-block">
-            <div class="home-section-header">
-                <h2>🍸 베이스 기주별 바로가기</h2>
-            </div>
-            <div id="home-category-grid" class="home-cat-grid"></div>
-        </div>
-
+        <!-- Recent / Newly Added / Most Viewed -->
         <div class="home-section-block">
             <div class="home-section-header">
                 <h2 id="home-recent-heading">🕘 최근에 본 칵테일</h2>
-                <button class="home-more-link" onclick="openRecipesMenu({ category: 'all', mealPrepOnly: false, sortMode: currentSortMode })">전체 목록 보기 →</button>
+                <button class="home-more-link" onclick="openRecipesMenu({ category: 'all', mealPrepOnly: false, sortMode: currentSortMode })">전체 목록 →</button>
             </div>
             <div class="home-sort-tabs" id="home-sort-tabs">
                 <button class="home-sort-tab active" data-sort="recent_viewed" onclick="setSortMode('recent_viewed')">🕘 최근에 본 (30초+)</button>
@@ -3079,21 +4038,62 @@
     </section>
 
     <!-- ==========================================
-         VIEW 2: RECIPES BROWSER (레시피 목록 화면)
+         VIEW 2: INGREDIENT FINDER (신규 · 재료 하나씩 검색)
+         ========================================== -->
+    <section id="view-finder" class="app-view">
+        <div class="finder-hero">
+            <div class="finder-hero-title">🔍 재료로 칵테일 찾기</div>
+            <div class="finder-hero-desc">재료를 하나씩 검색해 추가하면, 해당 재료로 만들 수 있는 칵테일과 베리에이션을 즉시 찾아드려요.</div>
+            <div class="finder-search-wrap" id="finder-search-wrap">
+                <div class="finder-search-box">
+                    <span style="font-size:1.05rem;">🍋</span>
+                    <input
+                        type="text"
+                        id="finder-search-input"
+                        class="finder-search-input"
+                        placeholder="재료 이름 검색 (예: 코인트로, 진, 라임, 깔바도스, 진저에일...)"
+                        autocomplete="off"
+                    >
+                    <button type="button" class="finder-search-submit" onclick="submitFinderInput()">+ 추가</button>
+                </div>
+                <div id="finder-dropdown" class="finder-dropdown" role="listbox"></div>
+            </div>
+        </div>
+
+        <div id="finder-content-mount"></div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 3: MY BAR SELECTOR (기존 칩 선택 화면 유지)
+         ========================================== -->
+    <section id="view-mybar" class="app-view">
+        <div class="view-topbar">
+            <div class="view-topbar-left">
+                <h2>🧊 내 홈바 재료 선택</h2>
+            </div>
+            <div class="mybar-view-toggle" id="mybar-view-toggle">
+                <button class="mybar-view-btn active" data-mode="table" onclick="setMyBarDisplayMode('table')">📋 표 보기</button>
+                <button class="mybar-view-btn" data-mode="cards" onclick="setMyBarDisplayMode('cards')">🃏 카드 보기</button>
+            </div>
+        </div>
+        <div id="mybar-tab-mount"></div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 4: COCKTAIL MENU BROWSER (전체 칵테일 메뉴)
          ========================================== -->
     <section id="view-recipes" class="app-view">
         <div class="view-topbar">
             <div class="view-topbar-left">
-                <button class="back-home-btn" onclick="navigateToTab('home')">← 홈</button>
-                <h2 id="recipes-view-title">📖 레시피 목록</h2>
+                <h2 id="recipes-view-title">📖 칵테일 메뉴</h2>
             </div>
-            <button class="home-taste-pill" style="background:white; color:#991B1B; border-color:#FECACA;" onclick="navigateToTab('settings')" id="recipes-gochujang-pill">
+            <button class="home-taste-pill" style="background:white; color:#92400E; border-color:#FDE68A;" onclick="navigateToTab('settings')" id="recipes-gochujang-pill">
                 🍸 도수 100%
             </button>
         </div>
 
-        <!-- My Bar Ingredient Matcher in Recipes View -->
-        <div id="recipes-mybar-mount"></div>
+        <!-- Slim MyBar Quick Filter Strip (Chip selector lives cleanly in '내 홈바' tab) -->
+        <div id="recipes-mybar-strip" class="recipes-mybar-strip"></div>
 
         <!-- Filter & Sort Controls -->
         <div class="filter-controls">
@@ -3125,12 +4125,11 @@
     </section>
 
     <!-- ==========================================
-         VIEW 3: EXTENSIBLE SETTINGS (설정 화면)
+         VIEW 5: EXTENSIBLE SETTINGS (설정 화면)
          ========================================== -->
     <section id="view-settings" class="app-view">
         <div class="view-topbar">
             <div class="view-topbar-left">
-                <button class="back-home-btn" onclick="navigateToTab('home')">← 홈</button>
                 <h2>⚙️ 알코올 도수 & 홈바 설정</h2>
             </div>
         </div>
@@ -3138,16 +4137,24 @@
     </section>
 </div>
 
-<!-- Persistent Bottom Tab Bar -->
+<!-- Persistent Bottom Tab Bar (5-Tab Cocktail Bar Navigation) -->
 <nav id="bottom-tab-bar" class="bottom-tab-bar" aria-label="메인 하단 메뉴">
     <div class="bottom-tab-inner">
         <button class="bottom-tab-btn active" data-tab="home" onclick="navigateToTab('home')">
-            <span class="tab-icon">🏠</span>
-            <span class="tab-label">홈</span>
+            <span class="tab-icon">🍸</span>
+            <span class="tab-label">라운지</span>
+        </button>
+        <button class="bottom-tab-btn" data-tab="finder" onclick="navigateToTab('finder')">
+            <span class="tab-icon">🔍</span>
+            <span class="tab-label">재료검색</span>
+        </button>
+        <button class="bottom-tab-btn" data-tab="mybar" onclick="navigateToTab('mybar')">
+            <span class="tab-icon">🧊</span>
+            <span class="tab-label">내 홈바</span>
         </button>
         <button class="bottom-tab-btn" data-tab="recipes" onclick="navigateToTab('recipes')">
             <span class="tab-icon">📖</span>
-            <span class="tab-label">레시피</span>
+            <span class="tab-label">메뉴</span>
         </button>
         <button class="bottom-tab-btn" data-tab="settings" onclick="navigateToTab('settings')">
             <span class="tab-icon">⚙️</span>
@@ -3350,10 +4357,10 @@
         return false;
     }
 
-    function evaluateIngredientSetMatch(ingList, modeLabel = '기본 레시피') {
+    function evaluateIngredientSetMatch(ingList, modeLabel = '기본 레시피', modeId = 'base') {
         const essentials = (ingList || []).filter(isEssentialCocktailIngredient);
         if (essentials.length === 0) {
-            return { total: 0, matchedCount: 0, missingCount: 0, matchedNames: [], missingNames: [], ratio: 0, modeLabel };
+            return { total: 0, matchedCount: 0, missingCount: 0, matchedNames: [], missingNames: [], ratio: 0, modeLabel, modeId };
         }
         const matchedNames = [];
         const missingNames = [];
@@ -3372,18 +4379,19 @@
             matchedNames,
             missingNames,
             ratio: matchedNames.length / essentials.length,
-            modeLabel
+            modeLabel,
+            modeId
         };
     }
 
     function evaluateRecipeAgainstMyBar(recipe) {
         if (!recipe || myBarItems.length === 0) return null;
         const candidates = [
-            evaluateIngredientSetMatch(recipe.ingredients, '기본 레시피')
+            evaluateIngredientSetMatch(recipe.ingredients, '기본 레시피', 'base')
         ];
         for (const m of (recipe.modes || [])) {
             if (m.ingredients && m.ingredients.length > 0) {
-                candidates.push(evaluateIngredientSetMatch(m.ingredients, m.title));
+                candidates.push(evaluateIngredientSetMatch(m.ingredients, m.title, m.id));
             }
         }
         // Pick the mode/base that the user is closest to making (lowest missingCount, then highest matchedCount)
@@ -3398,6 +4406,195 @@
             isReady: best.total > 0 && best.missingCount === 0,
             isAlmost: best.total > 0 && best.missingCount === 1 && best.matchedCount >= 1
         };
+    }
+
+    // =========================================================================
+    // ONE-BY-ONE INGREDIENT FINDER CATALOG & STATE
+    // =========================================================================
+    const FINDER_STORAGE_KEY = 'cocktail_finder_selected_v1';
+    const FINDER_CATALOG = [
+        { key: 'vodka', icon: '🍸', name: '보드카', group: '기주 · 스피릿', aliases: ['vodka', '앱솔루트', '스미노프', '그레이구스'], regex: /보드카|앱솔루트|스미노프|그레이구스/i },
+        { key: 'gin', icon: '🌿', name: '드라이 진', group: '기주 · 스피릿', aliases: ['gin', '진', '봄베이', '탱커레이', '비피터', '고든스'], regex: /드라이\s*진|봄베이|탱커레이|비피터|고든스|(?:^|[\s·,(])진(?:$|[\s·,)])/i },
+        { key: 'rum', icon: '🏴‍☠️', name: '럼 (화이트·다크)', group: '기주 · 스피릿', aliases: ['rum', '화이트 럼', '다크 럼', '바카디', '하바나', '캡틴모간'], regex: /럼|바카디|하바나|캡틴모간/i },
+        { key: 'tequila', icon: '🌵', name: '데킬라', group: '기주 · 스피릿', aliases: ['tequila', '호세쿠엘보', '패트론', '돈훌리오'], regex: /데킬라|호세쿠엘보|패트론|돈훌리오/i },
+        { key: 'whisky', icon: '🥃', name: '위스키 (스카치·버번)', group: '기주 · 스피릿', aliases: ['whisky', 'whiskey', '스카치', '버번', '가쿠빈', '짐빔', '제임슨', '조니워커'], regex: /위스키|스카치|버번|가쿠빈|짐빔|제임슨|조니워커/i },
+        { key: 'calvados', icon: '🍏', name: '깔바도스 (사과 브랜디)', group: '기주 · 스피릿', aliases: ['calvados', '칼바도스', '사과 브랜디', '브랜디'], regex: /깔바도스|칼바도스|사과\s*브랜디/i },
+
+        { key: 'cointreau', icon: '🍊', name: '코인트로 (트리플섹)', group: '리큐르', aliases: ['cointreau', 'triple sec', '오렌지 리큐르', '트리플섹'], regex: /코인트로|트리플섹|오렌지\s*리큐르/i },
+        { key: 'amaretto', icon: '🌰', name: '디사론노 (아마레또)', group: '리큐르', aliases: ['amaretto', 'disaronno', '아마레또', '아몬드 리큐르'], regex: /아마레또|디사론노/i },
+        { key: 'kahlua', icon: '☕', name: '깔루아 (커피 리큐르)', group: '리큐르', aliases: ['kahlua', '커피 리큐르', '칼루아'], regex: /깔루아|커피\s*리큐르/i },
+        { key: 'peachtree', icon: '🍑', name: '피치트리 (복숭아 리큐르)', group: '리큐르', aliases: ['peachtree', 'peach', '복숭아 리큐르', '피치'], regex: /피치트리|복숭아\s*리큐르|피치\s*리큐르/i },
+
+        { key: 'tonic', icon: '🫧', name: '토닉워터', group: '믹서 · 탄산', aliases: ['tonic', '토닉', '진로토닉', '슈웹스', '피버트리'], regex: /토닉워터|토닉/i },
+        { key: 'soda', icon: '💧', name: '탄산수 (클럽소다)', group: '믹서 · 탄산', aliases: ['soda', '탄산', '클럽소다', '씨그램', '트레비'], regex: /탄산수|씨그램|트레비|클럽소다/i },
+        { key: 'ginger_ale', icon: '🍺', name: '진저에일 (진저비어)', group: '믹서 · 탄산', aliases: ['ginger ale', 'ginger beer', '진저', '진저비어'], regex: /진저에일|진저비어/i },
+        { key: 'cola', icon: '🥤', name: '콜라', group: '믹서 · 탄산', aliases: ['cola', 'coke', '코카콜라', '펩시'], regex: /콜라|코카콜라|펩시/i },
+        { key: 'cider', icon: '🥤', name: '사이다 (스프라이트)', group: '믹서 · 탄산', aliases: ['cider', 'sprite', '스프라이트', '칠성'], regex: /사이다|스프라이트|칠성/i },
+
+        { key: 'cranberry_juice', icon: '🍒', name: '크랜베리 주스', group: '주스 · 유제품', aliases: ['cranberry', '크랜베리', '크랜베리 쥬스'], regex: /크랜베리\s*주스|크랜베리/i },
+        { key: 'orange_juice', icon: '🍊', name: '오렌지 주스', group: '주스 · 유제품', aliases: ['orange juice', '오렌지', '오렌지 쥬스'], regex: /오렌지\s*주스/i },
+        { key: 'pineapple_juice', icon: '🍍', name: '파인애플 주스', group: '주스 · 유제품', aliases: ['pineapple', '파인애플'], regex: /파인애플\s*주스|파인애플/i },
+        { key: 'peach_juice', icon: '🍑', name: '복숭아 주스', group: '주스 · 유제품', aliases: ['복숭아', '피치 주스'], regex: /복숭아\s*주스|복숭아\s*시럽/i },
+        { key: 'milk_cream', icon: '🥛', name: '우유 · 생크림', group: '주스 · 유제품', aliases: ['milk', 'cream', '우유', '생크림'], regex: /우유|생크림/i },
+        { key: 'espresso', icon: '☕', name: '에스프레소 · 블랙커피', group: '주스 · 유제품', aliases: ['espresso', 'coffee', '커피', '에스프레소'], regex: /에스프레소|블랙커피/i },
+
+        { key: 'lemon', icon: '🍋', name: '레몬즙 (생레몬)', group: '시트러스 · 부재료', aliases: ['lemon', '레몬', '레몬주스', '스윗앤사워'], regex: /레몬|스윗앤사워/i },
+        { key: 'lime', icon: '🍋‍🟩', name: '라임즙 (생라임)', group: '시트러스 · 부재료', aliases: ['lime', '라임', '라임주스'], regex: /라임/i },
+        { key: 'sugar_syrup', icon: '🍯', name: '심플시럽 · 설탕', group: '시트러스 · 부재료', aliases: ['syrup', 'sugar', '설탕', '시럽', '심플시럽', '아가베'], regex: /설탕|심플시럽|아가베\s*시럽/i },
+        { key: 'grenadine', icon: '🌺', name: '그레나딘 시럽', group: '시트러스 · 부재료', aliases: ['grenadine', '그레나딘', '석류시럽'], regex: /그레나딘/i },
+        { key: 'mint', icon: '🌿', name: '생민트 잎', group: '시트러스 · 부재료', aliases: ['mint', '민트', '애플민트', '스피어민트'], regex: /민트/i },
+        { key: 'salt', icon: '🧂', name: '소금 (솔트 리밍)', group: '시트러스 · 부재료', aliases: ['salt', '소금'], regex: /소금/i },
+        { key: 'bitters', icon: '💧', name: '앙고스투라 비터스', group: '시트러스 · 부재료', aliases: ['bitters', '비터스', '앙고스투라'], regex: /비터스|앙고스투라/i },
+        { key: 'earl_grey', icon: '🫖', name: '얼그레이 시럽 · 홍차', group: '시트러스 · 부재료', aliases: ['earl grey', '얼그레이', '홍차'], regex: /얼그레이|홍차/i },
+        { key: 'egg_white', icon: '🥚', name: '계란 흰자', group: '시트러스 · 부재료', aliases: ['egg white', '계란', '흰자'], regex: /계란\s*흰자/i }
+    ];
+
+    function loadFinderSelectedKeys() {
+        try {
+            const raw = localStorage.getItem(FINDER_STORAGE_KEY);
+            if (!raw) return [];
+            const arr = JSON.parse(raw);
+            return Array.isArray(arr) ? arr.filter(Boolean) : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    let finderSelectedKeys = loadFinderSelectedKeys();
+    let finderMatchMode = 'and'; // 'and' | 'or'
+    let finderHighlightIndex = -1;
+    let homeCabinetTab = 'base'; // 'base' | 'glass'
+    let myBarDisplayMode = 'table'; // 'table' | 'cards'
+
+    function saveFinderSelectedKeys() {
+        try {
+            localStorage.setItem(FINDER_STORAGE_KEY, JSON.stringify(finderSelectedKeys));
+        } catch (_) {}
+    }
+
+    function getFinderItemMeta(keyOrCustom) {
+        const found = FINDER_CATALOG.find(c => c.key === keyOrCustom);
+        if (found) return found;
+        return {
+            key: keyOrCustom,
+            icon: '🧪',
+            name: keyOrCustom,
+            group: '직접 검색',
+            aliases: [],
+            regex: null
+        };
+    }
+
+    function doesFinderTokenMatchIngredient(token, ingName) {
+        if (!token || !ingName) return false;
+        const cat = FINDER_CATALOG.find(c => c.key === token);
+        if (cat) return cat.regex.test(ingName);
+        const low = token.toLowerCase().trim();
+        return low ? ingName.toLowerCase().includes(low) : false;
+    }
+
+    function mapIngredientNameToFinderKey(ingName) {
+        if (!ingName) return '';
+        for (const cat of FINDER_CATALOG) {
+            if (cat.regex.test(ingName)) return cat.key;
+        }
+        return normalizeShortIngLabel(ingName);
+    }
+
+    function getRecipeVariantCandidates(recipe) {
+        const list = [{
+            modeId: 'base',
+            modeLabel: '클래식 기본',
+            ingredients: recipe.ingredients || []
+        }];
+        for (const m of (recipe.modes || [])) {
+            if (m.ingredients && m.ingredients.length > 0) {
+                list.push({
+                    modeId: m.id,
+                    modeLabel: m.title.replace(/^[^\w가-힣]+/, '').trim() || m.title,
+                    ingredients: m.ingredients
+                });
+            }
+        }
+        return list;
+    }
+
+    function evaluateVariantForFinder(variant, selectedTokens) {
+        const allIngs = variant.ingredients || [];
+        const essentials = allIngs.filter(isEssentialCocktailIngredient);
+
+        const matchedTokenSet = new Set();
+        const matchedIngEntries = [];
+        const missingEssentialEntries = [];
+
+        for (const ing of allIngs) {
+            let hit = false;
+            for (const tok of selectedTokens) {
+                if (doesFinderTokenMatchIngredient(tok, ing.name)) {
+                    matchedTokenSet.add(tok);
+                    hit = true;
+                }
+            }
+            if (hit) {
+                matchedIngEntries.push(ing);
+            } else if (isEssentialCocktailIngredient(ing)) {
+                missingEssentialEntries.push(ing);
+            }
+        }
+
+        const matchedCount = matchedTokenSet.size;
+        const allSelectedMatched = selectedTokens.length > 0 && matchedCount === selectedTokens.length;
+        const essentialMatchedCount = essentials.length - missingEssentialEntries.length;
+        const isReady = essentials.length > 0 && missingEssentialEntries.length === 0 && matchedCount > 0;
+        const coverageRatio = essentials.length > 0 ? essentialMatchedCount / essentials.length : 0;
+
+        return {
+            modeId: variant.modeId,
+            modeLabel: variant.modeLabel,
+            matchedCount,
+            totalSelected: selectedTokens.length,
+            allSelectedMatched,
+            matchedIngEntries,
+            missingEssentialEntries,
+            essentialTotal: essentials.length,
+            essentialMatchedCount,
+            isReady,
+            coverageRatio
+        };
+    }
+
+    function evaluateRecipeForFinder(recipe, selectedTokens) {
+        if (!recipe || !selectedTokens || selectedTokens.length === 0) return null;
+        const variants = getRecipeVariantCandidates(recipe).map(v => evaluateVariantForFinder(v, selectedTokens));
+        const matchingVariants = variants.filter(v => v.matchedCount > 0);
+        if (matchingVariants.length === 0) return null;
+
+        matchingVariants.sort((a, b) => {
+            if (a.isReady !== b.isReady) return a.isReady ? -1 : 1;
+            if (a.allSelectedMatched !== b.allSelectedMatched) return a.allSelectedMatched ? -1 : 1;
+            if (b.matchedCount !== a.matchedCount) return b.matchedCount - a.matchedCount;
+            if (a.missingEssentialEntries.length !== b.missingEssentialEntries.length) {
+                return a.missingEssentialEntries.length - b.missingEssentialEntries.length;
+            }
+            return b.coverageRatio - a.coverageRatio;
+        });
+
+        const best = matchingVariants[0];
+        const extraMatchingModes = matchingVariants.slice(1).filter(v => v.allSelectedMatched || v.isReady);
+        return {
+            ...best,
+            extraMatchingCount: extraMatchingModes.length
+        };
+    }
+
+    function countRecipesMatchingTokens(tokens) {
+        if (!tokens || tokens.length === 0) return 0;
+        let cnt = 0;
+        for (const r of allRecipes) {
+            const ev = evaluateRecipeForFinder(r, tokens);
+            if (ev && ev.allSelectedMatched) cnt++;
+        }
+        return cnt;
     }
     let currentSortMode = loadSavedSortMode(); // 'recent_viewed' | 'newly_added' | 'most_viewed'
     let activeRecipeId = null;
@@ -3985,11 +5182,11 @@
     }
 
     function renderTimerDock() {
-        const homeTimerSub = document.getElementById('home-timer-sub');
-        if (homeTimerSub) {
-            homeTimerSub.textContent = activeTimers.length > 0
-                ? `현재 실행 중 ${activeTimers.length}개 · 탭해서 추가`
-                : '독립 멀티 타이머 바로 실행';
+        const homeTimerBtn = document.getElementById('home-hero-timer-btn');
+        if (homeTimerBtn) {
+            homeTimerBtn.textContent = activeTimers.length > 0
+                ? `⏱️ 타이머 (${activeTimers.length})`
+                : '⏱️ 바 타이머';
         }
         const dock = document.getElementById('floating-timer-dock');
         if (!dock) return;
@@ -4859,6 +6056,7 @@
         setupFilterTabs();
         applyFilter();
         renderHomeDashboard();
+        renderFinderView();
         updateGochujangPillsUI();
         if (currentTab === 'settings') {
             renderSettingsView();
@@ -5151,7 +6349,8 @@
     }
 
     function navigateToTab(tabName, options = {}) {
-        const target = (tabName === 'recipes' || tabName === 'settings') ? tabName : 'home';
+        const validTabs = ['home', 'finder', 'mybar', 'recipes', 'settings'];
+        const target = validTabs.includes(tabName) ? tabName : 'home';
         const pushHistory = options.pushHistory !== false;
         const prevTab = currentTab;
         currentTab = target;
@@ -5165,6 +6364,16 @@
 
         if (target === 'home') {
             renderHomeDashboard();
+        } else if (target === 'finder') {
+            renderFinderView();
+            if (options.focusSearch) {
+                setTimeout(() => {
+                    const inp = document.getElementById('finder-search-input');
+                    if (inp) inp.focus();
+                }, 80);
+            }
+        } else if (target === 'mybar') {
+            renderMyBarMatchers();
         } else if (target === 'settings') {
             renderSettingsView();
         } else if (target === 'recipes') {
@@ -5193,6 +6402,14 @@
     }
 
     function openRecipesMenu({ category = 'all', glassType = 'all', mealPrepOnly = false, sortMode = null, focusMyBar = false } = {}) {
+        if (focusMyBar) {
+            navigateToTab('mybar');
+            setTimeout(() => {
+                const inp = document.getElementById('mybar-input-mybar');
+                if (inp) inp.focus();
+            }, 80);
+            return;
+        }
         currentCategory = category;
         currentGlassType = glassType;
         mealPrepOnlyFilter = !!mealPrepOnly;
@@ -5203,12 +6420,6 @@
         if (searchInput) searchInput.value = '';
         updateRecipesViewHeading();
         navigateToTab('recipes');
-        if (focusMyBar) {
-            setTimeout(() => {
-                const inp = document.getElementById('mybar-input-recipes');
-                if (inp) inp.focus();
-            }, 80);
-        }
     }
 
     function updateRecipesViewHeading() {
@@ -5221,9 +6432,9 @@
         } else if (currentGlassType !== 'all') {
             titleEl.textContent = `${getGlassIcon(currentGlassType)} ${currentGlassType} 칵테일`;
         } else if (currentCategory !== 'all') {
-            titleEl.textContent = `📖 ${currentCategory} 레시피`;
+            titleEl.textContent = `📖 ${currentCategory} 메뉴`;
         } else {
-            titleEl.textContent = '📖 전체 칵테일 레시피';
+            titleEl.textContent = '📖 전체 칵테일 메뉴';
         }
     }
 
@@ -5241,6 +6452,7 @@
         }
         saveMyBarItems();
         renderMyBarMatchers();
+        renderHomeDashboard();
         applyFilter();
     }
 
@@ -5252,7 +6464,6 @@
         const parts = raw.split(/[,/·]+|\s+/).map(x => x.trim()).filter(Boolean);
         let addedAny = false;
         for (const p of parts) {
-            // Map to canonical key if it matches a catalog item label or regex
             const foundCat = MY_BAR_CATALOG.find(c =>
                 c.label.toLowerCase().includes(p.toLowerCase()) || c.regex.test(p)
             );
@@ -5266,6 +6477,7 @@
         if (addedAny) {
             saveMyBarItems();
             renderMyBarMatchers();
+            renderHomeDashboard();
             applyFilter();
             showToast('🧊 보유 재료가 추가되었습니다!');
         }
@@ -5276,19 +6488,20 @@
         onlyMakeableFilter = false;
         saveMyBarItems();
         renderMyBarMatchers();
+        renderHomeDashboard();
         applyFilter();
         showToast('🧊 선택한 보유 재료가 초기화되었습니다.');
     }
 
     function toggleOnlyMakeableFilter() {
         if (myBarItems.length === 0) {
-            showToast('먼저 보유한 재료를 1개 이상 선택하거나 입력해 주세요!');
+            showToast('먼저 내 홈바 탭에서 보유 재료를 1개 이상 선택해 주세요!');
             return;
         }
         onlyMakeableFilter = !onlyMakeableFilter;
         renderMyBarMatchers();
         applyFilter();
-        if (currentTab === 'home' && onlyMakeableFilter) {
+        if (currentTab === 'mybar' && onlyMakeableFilter) {
             openRecipesMenu({ category: 'all', glassType: 'all' });
         }
     }
@@ -5297,6 +6510,7 @@
         myBarItems = [...USER_CURRENT_BAR_PRESET];
         saveMyBarItems();
         renderMyBarMatchers();
+        renderHomeDashboard();
         applyFilter();
         showToast('🍸 내 홈바 보유 재료 17종(+기본 부재료)이 일괄 선택되었습니다!');
     }
@@ -5311,6 +6525,14 @@
             myBarTableSortKey = key;
             myBarTableSortDir = 'asc';
         }
+        renderMyBarMatchers();
+    }
+
+    function setMyBarDisplayMode(mode) {
+        myBarDisplayMode = mode === 'cards' ? 'cards' : 'table';
+        document.querySelectorAll('#mybar-view-toggle .mybar-view-btn[data-mode]').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-mode') === myBarDisplayMode);
+        });
         renderMyBarMatchers();
     }
 
@@ -5356,7 +6578,6 @@
                     const cmp = (a.recipe.category || '').localeCompare(b.recipe.category || '', 'ko');
                     return (cmp !== 0 ? cmp : a.statusRank - b.statusRank) * dirMul;
                 }
-                // default: 'status' (제조 가능 먼저, 그 안에서 베이스 -> 이름순)
                 if (a.statusRank !== b.statusRank) return (a.statusRank - b.statusRank) * dirMul;
                 const catCmp = (a.recipe.category || '').localeCompare(b.recipe.category || '', 'ko');
                 if (catCmp !== 0) return catCmp;
@@ -5368,32 +6589,83 @@
                 return `<span class="sort-arrow">${myBarTableSortDir === 'asc' ? '▲' : '▼'}</span>`;
             };
 
-            const tableRowsHtml = combinedRows.map(({ recipe, ev }) => {
-                const safeId = recipe.id.replace(/'/g, "\\'");
-                const badgeHtml = ev.isReady
-                    ? '<span class="mybar-status-badge ready">✅ 가능</span>'
-                    : '<span class="mybar-status-badge almost">🤏 1개 부족</span>';
-                const cleanMode = (ev.modeLabel && ev.modeLabel !== '기본 레시피')
-                    ? ev.modeLabel.replace(/^[^\w가-힣]+/, '').trim()
-                    : '';
-                const subNoteHtml = ev.isReady
-                    ? (cleanMode ? `<div class="mybar-cocktail-sub">🎛️ ${cleanMode}</div>` : '')
-                    : `<div class="mybar-cocktail-sub missing">+ ${ev.missingNames.join(', ')} 필요</div>`;
-                const glassTxt = `${getGlassIcon(recipe.glassType)} ${shortGlassLabel(recipe.glassType)}`;
-                const baseTxt = shortBaseLabel(recipe.category);
+            const resultsBodyHtml = myBarDisplayMode === 'cards'
+                ? `<div class="finder-results-grid" style="margin-top:0.4rem;">
+                    ${combinedRows.map(({ recipe, ev }) => {
+                        const safeId = recipe.id.replace(/'/g, "\\'");
+                        const safeMode = (ev.modeId || 'base').replace(/'/g, "\\'");
+                        const thumbHtml = recipe.heroImage
+                            ? `<img src="${recipe.heroImage}" alt="${recipe.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleRecipeImgError(this, '${recipe.icon}')">`
+                            : `${recipe.icon}`;
+                        const cleanMode = (ev.modeLabel && ev.modeLabel !== '기본 레시피')
+                            ? ev.modeLabel.replace(/^[^\w가-힣]+/, '').trim()
+                            : '';
+                        return `
+                            <div class="finder-result-card ${ev.isReady ? 'ready' : ''}" onclick="openRecipe('${safeId}', true, '${safeMode}')">
+                                <div class="finder-result-top">
+                                    <div class="finder-result-thumb">${thumbHtml}</div>
+                                    <div class="finder-result-meta">
+                                        <div class="finder-result-badges">
+                                            ${ev.isReady
+                                                ? `<span class="finder-badge ready">✅ 바로 제조 가능</span>`
+                                                : `<span class="finder-badge match">🤏 재료 1개 부족</span>`}
+                                            ${cleanMode ? `<span class="finder-badge mode">🎛️ ${cleanMode}</span>` : ''}
+                                        </div>
+                                        <div class="finder-result-title">${recipe.title}</div>
+                                        <div class="finder-result-sub">${getGlassIcon(recipe.glassType)} ${shortGlassLabel(recipe.glassType)} · ${shortBaseLabel(recipe.category)} · ${recipe.time}</div>
+                                    </div>
+                                </div>
+                                <div class="finder-result-ings">
+                                    <div class="finder-ing-row">
+                                        ${ev.matchedNames.map(n => `<span class="finder-ing-tag matched">✓ ${n}</span>`).join('')}
+                                        ${ev.missingNames.map(n => `<span class="finder-ing-tag missing">+ 필요: ${n}</span>`).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>`
+                : `<div class="mybar-table-wrap">
+                    <table class="mybar-result-table">
+                        <thead>
+                            <tr>
+                                <th onclick="setMyBarTableSort('status')">상태${sortArrow('status')}</th>
+                                <th onclick="setMyBarTableSort('title')">칵테일${sortArrow('title')}</th>
+                                <th onclick="setMyBarTableSort('glass')">글라스${sortArrow('glass')}</th>
+                                <th onclick="setMyBarTableSort('category')">베이스${sortArrow('category')}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${combinedRows.map(({ recipe, ev }) => {
+                                const safeId = recipe.id.replace(/'/g, "\\'");
+                                const safeMode = (ev.modeId || 'base').replace(/'/g, "\\'");
+                                const badgeHtml = ev.isReady
+                                    ? '<span class="mybar-status-badge ready">✅ 가능</span>'
+                                    : '<span class="mybar-status-badge almost">🤏 1개 부족</span>';
+                                const cleanMode = (ev.modeLabel && ev.modeLabel !== '기본 레시피')
+                                    ? ev.modeLabel.replace(/^[^\w가-힣]+/, '').trim()
+                                    : '';
+                                const subNoteHtml = ev.isReady
+                                    ? (cleanMode ? `<div class="mybar-cocktail-sub">🎛️ ${cleanMode}</div>` : '')
+                                    : `<div class="mybar-cocktail-sub missing">+ ${ev.missingNames.join(', ')} 필요</div>`;
+                                const glassTxt = `${getGlassIcon(recipe.glassType)} ${shortGlassLabel(recipe.glassType)}`;
+                                const baseTxt = shortBaseLabel(recipe.category);
 
-                return `
-                    <tr onclick="openRecipe('${safeId}')">
-                        <td>${badgeHtml}</td>
-                        <td class="mybar-cocktail-cell">
-                            <div class="mybar-cocktail-name">${recipe.icon} ${recipe.title}</div>
-                            ${subNoteHtml}
-                        </td>
-                        <td class="mybar-col-compact">${glassTxt}</td>
-                        <td class="mybar-col-compact">${baseTxt}</td>
-                    </tr>
-                `;
-            }).join('');
+                                return `
+                                    <tr onclick="openRecipe('${safeId}', true, '${safeMode}')">
+                                        <td>${badgeHtml}</td>
+                                        <td class="mybar-cocktail-cell">
+                                            <div class="mybar-cocktail-name">${recipe.icon} ${recipe.title}</div>
+                                            ${subNoteHtml}
+                                        </td>
+                                        <td class="mybar-col-compact">${glassTxt}</td>
+                                        <td class="mybar-col-compact">${baseTxt}</td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>`;
 
             summaryHtml = `
                 <div class="mybar-summary-bar visible">
@@ -5402,25 +6674,9 @@
                             <span class="mybar-count-pill ready">✅ 지금 바로 제조 가능 ${readyRecipes.length}종</span>
                             ${almostRecipes.length > 0 ? `<span class="mybar-count-pill almost">🤏 재료 1개 부족 ${almostRecipes.length}종</span>` : ''}
                         </div>
-                        <span class="mybar-summary-hint">항목 터치 시 레시피 열기 · 열 제목 터치 시 정렬</span>
+                        <span class="mybar-summary-hint">${myBarDisplayMode === 'table' ? '항목 터치 시 레시피 열기 · 열 제목 터치 시 정렬' : '카드 터치 시 해당 모드로 바로 열기'}</span>
                     </div>
-                    ${combinedRows.length > 0 ? `
-                        <div class="mybar-table-wrap">
-                            <table class="mybar-result-table">
-                                <thead>
-                                    <tr>
-                                        <th onclick="setMyBarTableSort('status')">상태${sortArrow('status')}</th>
-                                        <th onclick="setMyBarTableSort('title')">칵테일${sortArrow('title')}</th>
-                                        <th onclick="setMyBarTableSort('glass')">글라스${sortArrow('glass')}</th>
-                                        <th onclick="setMyBarTableSort('category')">베이스${sortArrow('category')}</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${tableRowsHtml}
-                                </tbody>
-                            </table>
-                        </div>
-                    ` : `
+                    ${combinedRows.length > 0 ? resultsBodyHtml : `
                         <div style="color:#64748B; font-size:0.82rem; padding:0.4rem 0.2rem;">
                             아직 모든 필수 재료가 모인 칵테일이 없습니다. 위에서 보유 재료를 더 선택해 보세요!
                         </div>
@@ -5442,7 +6698,7 @@
                         </button>
                         ${myBarItems.length > 0 ? `
                             <button class="mybar-filter-btn ${onlyMakeableFilter ? 'active' : ''}" onclick="toggleOnlyMakeableFilter()">
-                                ${onlyMakeableFilter ? '✓ 만들 수 있는 칵테일만 표시 중' : '🍸 만들 수 있는 칵테일만 보기'}
+                                ${onlyMakeableFilter ? '✓ 메뉴 탭 필터 ON' : '📖 메뉴 탭에서 보기'}
                             </button>
                             <button class="mybar-clear-btn" onclick="clearMyBarItems()">↺ 전체 해제</button>
                         ` : ''}
@@ -5482,38 +6738,567 @@
         `;
     }
 
-    function renderMyBarMatchers() {
-        const homeMount = document.getElementById('home-mybar-mount');
-        if (homeMount) homeMount.innerHTML = buildMyBarMatcherHtml('home');
-        const recMount = document.getElementById('recipes-mybar-mount');
-        if (recMount) recMount.innerHTML = buildMyBarMatcherHtml('recipes');
+    function renderRecipesMyBarStrip() {
+        const stripEl = document.getElementById('recipes-mybar-strip');
+        if (!stripEl) return;
+        let readyCnt = 0;
+        let almostCnt = 0;
+        if (myBarItems.length > 0) {
+            for (const r of allRecipes) {
+                const ev = evaluateRecipeAgainstMyBar(r);
+                if (!ev) continue;
+                if (ev.isReady) readyCnt++;
+                else if (ev.isAlmost) almostCnt++;
+            }
+        }
+        stripEl.innerHTML = `
+            <div class="recipes-mybar-strip-info">
+                <span>🧊 내 홈바 ${myBarItems.length}종</span>
+                ${myBarItems.length > 0
+                    ? `<span style="color:#6EE7B7;">✅ 가능 ${readyCnt}종</span>${almostCnt > 0 ? `<span style="color:#FDE68A;">· 1개 부족 ${almostCnt}종</span>` : ''}`
+                    : `<span style="color:#CBD5E1;">재료를 선택하면 제조 가능 여부가 표시돼요</span>`}
+            </div>
+            <div class="recipes-mybar-strip-actions">
+                ${myBarItems.length > 0 ? `
+                    <button class="strip-btn ${onlyMakeableFilter ? 'active' : ''}" onclick="toggleOnlyMakeableFilter()">
+                        ${onlyMakeableFilter ? '✓ 제조 가능만 보기 ON' : '🍸 제조 가능만 보기'}
+                    </button>
+                ` : ''}
+                <button class="strip-btn" onclick="navigateToTab('mybar')">🧊 재료 선택</button>
+                <button class="strip-btn amber" onclick="navigateToTab('finder', { focusSearch: true })">🔍 재료 검색</button>
+            </div>
+        `;
     }
 
-    function renderHomeDashboard() {
-        const totalSub = document.getElementById('home-total-recipes-sub');
-        if (totalSub) {
-            totalSub.textContent = `총 ${allRecipes.length}종 등록 · 원하는 정렬로 둘러보기`;
-        }
-        updateGochujangPillsUI();
+    function renderMyBarMatchers() {
+        const mybarTabMount = document.getElementById('mybar-tab-mount');
+        if (mybarTabMount) mybarTabMount.innerHTML = buildMyBarMatcherHtml('mybar');
+        renderRecipesMyBarStrip();
+    }
 
-        // Update Home Sort Tabs active state
-        document.querySelectorAll('#home-sort-tabs .home-sort-tab[data-sort]').forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-sort') === currentSortMode);
+    // =========================================================================
+    // NEW TAB: ONE-BY-ONE INGREDIENT FINDER CONTROLLER
+    // =========================================================================
+    function getFinderAutocompleteMatches(queryRaw) {
+        const q = (queryRaw || '').trim().toLowerCase();
+        const scored = [];
+        for (const item of FINDER_CATALOG) {
+            if (finderSelectedKeys.includes(item.key)) continue;
+            const haystacks = [item.name.toLowerCase(), item.group.toLowerCase(), ...(item.aliases || []).map(a => a.toLowerCase())];
+            let matchScore = 0;
+            if (!q) {
+                matchScore = 1;
+            } else if (item.name.toLowerCase().startsWith(q) || (item.aliases || []).some(a => a.toLowerCase() === q)) {
+                matchScore = 4;
+            } else if ((item.aliases || []).some(a => a.toLowerCase().startsWith(q))) {
+                matchScore = 3;
+            } else if (haystacks.some(h => h.includes(q))) {
+                matchScore = 2;
+            }
+            if (matchScore === 0) continue;
+
+            const totalWithThis = countRecipesMatchingTokens([item.key]);
+            if (totalWithThis === 0 && !q) continue;
+            const pairedCount = finderSelectedKeys.length > 0
+                ? countRecipesMatchingTokens([...finderSelectedKeys, item.key])
+                : totalWithThis;
+            scored.push({ item, matchScore, totalWithThis, pairedCount });
+        }
+
+        scored.sort((a, b) => {
+            if (b.matchScore !== a.matchScore) return b.matchScore - a.matchScore;
+            if (finderSelectedKeys.length > 0 && b.pairedCount !== a.pairedCount) return b.pairedCount - a.pairedCount;
+            return b.totalWithThis - a.totalWithThis;
+        });
+        return scored.slice(0, 12);
+    }
+
+    function closeFinderDropdown() {
+        const dd = document.getElementById('finder-dropdown');
+        if (dd) dd.classList.remove('open');
+        finderHighlightIndex = -1;
+    }
+
+    function renderFinderDropdown() {
+        const inp = document.getElementById('finder-search-input');
+        const dd = document.getElementById('finder-dropdown');
+        if (!inp || !dd) return;
+        const raw = inp.value.trim();
+        const matches = getFinderAutocompleteMatches(raw);
+
+        if (matches.length === 0 && !raw) {
+            closeFinderDropdown();
+            return;
+        }
+
+        let html = matches.map((m, idx) => {
+            const countText = finderSelectedKeys.length > 0
+                ? (m.pairedCount > 0 ? `함께 ${m.pairedCount}종` : `단독 ${m.totalWithThis}종`)
+                : `${m.totalWithThis}종 칵테일`;
+            const countCls = (finderSelectedKeys.length > 0 && m.pairedCount > 0) ? 'finder-dd-count pairing' : 'finder-dd-count';
+            return `
+                <button
+                    type="button"
+                    class="finder-dropdown-item ${idx === finderHighlightIndex ? 'highlighted' : ''}"
+                    data-finder-key="${m.item.key}"
+                    onmousedown="event.preventDefault(); addFinderIngredient('${m.item.key}')"
+                >
+                    <div class="finder-dd-left">
+                        <span class="finder-dd-icon">${m.item.icon}</span>
+                        <div>
+                            <div class="finder-dd-name">${m.item.name}</div>
+                            <div class="finder-dd-group">${m.item.group}</div>
+                        </div>
+                    </div>
+                    <span class="${countCls}">${countText}</span>
+                </button>
+            `;
+        }).join('');
+
+        if (raw && !matches.some(m => m.item.name.toLowerCase() === raw.toLowerCase())) {
+            const safeRaw = raw.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            html += `
+                <button
+                    type="button"
+                    class="finder-dropdown-item ${finderHighlightIndex === matches.length ? 'highlighted' : ''}"
+                    data-finder-custom="${safeRaw}"
+                    onmousedown="event.preventDefault(); addFinderIngredient('${safeRaw}')"
+                >
+                    <div class="finder-dd-left">
+                        <span class="finder-dd-icon">🔎</span>
+                        <div>
+                            <div class="finder-dd-name">"${raw}" 직접 검색 추가</div>
+                            <div class="finder-dd-group">레시피 재료명에서 직접 찾기</div>
+                        </div>
+                    </div>
+                    <span class="finder-dd-count">+ 추가</span>
+                </button>
+            `;
+        }
+
+        dd.innerHTML = html;
+        dd.classList.add('open');
+    }
+
+    function addFinderIngredient(keyOrCustom, event) {
+        if (event) event.stopPropagation();
+        const trimmed = (keyOrCustom || '').trim();
+        if (!trimmed) return;
+
+        // Normalize to catalog key if text matches a catalog entry
+        let target = trimmed;
+        if (!FINDER_CATALOG.some(c => c.key === target)) {
+            const matched = FINDER_CATALOG.find(c =>
+                c.name.toLowerCase() === trimmed.toLowerCase() ||
+                (c.aliases || []).some(a => a.toLowerCase() === trimmed.toLowerCase()) ||
+                c.regex.test(trimmed)
+            );
+            if (matched) target = matched.key;
+        }
+
+        if (!finderSelectedKeys.includes(target)) {
+            finderSelectedKeys.push(target);
+            saveFinderSelectedKeys();
+        }
+        const inp = document.getElementById('finder-search-input');
+        if (inp) inp.value = '';
+        closeFinderDropdown();
+        renderFinderView();
+    }
+
+    function removeFinderIngredient(keyOrCustom) {
+        finderSelectedKeys = finderSelectedKeys.filter(k => k !== keyOrCustom);
+        saveFinderSelectedKeys();
+        renderFinderView();
+    }
+
+    function clearFinderIngredients() {
+        finderSelectedKeys = [];
+        saveFinderSelectedKeys();
+        renderFinderView();
+        showToast('🔍 검색 재료를 초기화했습니다.');
+    }
+
+    function setFinderMatchMode(mode) {
+        finderMatchMode = mode === 'or' ? 'or' : 'and';
+        renderFinderView();
+    }
+
+    function copyFinderToMyBar() {
+        if (finderSelectedKeys.length === 0) return;
+        let added = 0;
+        for (const k of finderSelectedKeys) {
+            if (!myBarItems.includes(k)) {
+                myBarItems.push(k);
+                added++;
+            }
+        }
+        saveMyBarItems();
+        renderMyBarMatchers();
+        renderHomeDashboard();
+        showToast(added > 0 ? `🧊 ${added}개 재료를 내 홈바에 추가했습니다!` : '🧊 이미 내 홈바에 모두 등록된 재료입니다.');
+    }
+
+    function submitFinderInput() {
+        const inp = document.getElementById('finder-search-input');
+        if (!inp) return;
+        const raw = inp.value.trim();
+        if (!raw) {
+            inp.focus();
+            renderFinderDropdown();
+            return;
+        }
+        const matches = getFinderAutocompleteMatches(raw);
+        if (finderHighlightIndex >= 0 && finderHighlightIndex < matches.length) {
+            addFinderIngredient(matches[finderHighlightIndex].item.key);
+        } else if (matches.length > 0 && matches[0].matchScore >= 3) {
+            addFinderIngredient(matches[0].item.key);
+        } else if (matches.length === 1) {
+            addFinderIngredient(matches[0].item.key);
+        } else {
+            addFinderIngredient(raw);
+        }
+    }
+
+    function getNextIngredientSuggestions() {
+        if (finderSelectedKeys.length === 0) return [];
+        const tally = new Map(); // key -> { key, totalMatches, completesCount }
+
+        for (const r of allRecipes) {
+            for (const variant of getRecipeVariantCandidates(r)) {
+                const ev = evaluateVariantForFinder(variant, finderSelectedKeys);
+                if (!ev.allSelectedMatched || ev.missingEssentialEntries.length === 0) continue;
+                const seenInVariant = new Set();
+                for (const missingIng of ev.missingEssentialEntries) {
+                    const mKey = mapIngredientNameToFinderKey(missingIng.name);
+                    if (!mKey || finderSelectedKeys.includes(mKey) || seenInVariant.has(mKey)) continue;
+                    seenInVariant.add(mKey);
+                    const rec = tally.get(mKey) || { key: mKey, totalMatches: 0, completesCount: 0 };
+                    rec.totalMatches += 1;
+                    if (ev.missingEssentialEntries.length === 1) rec.completesCount += 1;
+                    tally.set(mKey, rec);
+                }
+            }
+        }
+
+        return Array.from(tally.values())
+            .sort((a, b) => {
+                if (b.completesCount !== a.completesCount) return b.completesCount - a.completesCount;
+                return b.totalMatches - a.totalMatches;
+            })
+            .slice(0, 8);
+    }
+
+    function buildFinderResultCardHtml(recipe, ev) {
+        const safeId = recipe.id.replace(/'/g, "\\'");
+        const safeMode = (ev.modeId || 'base').replace(/'/g, "\\'");
+        const thumbHtml = recipe.heroImage
+            ? `<img src="${recipe.heroImage}" alt="${recipe.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleRecipeImgError(this, '${recipe.icon}')">`
+            : `${recipe.icon}`;
+        const isVariation = ev.modeId && ev.modeId !== 'base';
+
+        const statusBadge = ev.isReady
+            ? `<span class="finder-badge ready">✅ 지금 바로 제조 가능!</span>`
+            : `<span class="finder-badge match">🎯 ${ev.matchedCount}/${ev.totalSelected} 일치 · 추가 ${ev.missingEssentialEntries.length}개</span>`;
+
+        const shortModeLabel = (ev.modeLabel || '').split('(')[0].trim() || ev.modeLabel;
+        const modeBadge = isVariation
+            ? `<span class="finder-badge mode">🎛️ ${shortModeLabel}</span>`
+            : '';
+
+        const extraBadge = ev.extraMatchingCount > 0
+            ? `<span class="finder-badge" style="background:#F1F5F9; color:#334155;">+${ev.extraMatchingCount}종 모드</span>`
+            : '';
+
+        const matchedTagsHtml = ev.matchedIngEntries.map(ing => {
+            const label = normalizeShortIngLabel(ing.name);
+            const rawAmt = ing.rawAmount || ing.amount || '';
+            const fmt = rawAmt ? formatAmountByUnitPreference(rawAmt, appSettings.unitPreference) : null;
+            const shortAmt = fmt ? (fmt.primaryAmt || fmt.fullAmt || '') : '';
+            return `<span class="finder-ing-tag matched">✓ ${label}${shortAmt ? ` · ${shortAmt}` : ''}</span>`;
+        }).join('');
+
+        const missingTagsHtml = ev.missingEssentialEntries.map(ing => {
+            const label = normalizeShortIngLabel(ing.name);
+            const mappedKey = mapIngredientNameToFinderKey(ing.name).replace(/'/g, "\\'");
+            return `<button type="button" class="finder-ing-tag missing" onclick="addFinderIngredient('${mappedKey}', event)" title="눌러서 검색 재료에 추가">+ ${label}</button>`;
+        }).join('');
+
+        return `
+            <div class="finder-result-card ${ev.isReady ? 'ready' : ''}" onclick="openRecipe('${safeId}', true, '${safeMode}')">
+                <div class="finder-result-top">
+                    <div class="finder-result-thumb">${thumbHtml}</div>
+                    <div class="finder-result-meta">
+                        <div class="finder-result-badges">
+                            ${statusBadge}
+                            ${modeBadge}
+                            ${extraBadge}
+                        </div>
+                        <div class="finder-result-title">${recipe.title}</div>
+                        <div class="finder-result-sub">${getGlassIcon(recipe.glassType)} ${shortGlassLabel(recipe.glassType)} · ${shortBaseLabel(recipe.category)} · ${recipe.time}</div>
+                    </div>
+                </div>
+                <div class="finder-result-ings">
+                    <div class="finder-ing-row">
+                        ${matchedTagsHtml}
+                        ${missingTagsHtml}
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderFinderView() {
+        const mount = document.getElementById('finder-content-mount');
+        if (!mount) return;
+
+        // Empty state: show categorized real-ingredient explorer sorted by cocktail count
+        if (finderSelectedKeys.length === 0) {
+            const groupOrder = ['기주 · 스피릿', '리큐르', '믹서 · 탄산', '주스 · 유제품', '시트러스 · 부재료'];
+            const groupsHtml = groupOrder.map(grp => {
+                const items = FINDER_CATALOG
+                    .filter(c => c.group === grp)
+                    .map(c => ({ ...c, cnt: countRecipesMatchingTokens([c.key]) }))
+                    .filter(c => c.cnt > 0)
+                    .sort((a, b) => b.cnt - a.cnt);
+                if (items.length === 0) return '';
+                return `
+                    <div class="finder-explore-group">
+                        <div class="finder-explore-group-title">${grp}</div>
+                        <div class="finder-quick-chips">
+                            ${items.map(it => `
+                                <button type="button" class="finder-quick-chip" onclick="addFinderIngredient('${it.key}')">
+                                    <span>${it.icon} ${it.name}</span>
+                                    <span class="finder-quick-cnt">${it.cnt}종</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            mount.innerHTML = `
+                <div class="finder-explore-card">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.85rem; flex-wrap:wrap;">
+                        <div>
+                            <div style="font-size:0.96rem; font-weight:800; color:#0F172A;">✨ 먼저 재료 하나를 검색하거나 골라보세요</div>
+                            <div style="font-size:0.78rem; color:#64748B; margin-top:0.15rem;">하나를 선택하면 함께 조합할 수 있는 다음 재료도 자동으로 추천해드려요</div>
+                        </div>
+                    </div>
+                    ${groupsHtml}
+                </div>
+            `;
+            return;
+        }
+
+        // Evaluate all recipes against finderSelectedKeys
+        const evaluated = [];
+        for (const r of allRecipes) {
+            const ev = evaluateRecipeForFinder(r, finderSelectedKeys);
+            if (!ev) continue;
+            evaluated.push({ recipe: r, ev });
+        }
+
+        const readyList = evaluated
+            .filter(x => x.ev.isReady && (finderMatchMode === 'or' || x.ev.allSelectedMatched))
+            .sort((a, b) => b.ev.matchedCount - a.ev.matchedCount || a.recipe.title.localeCompare(b.recipe.title, 'ko'));
+
+        const readyIds = new Set(readyList.map(x => x.recipe.id));
+
+        const andList = evaluated
+            .filter(x => !readyIds.has(x.recipe.id) && x.ev.allSelectedMatched)
+            .sort((a, b) => a.ev.missingEssentialEntries.length - b.ev.missingEssentialEntries.length || b.ev.coverageRatio - a.ev.coverageRatio);
+
+        const orList = evaluated
+            .filter(x => !readyIds.has(x.recipe.id) && !x.ev.allSelectedMatched)
+            .sort((a, b) => b.ev.matchedCount - a.ev.matchedCount || a.ev.missingEssentialEntries.length - b.ev.missingEssentialEntries.length);
+
+        const nextSuggestions = getNextIngredientSuggestions();
+
+        const selectedPillsHtml = finderSelectedKeys.map(k => {
+            const meta = getFinderItemMeta(k);
+            const safeKey = k.replace(/'/g, "\\'");
+            return `
+                <button type="button" class="finder-selected-pill" onclick="removeFinderIngredient('${safeKey}')" title="눌러서 제거">
+                    <span>${meta.icon} ${meta.name}</span>
+                    <span style="opacity:0.78;">✕</span>
+                </button>
+            `;
+        }).join('');
+
+        const nextStripHtml = nextSuggestions.length > 0 ? `
+            <div class="finder-next-strip">
+                <span class="finder-next-label">💡 함께 추가하면 좋은 다음 재료 (눌러서 바로 추가)</span>
+                <div class="finder-next-chips">
+                    ${nextSuggestions.map(s => {
+                        const meta = getFinderItemMeta(s.key);
+                        const safeKey = s.key.replace(/'/g, "\\'");
+                        const badge = s.completesCount > 0 ? `바로 완성 ${s.completesCount}종` : `함께 ${s.totalMatches}종`;
+                        return `
+                            <button type="button" class="finder-next-chip" onclick="addFinderIngredient('${safeKey}')">
+                                <span>+ ${meta.icon} ${meta.name}</span>
+                                <span style="opacity:0.8; font-size:0.71rem;">(${badge})</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            </div>
+        ` : '';
+
+        const modeBarHtml = finderSelectedKeys.length >= 2 ? `
+            <div class="finder-mode-bar">
+                <div class="finder-mode-tabs">
+                    <button type="button" class="finder-mode-btn ${finderMatchMode === 'and' ? 'active' : ''}" onclick="setFinderMatchMode('and')">
+                        🎯 모두 포함 (${readyList.filter(x => x.ev.allSelectedMatched).length + andList.length})
+                    </button>
+                    <button type="button" class="finder-mode-btn ${finderMatchMode === 'or' ? 'active' : ''}" onclick="setFinderMatchMode('or')">
+                        🧩 하나라도 포함 (${evaluated.length})
+                    </button>
+                </div>
+                <span style="font-size:0.75rem; color:#64748B; font-weight:600;">부족한 재료 칩을 누르면 검색에 바로 추가돼요</span>
+            </div>
+        ` : `
+            <div class="finder-mode-bar">
+                <span style="font-size:0.8rem; color:#475569; font-weight:700;">총 <strong>${readyList.length + andList.length}종</strong> 칵테일에서 사용 중</span>
+                <span style="font-size:0.75rem; color:#64748B; font-weight:600;">카드 안의 [+ 재료]를 눌러 조합해 보세요</span>
+            </div>
+        `;
+
+        let sectionsHtml = '';
+        if (readyList.length > 0) {
+            sectionsHtml += `
+                <div class="finder-section-title">
+                    <span>✅ 선택한 재료만으로 바로 제조 가능 (${readyList.length}종)</span>
+                </div>
+                <div class="finder-results-grid">
+                    ${readyList.map(x => buildFinderResultCardHtml(x.recipe, x.ev)).join('')}
+                </div>
+            `;
+        }
+
+        if (andList.length > 0) {
+            sectionsHtml += `
+                <div class="finder-section-title">
+                    <span>🍸 ${finderSelectedKeys.length === 1 ? '이 재료로 만들 수 있는 칵테일' : '선택한 재료가 모두 들어가는 칵테일'} (${andList.length}종)</span>
+                </div>
+                <div class="finder-results-grid">
+                    ${andList.map(x => buildFinderResultCardHtml(x.recipe, x.ev)).join('')}
+                </div>
+            `;
+        }
+
+        if (finderMatchMode === 'or' && orList.length > 0) {
+            sectionsHtml += `
+                <div class="finder-section-title">
+                    <span>✨ 선택한 재료 중 일부가 들어가는 칵테일 (${orList.length}종)</span>
+                </div>
+                <div class="finder-results-grid">
+                    ${orList.map(x => buildFinderResultCardHtml(x.recipe, x.ev)).join('')}
+                </div>
+            `;
+        }
+
+        if (!sectionsHtml) {
+            sectionsHtml = `
+                <div class="finder-explore-card" style="text-align:center; padding:2rem 1rem;">
+                    <div style="font-size:2rem; margin-bottom:0.4rem;">🍹</div>
+                    <div style="font-size:0.95rem; font-weight:800; color:#0F172A; margin-bottom:0.35rem;">선택한 재료 조합이 모두 들어가는 칵테일이 아직 없어요</div>
+                    <div style="font-size:0.81rem; color:#64748B; margin-bottom:0.9rem;">일부 재료만 일치하는 칵테일을 보거나, 재료를 하나 빼서 조합해 보세요.</div>
+                    ${finderSelectedKeys.length >= 2 && finderMatchMode === 'and' ? `
+                        <button type="button" class="finder-search-submit" onclick="setFinderMatchMode('or')">🧩 하나라도 포함 보기 (${evaluated.length}종)</button>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        mount.innerHTML = `
+            <div class="finder-selected-card">
+                <div class="finder-selected-head">
+                    <div class="finder-selected-title">
+                        <span>🧪 검색 중인 재료</span>
+                        <span style="color:#B45309;">(${finderSelectedKeys.length}개)</span>
+                    </div>
+                    <div class="finder-selected-actions">
+                        <button type="button" class="finder-mini-action" onclick="copyFinderToMyBar()">🧊 내 홈바에 담기</button>
+                        <button type="button" class="finder-mini-action" onclick="clearFinderIngredients()">↺ 비우기</button>
+                    </div>
+                </div>
+                <div class="finder-selected-pills">${selectedPillsHtml}</div>
+                ${nextStripHtml}
+            </div>
+            ${modeBarHtml}
+            ${sectionsHtml}
+        `;
+    }
+
+    (function bindFinderInputEvents() {
+        const inp = document.getElementById('finder-search-input');
+        const wrap = document.getElementById('finder-search-wrap');
+        if (!inp) return;
+
+        inp.addEventListener('focus', () => {
+            finderHighlightIndex = -1;
+            renderFinderDropdown();
+        });
+        inp.addEventListener('input', () => {
+            finderHighlightIndex = -1;
+            renderFinderDropdown();
+        });
+        inp.addEventListener('keydown', (e) => {
+            const dd = document.getElementById('finder-dropdown');
+            const items = dd ? dd.querySelectorAll('.finder-dropdown-item') : [];
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (!dd || !dd.classList.contains('open')) renderFinderDropdown();
+                const updated = dd ? dd.querySelectorAll('.finder-dropdown-item') : [];
+                if (updated.length > 0) {
+                    finderHighlightIndex = (finderHighlightIndex + 1) % updated.length;
+                    renderFinderDropdown();
+                }
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (items.length > 0) {
+                    finderHighlightIndex = (finderHighlightIndex - 1 + items.length) % items.length;
+                    renderFinderDropdown();
+                }
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                submitFinderInput();
+            } else if (e.key === 'Escape') {
+                closeFinderDropdown();
+            }
         });
 
-        // Render My Bar Ingredient Matcher on Home
-        renderMyBarMatchers();
+        document.addEventListener('click', (e) => {
+            if (wrap && !wrap.contains(e.target)) {
+                closeFinderDropdown();
+            }
+        });
+    })();
 
-        // Glass Type Quick Chips (하이볼 글라스 · 칵테일 글라스 · 온더락 글라스)
-        const glassGrid = document.getElementById('home-glass-grid');
-        if (glassGrid) {
+    // =========================================================================
+    // REDESIGNED COCKTAIL LOUNGE HOME DASHBOARD
+    // =========================================================================
+    function setHomeCabinetTab(tab) {
+        homeCabinetTab = tab === 'glass' ? 'glass' : 'base';
+        document.querySelectorAll('#home-cabinet-tabs .cabinet-seg-btn[data-cabinet]').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-cabinet') === homeCabinetTab);
+        });
+        renderHomeCabinetGrid();
+    }
+
+    function renderHomeCabinetGrid() {
+        const gridEl = document.getElementById('home-cabinet-grid');
+        if (!gridEl) return;
+
+        if (homeCabinetTab === 'glass') {
             const glassOrder = ['하이볼 글라스', '칵테일 글라스', '온더락 글라스'];
             const existingGlasses = Array.from(new Set(allRecipes.map(r => r.glassType))).filter(Boolean);
             const orderedGlasses = [
                 ...glassOrder.filter(g => existingGlasses.includes(g)),
                 ...existingGlasses.filter(g => !glassOrder.includes(g))
             ];
-            glassGrid.innerHTML = orderedGlasses.map(gl => {
+            gridEl.innerHTML = orderedGlasses.map(gl => {
                 const cnt = allRecipes.filter(r => r.glassType === gl).length;
                 const ic = getGlassIcon(gl);
                 const safeGl = gl.replace(/'/g, "\\'");
@@ -5524,17 +7309,12 @@
                     </button>
                 `;
             }).join('');
-        }
-
-        // Category Quick Chips
-        const catGrid = document.getElementById('home-category-grid');
-        if (catGrid) {
+        } else {
             const catIcons = { '위스키 베이스': '🥃', '럼 베이스': '🍋‍🟩', '보드카 베이스': '🍸', '진 베이스': '🌿', '데킬라 베이스': '🌵', '깔바도스/브랜디 베이스': '🍏', '리큐르/과일 베이스': '🍑', '믹스/시그니처 베이스': '🍹', '논알콜/목테일': '🍃' };
             const categories = Array.from(new Set(allRecipes.map(r => r.category))).filter(Boolean);
-
-            const html = categories.map(cat => {
+            gridEl.innerHTML = categories.map(cat => {
                 const cnt = allRecipes.filter(r => r.category === cat).length;
-                const ic = catIcons[cat] || '🍽️';
+                const ic = catIcons[cat] || '🍸';
                 const safeCat = cat.replace(/'/g, "\\'");
                 return `
                     <button class="home-cat-chip" onclick="openRecipesMenu({ category: '${safeCat}', mealPrepOnly: false })">
@@ -5543,8 +7323,106 @@
                     </button>
                 `;
             }).join('');
-            catGrid.innerHTML = html;
         }
+    }
+
+    function renderHomeDashboard() {
+        updateGochujangPillsUI();
+
+        // Compute live My Bar readiness stats
+        const readyList = [];
+        const almostList = [];
+        if (myBarItems.length > 0) {
+            for (const r of allRecipes) {
+                const ev = evaluateRecipeAgainstMyBar(r);
+                if (!ev) continue;
+                if (ev.isReady) readyList.push({ recipe: r, ev });
+                else if (ev.isAlmost) almostList.push({ recipe: r, ev });
+            }
+        }
+
+        const statMyBar = document.getElementById('home-stat-mybar');
+        if (statMyBar) statMyBar.textContent = `${myBarItems.length}종`;
+        const statReady = document.getElementById('home-stat-ready');
+        if (statReady) statReady.textContent = `${readyList.length}잔`;
+        const statTotal = document.getElementById('home-stat-total');
+        if (statTotal) statTotal.textContent = `${allRecipes.length}종`;
+        const entryBadge = document.getElementById('home-mybar-entry-badge');
+        if (entryBadge) entryBadge.textContent = myBarItems.length > 0 ? `${myBarItems.length}종 보유` : '칩 선택';
+
+        // Update Home Sort Tabs active state
+        document.querySelectorAll('#home-sort-tabs .home-sort-tab[data-sort]').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-sort') === currentSortMode);
+        });
+
+        // Horizontal Makeable-Now Bar Carousel
+        const carouselEl = document.getElementById('home-makeable-carousel');
+        const carouselHeading = document.getElementById('home-carousel-heading');
+        if (carouselEl) {
+            const showcase = [...readyList, ...almostList];
+            if (showcase.length > 0) {
+                if (carouselHeading) {
+                    carouselHeading.textContent = readyList.length > 0
+                        ? `🍸 지금 바로 만들 수 있는 한 잔 (${readyList.length})`
+                        : `🤏 재료 1개만 더 있으면 완성 (${almostList.length})`;
+                }
+                carouselEl.innerHTML = showcase.slice(0, 10).map(({ recipe, ev }) => {
+                    const safeId = recipe.id.replace(/'/g, "\\'");
+                    const safeMode = (ev.modeId || 'base').replace(/'/g, "\\'");
+                    const mediaHtml = recipe.heroImage
+                        ? `<img src="${recipe.heroImage}" alt="${recipe.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleRecipeImgError(this, '${recipe.icon}')">`
+                        : `${recipe.icon}`;
+                    const cleanMode = (ev.modeLabel && ev.modeLabel !== '기본 레시피')
+                        ? ev.modeLabel.replace(/^[^\w가-힣]+/, '').trim()
+                        : '';
+                    const pillHtml = ev.isReady
+                        ? `<span class="lounge-drink-pill">✅ 바로 가능</span>`
+                        : `<span class="lounge-drink-pill almost">🤏 1개 부족</span>`;
+                    const modeNoteHtml = ev.isReady
+                        ? `<div class="lounge-drink-mode">${cleanMode ? `🎛️ ${cleanMode}` : `✨ 모든 필수 재료 보유`}</div>`
+                        : `<div class="lounge-drink-mode missing">+ ${ev.missingNames.join(', ')} 필요</div>`;
+                    return `
+                        <div class="lounge-drink-card" onclick="openRecipe('${safeId}', true, '${safeMode}')">
+                            <div class="lounge-drink-media">
+                                ${mediaHtml}
+                                ${pillHtml}
+                            </div>
+                            <div class="lounge-drink-body">
+                                <div class="lounge-drink-title">${recipe.title}</div>
+                                <div class="lounge-drink-sub">${getGlassIcon(recipe.glassType)} ${shortGlassLabel(recipe.glassType)} · ${shortBaseLabel(recipe.category)}</div>
+                                ${modeNoteHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                if (carouselHeading) carouselHeading.textContent = '🍸 추천 시그니처 칵테일';
+                carouselEl.innerHTML = allRecipes.slice(0, 8).map(recipe => {
+                    const safeId = recipe.id.replace(/'/g, "\\'");
+                    const mediaHtml = recipe.heroImage
+                        ? `<img src="${recipe.heroImage}" alt="${recipe.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleRecipeImgError(this, '${recipe.icon}')">`
+                        : `${recipe.icon}`;
+                    return `
+                        <div class="lounge-drink-card" onclick="openRecipe('${safeId}')">
+                            <div class="lounge-drink-media">
+                                ${mediaHtml}
+                                <span class="lounge-drink-pill" style="background:rgba(15,23,42,0.82); color:#FDE68A;">${shortBaseLabel(recipe.category)}</span>
+                            </div>
+                            <div class="lounge-drink-body">
+                                <div class="lounge-drink-title">${recipe.title}</div>
+                                <div class="lounge-drink-sub">${getGlassIcon(recipe.glassType)} ${shortGlassLabel(recipe.glassType)} · ${recipe.time}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Unified Bar Cabinet Grid
+        renderHomeCabinetGrid();
+
+        // Keep MyBar & Recipes strip in sync
+        renderMyBarMatchers();
 
         // Home Sorted Showcase List (최근에 본 · 최근 추가된 · 많이 본)
         const recentListEl = document.getElementById('home-recent-list');
@@ -5576,7 +7454,6 @@
                     displayItems = sortRecipeList(allRecipes, 'newly_added', recentMap, countsMap).slice(0, 4);
                 }
             } else {
-                // 'recent_viewed'
                 if (recentHeading) recentHeading.textContent = '🕘 최근에 본 칵테일';
                 if (hasAnyRecent) {
                     displayItems = sortRecipeList(
@@ -5626,8 +7503,8 @@
                             <div class="home-recent-info">
                                 <h4>${r.title}</h4>
                                 <div class="home-recent-meta">
-                                    <span>🍸 ${r.category}</span>
-                                    <span>🍸 기본 ${r.baseServings}잔</span>
+                                    <span>${getGlassIcon(r.glassType)} ${shortGlassLabel(r.glassType)}</span>
+                                    <span>🍸 ${shortBaseLabel(r.category)}</span>
                                     <span>🕒 ${r.time}</span>
                                     ${badgeHtml}
                                 </div>
@@ -5718,6 +7595,9 @@
         if (gochujangPreview) {
             gochujangPreview.innerHTML = buildGochujangPreviewText(appSettings.gochujangRatio);
         }
+        if (currentTab === 'finder') {
+            renderFinderView();
+        }
         if (activeRecipeId && modal.classList.contains('active')) {
             updateServingPortion(1);
         }
@@ -5743,6 +7623,9 @@
             gochujangPreview.innerHTML = buildGochujangPreviewText(appSettings.gochujangRatio);
         }
 
+        if (currentTab === 'finder') {
+            renderFinderView();
+        }
         if (activeRecipeId && modal.classList.contains('active')) {
             updateServingPortion(1);
         }
@@ -7125,14 +9008,17 @@
         updateServingPortion(currentServings);
     }
 
-    function openRecipe(id, pushHistory = true) {
+    function openRecipe(id, pushHistory = true, initialModeId = null) {
         const recipe = allRecipes.find(r => r.id === id);
         if (!recipe) return;
 
         const isSameAlreadyOpen = activeRecipeId === id && modal.classList.contains('active');
         activeRecipeId = id;
         if (!isSameAlreadyOpen) {
-            activeVariationMode = 'base';
+            const validInitialMode = initialModeId && (initialModeId === 'base' || (recipe.modes || []).some(m => m.id === initialModeId))
+                ? initialModeId
+                : 'base';
+            activeVariationMode = validInitialMode;
             activeAddonIds = new Set();
             currentServings = recipe.baseServings || 1;
             startRecipeViewTracker(id);
