@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="wsBg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#451A03"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <linearGradient id="wsLiq" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF9C3" stop-opacity="0.96"/>
+      <stop offset="18%" stop-color="#FBBF24" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#B45309" stop-opacity="0.95"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#wsBg)" rx="18"/>
+  <circle cx="400" cy="230" r="180" fill="#F59E0B" opacity="0.15"/>
+  <rect x="20" y="20" width="760" height="410" fill="none" stroke="#D97706" stroke-width="2" rx="14"/>
+  <ellipse cx="400" cy="382" rx="135" ry="16" fill="#050302" opacity="0.8"/>
+
+  <path d="M 285 155 L 302 365 C 304 374 314 380 326 380 L 474 380 C 486 380 496 374 498 365 L 515 155 Z" fill="#FFFFFF" fill-opacity="0.1" stroke="#FEF3C7" stroke-width="3.5"/>
+  <path d="M 292 192 L 303 345 L 497 345 L 508 192 Z" fill="url(#wsLiq)"/>
+
+  <!-- Lemon Wheel & Cherry -->
+  <g transform="translate(465, 196) rotate(14)">
+    <circle cx="0" cy="0" r="24" fill="#FACC15" stroke="#FEF08A" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="17" fill="#FEF9C3" opacity="0.7"/>
+  </g>
+  <circle cx="435" cy="194" r="11" fill="#DC2626" stroke="#991B1B" stroke-width="2"/>
+
+  <!-- Ice Cubes -->
+  <g fill="#FFFFFF" fill-opacity="0.34" stroke="#FEF3C7" stroke-width="1.6">
+    <rect x="326" y="226" width="60" height="55" rx="10" transform="rotate(-7 356 253)"/>
+    <rect x="404" y="236" width="60" height="55" rx="10" transform="rotate(9 434 263)"/>
+  </g>
+
+  <rect x="44" y="42" width="248" height="44" rx="22" fill="#451A03" stroke="#F59E0B" stroke-width="2"/>
+  <text x="168" y="70" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="16" font-weight="800" fill="#FEF3C7" text-anchor="middle">🥃 WHISKEY SOUR</text>
+  <rect x="478" y="318" width="280" height="44" rx="22" fill="#451A03" stroke="#FBBF24" stroke-width="2"/>
+  <text x="618" y="346" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#FEF3C7" text-anchor="middle">위스키 45 + 레몬즙 25 + 시럽 15</text>
+</svg>

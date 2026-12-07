@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="ctBg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#365314"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <linearGradient id="ctLiq" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#CA8A04" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#ctBg)" rx="18"/>
+  <circle cx="400" cy="215" r="185" fill="#A3E635" opacity="0.14"/>
+  <rect x="20" y="20" width="760" height="410" fill="none" stroke="#84CC16" stroke-width="2" rx="14"/>
+  <ellipse cx="400" cy="390" rx="115" ry="14" fill="#090D16" opacity="0.75"/>
+
+  <path d="M 318 82 L 332 375 C 333 383 342 388 352 388 L 448 388 C 458 388 467 383 468 375 L 482 82 Z" fill="#FFFFFF" fill-opacity="0.12" stroke="#ECFCCB" stroke-width="3.5"/>
+  <path d="M 322 108 L 334 362 L 466 362 L 478 108 Z" fill="url(#ctLiq)"/>
+
+  <!-- Apple Slice Accent -->
+  <g transform="translate(392, 162) rotate(-18)">
+    <path d="M -34 0 A 34 34 0 0 1 34 0 Z" fill="#65A30D" stroke="#365314" stroke-width="2.5"/>
+    <path d="M -26 -2 A 26 26 0 0 1 26 -2 Z" fill="#FEF9C3"/>
+  </g>
+
+  <g fill="#FFFFFF" fill-opacity="0.4" stroke="#FEF9C3" stroke-width="1.6">
+    <rect x="342" y="124" width="52" height="48" rx="8" transform="rotate(-8 368 148)"/>
+    <rect x="402" y="146" width="52" height="48" rx="8" transform="rotate(9 428 170)"/>
+    <rect x="348" y="214" width="54" height="50" rx="8" transform="rotate(6 375 239)"/>
+    <rect x="396" y="246" width="52" height="48" rx="8" transform="rotate(-8 422 270)"/>
+  </g>
+
+  <g fill="#FFFFFF" opacity="0.88">
+    <circle cx="362" cy="332" r="3"/><circle cx="426" cy="312" r="3.5"/><circle cx="385" cy="262" r="2.8"/>
+    <circle cx="432" cy="196" r="3.2"/>
+  </g>
+
+  <rect x="44" y="42" width="265" height="44" rx="22" fill="#365314" stroke="#A3E635" stroke-width="2"/>
+  <text x="176" y="70" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="16" font-weight="800" fill="#ECFCCB" text-anchor="middle">🍏 CALVADOS TONIC</text>
+  <rect x="476" y="318" width="282" height="44" rx="22" fill="#365314" stroke="#FACC15" stroke-width="2"/>
+  <text x="617" y="346" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="15" font-weight="700" fill="#FEF9C3" text-anchor="middle">깔바도스 45 + 토닉 135 + 레몬</text>
+</svg>

@@ -2,7 +2,7 @@
 // Enables offline launch on iOS Safari "Add to Home Screen" & mobile browsers
 // while always fetching the latest recipes/UI when online.
 
-const CACHE_VERSION = 'dev-cocktail-pwa-v3';
+const CACHE_VERSION = 'dev-cocktail-pwa-v5';
 
 const CORE_ASSETS = [
   './',
@@ -17,6 +17,8 @@ const CORE_ASSETS = [
   './images/recipes/amaretto-sour-hero.svg',
   './images/recipes/black-russian-hero.svg',
   './images/recipes/calvados-sidecar-hero.svg',
+  './images/recipes/calvados-tonic-hero.svg',
+  './images/recipes/cointreau-fizz-hero.svg',
   './images/recipes/cosmopolitan-hero.svg',
   './images/recipes/cuba-libre-hero.svg',
   './images/recipes/cuba-libre-step.svg',
@@ -26,6 +28,7 @@ const CORE_ASSETS = [
   './images/recipes/godfather-step.svg',
   './images/recipes/highball-hero.svg',
   './images/recipes/highball-step.svg',
+  './images/recipes/kahlua-milk-hero.svg',
   './images/recipes/long-island-iced-tea-hero.svg',
   './images/recipes/margarita-hero.svg',
   './images/recipes/mojito-hero.svg',
@@ -33,10 +36,15 @@ const CORE_ASSETS = [
   './images/recipes/moscow-mule-hero.svg',
   './images/recipes/peach-crush-hero.svg',
   './images/recipes/peach-crush-step.svg',
+  './images/recipes/ranch-water-hero.svg',
   './images/recipes/sex-on-the-beach-hero.svg',
   './images/recipes/sex-on-the-beach-step.svg',
+  './images/recipes/southside-hero.svg',
   './images/recipes/tequila-sunrise-hero.svg',
-  './images/recipes/white-lady-hero.svg'
+  './images/recipes/vodka-tonic-hero.svg',
+  './images/recipes/whiskey-sour-hero.svg',
+  './images/recipes/white-lady-hero.svg',
+  './images/recipes/xyz-between-the-sheets-hero.svg'
 ];
 
 self.addEventListener('install', (event) => {
