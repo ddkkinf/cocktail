@@ -124,3 +124,9 @@
 
 * **시간이 지날수록 맛이 변하는 매력:** 갓파더는 처음 한 모금은 위스키의 묵직한 타격감으로 시작해, 얼음이 조금씩 녹으면서 중반에는 고소한 아몬드와 바닐라 향이 피어나고, 마지막 모금은 달콤한 디저트처럼 마무리되는 시간차 매력이 있습니다.
 * **프렌치 커넥션(French Connection):** 위스키 대신 **코냑(브랜디) 45ml + 아마레또 15ml**로 만들면 포도 증류주의 우아한 과실 향이 더해진 '프렌치 커넥션'이 됩니다!
+
+---
+
+## 🔗 출처 및 레퍼런스 (Sources)
+
+* **기본 레시피 출처:** [Difford's Guide — Godfather](https://www.diffordsguide.com/cocktails/recipe/864/godfather) · [Disaronno 공식 — Godfather](https://disaronno.com/int/drinks/godfather/) · [Wikipedia — Godfather](https://en.wikipedia.org/wiki/Godfather_(cocktail))

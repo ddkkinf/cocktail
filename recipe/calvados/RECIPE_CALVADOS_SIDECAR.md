@@ -97,8 +97,36 @@ My Bar(mybar.app)의 인기 나이트캡 **프렌치 커넥션(브랜디+아마�
 #### Step 1. [재료 손질] 얼음 채운 잔에 깔바도스 · 레몬즙 칠링 후 진저에일 필업
 1. 얼음(`{{jr_ice}}`)을 가득 채운 하이볼 글라스에 **깔바도스 `{{jr_calvados}}`**와 **레몬즙 `{{jr_lemon}}`**을 넣어 10초간 차갑게 저은 뒤, **진저에일(또는 탄산수) `{{jr_mixer}}`**을 잔 벽면을 따라 부어 1회 리프트해 싱그러운 사과 하이볼을 완성합니다.
 
+
+### [모드] 🍃 무알코올 애플 시트러스 사워 (Virgin Apple Cart · 🤖 AI 버전)
+깔바도스 대신 사과 주스와 오렌지 주스, 생레몬즙을 차갑게 쉐이킹해 상큼하게 즐기는 **🤖 AI 버전** 논알콜 목테일입니다.
+
+| 변수 | 재료 | 수량 / 분량 (1잔 기준) | 비고 |
+| :--- | :--- | :--- | :--- |
+| `na_ac_apple` | **차가운 사과 주스** | 75ml (2.5oz · 지거 45ml+30ml) | 깔바도스의 사과 풍미 대체 |
+| `na_ac_orange` | **차가운 오렌지 주스** | 30ml (1oz · 지거 30ml 1회) | 코인트로의 오렌지 아로마 대체 |
+| `na_ac_lemon` | **신선한 레몬즙** | 20ml (0.65oz · 지거 15ml+1바스푼) | 사이드카 특유의 선명한 산미 |
+| `na_ac_syrup` | **심플시럽 (선택)** | 10ml (0.33oz · 2바스푼 · 선택) |  |
+| `na_ac_ice` | **단단한 각얼음** | 150g |  |
+
+#### 🥣 미리 준비할 용기 · 바 도구
+| 용기 | 용도 및 준비 포인트 |
+| :--- | :--- |
+| **칵테일 글라스 & 쉐이커** | 10초 쉐이킹 후 차가운 잔에 서브 |
+
+#### Step 1. [재료 손질] 사과·오렌지·레몬즙 10초 쉐이킹 후 서브
+1. 쉐이커에 **사과 주스 `{{na_ac_apple}}`**, **오렌지 주스 `{{na_ac_orange}}`**, **레몬즙 `{{na_ac_lemon}}`**, **심플시럽 `{{na_ac_syrup}}`**과 얼음(`{{na_ac_ice}}`)을 넣고 **10초간** 쉐이킹해 칠링된 잔에 걸러 완성합니다.
+
 ---
 
 ## 💡 바텐더 팁 & 대체 재료 (Tips)
 
 * **엔젤 페이스 (Angel Face · My Bar IBA 공식 레시피):** 보유하신 **드라이 진 30ml + 깔바도스 30ml + 디사론노(또는 살구 리큐르) 15ml**를 얼음과 함께 스터해 칵테일 글라스에 따르면 1930년대 사보이 칵테일 북의 명작 **'엔젤 페이스'** 풍미도 바로 즐기실 수 있습니다!
+
+---
+
+## 🔗 출처 및 레퍼런스 (Sources)
+
+* **기본 레시피 출처:** [Difford's Guide — Apple Cart](https://www.diffordsguide.com/cocktails/recipe/75/apple-cart) · [IBA 공식 레시피 — Sidecar](https://iba-world.com/iba-cocktail/sidecar/) · [Wikipedia — Sidecar](https://en.wikipedia.org/wiki/Sidecar_(cocktail))
+* **베리에이션 출처:** [Difford's Guide — Jack Rose](https://www.diffordsguide.com/cocktails/recipe/1039/jack-rose-cocktail) · [Wikipedia — Jack Rose](https://en.wikipedia.org/wiki/Jack_Rose_(cocktail))
+* **무알코올 베리에이션:** 무알코올 애플 시트러스 사워 *(🤖 AI 버전)*

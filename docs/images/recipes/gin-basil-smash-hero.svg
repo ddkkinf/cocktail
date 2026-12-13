@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg_gin-basil-smash" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#14532D"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <linearGradient id="liq_gin-basil-smash" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ADE80" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#15803D" stop-opacity="0.94"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg_gin-basil-smash)" rx="18"/>
+  <circle cx="400" cy="215" r="185" fill="#22C55E" opacity="0.14"/>
+  <rect x="20" y="20" width="760" height="410" fill="none" stroke="#22C55E" stroke-width="2" rx="14" opacity="0.72"/>
+  
+  <ellipse cx="400" cy="388" rx="122" ry="14" fill="#090D16" opacity="0.75"/>
+  <!-- Rocks / Old Fashioned Glass -->
+  <path d="M 296 154 L 312 374 C 314 383 324 388 336 388 L 464 388 C 476 388 486 383 488 374 L 504 154 Z" fill="#FFFFFF" fill-opacity="0.12" stroke="#F8FAFC" stroke-width="3.5"/>
+  <path d="M 304 196 L 316 364 L 484 364 L 496 196 Z" fill="url(#liq_gin-basil-smash)"/>
+  <rect x="348" y="216" width="104" height="98" rx="14" fill="#FFFFFF" fill-opacity="0.34" stroke="#F8FAFC" stroke-width="2" transform="rotate(-4 400 265)"/>
+  <ellipse cx="400" cy="196" rx="96" ry="10" fill="#4ADE80" opacity="0.5"/>
+  <g transform="translate(435, 118)"><ellipse cx="-14" cy="-6" rx="18" ry="9" fill="#16A34A" transform="rotate(-30)"/><ellipse cx="12" cy="-12" rx="18" ry="9" fill="#22C55E" transform="rotate(25)"/><ellipse cx="2" cy="-22" rx="14" ry="8" fill="#4ADE80"/></g>
+  <rect x="40" y="40" width="286" height="44" rx="22" fill="#0F172A" fill-opacity="0.82" stroke="#22C55E" stroke-width="2"/>
+  <text x="183" y="68" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="15.5" font-weight="800" fill="#F8FAFC" text-anchor="middle">🌱 GIN BASIL SMASH</text>
+  <rect x="464" y="320" width="296" height="44" rx="22" fill="#0F172A" fill-opacity="0.82" stroke="#22C55E" stroke-width="2"/>
+  <text x="612" y="348" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="14.5" font-weight="700" fill="#FEF3C7" text-anchor="middle">진 60 + 레몬 22.5 + 바질/민트</text>
+</svg>

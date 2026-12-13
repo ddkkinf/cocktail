@@ -100,8 +100,34 @@ My Bar(mybar.app)에 수록된 파티 칵테일 **데킬라 슬래머**를 홈�
 #### Step 1. [재료 손질] 얼음 잔에 데킬라 · 라임즙 넣고 사이다 필업
 1. 얼음(`{{ts_ice}}`)을 가득 채운 잔에 **데킬라 `{{ts_tequila}}`**와 **라임즙 `{{ts_lime}}`**을 넣어 저은 뒤, **사이다(또는 토닉워터) `{{ts_cider}}`**를 벽면을 따라 부어 1회 리프트해 완성합니다.
 
+
+### [모드] 🍃 무알코올 선라이즈 / 셜리 템플 선라이즈 (Virgin Tequila Sunrise)
+전설적인 논알콜 목테일 **셜리 템플(Shirley Temple)**과 **버진 선라이즈**를 결합! 오렌지 주스와 사이다 위로 그레나딘(또는 크랜베리 주스)을 가라앉혀 똑같은 일출 그라데이션을 연출합니다.
+
+| 변수 | 재료 | 수량 / 분량 (1잔 기준) | 비고 |
+| :--- | :--- | :--- | :--- |
+| `na_ts_orange` | **차가운 오렌지 주스** | 120ml (4oz · 지거 30ml 4회) |  |
+| `na_ts_cider` | **차가운 사이다 (또는 진저에일)** | 45ml (1.5oz · 지거 45ml 1회) | 상큼한 탄산감 |
+| `na_ts_gren` | **그레나딘 시럽 (또는 크랜베리 주스 30ml)** | 15ml (0.5oz · 지거 15ml 1회) | 붉은 일출 레이어 |
+| `na_ts_ice` | **단단한 각얼음** | 150g (잔 가득) |  |
+
+#### 🥣 미리 준비할 용기 · 바 도구
+| 용기 | 용도 및 준비 포인트 |
+| :--- | :--- |
+| **하이볼 글라스** | 얼음 가득 채워 그라데이션 연출 |
+
+#### Step 1. [재료 손질] 오렌지·사이다 채운 뒤 그레나딘 천천히 부어 레이어링
+1. 얼음(`{{na_ts_ice}}`)에 **오렌지 주스 `{{na_ts_orange}}`**와 **사이다 `{{na_ts_cider}}`**를 채우고, 벽면을 따라 **그레나딘(또는 크랜베리) `{{na_ts_gren}}`**을 천천히 흘려 넣어 붉은 노을 층을 완성합니다.
+
 ---
 
 ## 💡 바텐더 팁 & 대체 재료 (Tips)
 
 * **아쿠아풀코 (Acapulco · My Bar 수록):** 오늘 만든 데킬라 오렌지 조합에 **화이트 럼 15ml + 데킬라 30ml + 코인트로 15ml + 오렌지 주스 90ml**를 섞으면 My Bar의 또 다른 멕시칸 휴양지 칵테일 **'아카풀코(Acapulco)'**도 바로 맛볼 수 있습니다!
+
+---
+
+## 🔗 출처 및 레퍼런스 (Sources)
+
+* **기본 레시피 출처:** [IBA 공식 레시피 — Tequila Sunrise](https://iba-world.com/iba-cocktail/tequila-sunrise/) · [Wikipedia — Tequila Sunrise](https://en.wikipedia.org/wiki/Tequila_Sunrise)
+* **무알코올 베리에이션 참고:** [Wikipedia — Shirley Temple (drink)](https://en.wikipedia.org/wiki/Shirley_Temple_(drink))

@@ -113,8 +113,35 @@ My Bar(mybar.app)의 이색 칵테일! 우유가 없을 때 **보드카 + 깔루
 #### Step 1. [재료 손질] 얼음 잔에 깔루아 · 보드카 · 탄산수(콜라) 순서로 채우기
 1. 얼음(`{{me_ice}}`)을 채운 잔에 **깔루아 `{{me_kahlua}}`**와 **보드카 `{{me_vodka}}`**를 넣고, 위쪽에 차가운 **탄산수(또는 콜라) `{{me_mixer}}`**를 부어 가볍게 1회 리프트해 완성합니다.
 
+
+### [모드] 🍃 무알코올 버진 화이트 러시안 / 크림 콜드브루 (Virgin White Russian · 🤖 AI 버전)
+진한 콜드브루(또는 에스프레소)와 심플시럽 위로 차가운 우유·생크림을 부드럽게 띄워 즐기는 **🤖 AI 버전** 논알콜 디저트 커피입니다.
+
+| 변수 | 재료 | 수량 / 분량 (1잔 기준) | 비고 |
+| :--- | :--- | :--- | :--- |
+| `na_br_coffee` | **진한 콜드브루 (또는 에스프레소)** | 60ml (2oz · 지거 30ml 2회) |  |
+| `na_br_syrup` | **심플시럽 (또는 바닐라 시럽)** | 15ml (0.5oz · 지거 15ml 1회) |  |
+| `na_br_cream` | **차가운 우유 또는 생크림** | 45ml (1.5oz · 지거 45ml 1회) | 상단 플로팅 레이어 |
+| `na_br_ice` | **단단한 각얼음** | 150g |  |
+
+#### 🥣 미리 준비할 용기 · 바 도구
+| 용기 | 용도 및 준비 포인트 |
+| :--- | :--- |
+| **온더락 글라스 & 바스푼** | 스푼 뒷면으로 크림 레이어링 |
+
+#### Step 1. [재료 손질] 커피·시럽 섞고 우유/크림 플로팅
+1. 얼음(`{{na_br_ice}}`)에 **콜드브루/에스프레소 `{{na_br_coffee}}`**와 **심플시럽 `{{na_br_syrup}}`**을 넣고 저은 뒤, 바스푼 뒷면을 타고 **우유/생크림 `{{na_br_cream}}`**을 띄워 완성합니다.
+
 ---
 
 ## 💡 바텐더 팁 & 대체 재료 (Tips)
 
 * **오르가즘 (Orgasm · My Bar 인기 디저트 칵테일):** 보유하신 **깔루아 15ml + 디사론노(아마레또) 15ml + 우유/크림 30ml**(보드카 15ml를 더하면 스크리밍 오르가즘!)를 얼음과 함께 쉐이킹해 온더락 잔에 따르면 아몬드·커피·밀크가 어우러진 전설의 디저트 칵테일 **'오르가즘'**도 바로 만들 수 있습니다!
+
+---
+
+## 🔗 출처 및 레퍼런스 (Sources)
+
+* **기본 레시피 출처:** [IBA 공식 레시피 — Black Russian](https://iba-world.com/iba-cocktail/black-russian/) · [Wikipedia — Black Russian](https://en.wikipedia.org/wiki/Black_Russian)
+* **에스프레소 마티니 출처:** [IBA 공식 레시피 — Espresso Martini](https://iba-world.com/iba-cocktail/espresso-martini/) · [Kahlúa 공식 — Espresso Martini](https://www.kahlua.com/en/drinks/espresso-martini/)
+* **무알코올 베리에이션:** 무알코올 버진 화이트 러시안 *(🤖 AI 버전)*

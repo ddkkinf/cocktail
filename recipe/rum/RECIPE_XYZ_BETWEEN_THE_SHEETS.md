@@ -116,3 +116,30 @@
 
 #### Step 1. [재료 손질] 얼음 잔에 럼 · 라임즙 칠링 후 토닉워터 필업
 1. 얼음(`{{rt_ice}}`)을 가득 채운 하이볼 잔에 **화이트 럼 `{{rt_rum}}`**과 **라임즙 `{{rt_lime}}`**을 넣고 5초간 저은 뒤, 차가운 **토닉워터 `{{rt_tonic}}`**을 잔 벽면을 따라 부어 1회 리프트해 완성합니다.
+
+### [모드] 🍃 무알코올 버진 트로피컬 시트러스 (Virgin X.Y.Z. · 🤖 AI 버전)
+오렌지 주스, 생레몬즙, 심플시럽에 탄산수를 살짝 더해 맑은 시트러스 숏드링크 감성을 논알콜로 살린 **🤖 AI 버전** 목테일입니다.
+
+| 변수 | 재료 | 수량 / 분량 (1잔 기준) | 비고 |
+| :--- | :--- | :--- | :--- |
+| `na_xyz_orange` | **차가운 오렌지 주스** | 60ml (2oz · 지거 30ml 2회) |  |
+| `na_xyz_lemon` | **신선한 레몬즙** | 20ml (0.65oz · 지거 15ml+1바스푼) |  |
+| `na_xyz_syrup` | **심플시럽** | 10ml (0.33oz · 2바스푼) |  |
+| `na_xyz_soda` | **차가운 탄산수** | 45ml (1.5oz · 지거 45ml 1회) |  |
+| `na_xyz_ice` | **단단한 각얼음** | 150g |  |
+
+#### 🥣 미리 준비할 용기 · 바 도구
+| 용기 | 용도 및 준비 포인트 |
+| :--- | :--- |
+| **칵테일 글라스 & 쉐이커** | 10초 쉐이킹 후 서브 |
+
+#### Step 1. [재료 손질] 오렌지·레몬·시럽 쉐이킹 후 탄산수 마무리
+1. **오렌지 주스 `{{na_xyz_orange}}`**, **레몬즙 `{{na_xyz_lemon}}`**, **심플시럽 `{{na_xyz_syrup}}`**을 얼음(`{{na_xyz_ice}}`)과 **10초간** 쉐이킹해 잔에 거른 뒤 **탄산수 `{{na_xyz_soda}}`**를 더해 완성합니다.
+
+---
+
+## 🔗 출처 및 레퍼런스 (Sources)
+
+* **X.Y.Z. 출처:** [Difford's Guide — X.Y.Z.](https://www.diffordsguide.com/cocktails/recipe/11753/xyz)
+* **비트윈 더 시츠 출처:** [IBA 공식 레시피 — Between the Sheets](https://iba-world.com/iba-cocktail/between-the-sheets/) · [Wikipedia — Between the Sheets](https://en.wikipedia.org/wiki/Between_the_Sheets_(cocktail))
+* **무알코올 베리에이션:** 무알코올 버진 트로피컬 시트러스 *(🤖 AI 버전)*

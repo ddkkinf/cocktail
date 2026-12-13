@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bg_balalaika" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <linearGradient id="liq_balalaika" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEF9C3" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#FDE047" stop-opacity="0.94"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg_balalaika)" rx="18"/>
+  <circle cx="400" cy="215" r="185" fill="#FACC15" opacity="0.14"/>
+  <rect x="20" y="20" width="760" height="410" fill="none" stroke="#FACC15" stroke-width="2" rx="14" opacity="0.72"/>
+  
+  <ellipse cx="400" cy="392" rx="76" ry="11" fill="#090D16" opacity="0.72"/>
+  <!-- Coupe / Cocktail Glass -->
+  <path d="M 326 388 L 474 388 C 460 378 424 374 410 370 L 410 250 L 390 250 L 390 370 C 376 374 340 378 326 388 Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#F8FAFC" stroke-width="2.5"/>
+  <path d="M 278 134 C 280 218 334 256 400 256 C 466 256 520 218 522 134 Z" fill="#FFFFFF" fill-opacity="0.12" stroke="#F8FAFC" stroke-width="3.5"/>
+  <path d="M 290 156 C 296 216 342 248 400 248 C 458 248 504 216 510 156 Z" fill="url(#liq_balalaika)"/>
+  <ellipse cx="400" cy="156" rx="110" ry="12" fill="#FEF9C3" opacity="0.65"/>
+  <g transform="translate(474, 134) rotate(22)"><circle cx="0" cy="0" r="28" fill="#EAB308" stroke="#FEF9C3" stroke-width="2.5"/><circle cx="0" cy="0" r="21" fill="#FEF08A"/></g>
+  <rect x="40" y="40" width="286" height="44" rx="22" fill="#0F172A" fill-opacity="0.82" stroke="#FACC15" stroke-width="2"/>
+  <text x="183" y="68" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="15.5" font-weight="800" fill="#F8FAFC" text-anchor="middle">🎻 BALALAIKA</text>
+  <rect x="464" y="320" width="296" height="44" rx="22" fill="#0F172A" fill-opacity="0.82" stroke="#FACC15" stroke-width="2"/>
+  <text x="612" y="348" font-family="-apple-system, 'Noto Sans KR', sans-serif" font-size="14.5" font-weight="700" fill="#FEF3C7" text-anchor="middle">보드카 45 + 코인트로 20 + 레몬 20</text>
+</svg>

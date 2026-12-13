@@ -116,8 +116,35 @@ My Bar(mybar.app)의 인기 디저트 칵테일! 보유하신 **디사론노(아
 #### Step 1. [재료 손질] 얼음 채운 하이볼 잔에 디사론노 · 라임즙 붓고 콜라 필업
 1. 얼음(`{{ac_ice}}`)을 가득 채운 하이볼 잔에 **디사론노 `{{ac_amaretto}}`**와 **라임즙 `{{ac_lime}}`**을 넣고 5초간 저은 뒤, 차가운 **콜라 `{{ac_cola}}`**를 벽면을 따라 부어 1회 리프트해 완성합니다.
 
+
+### [모드] 🍃 무알코올 체리 시트러스 사워 (Virgin Amaretto Sour · 🤖 AI 버전)
+생레몬즙, 오렌지 주스, 크랜베리 주스와 심플시럽을 쉐이킹해 새콤달콤하게 즐기는 **🤖 AI 버전** 논알콜 사워입니다.
+
+| 변수 | 재료 | 수량 / 분량 (1잔 기준) | 비고 |
+| :--- | :--- | :--- | :--- |
+| `na_as_lemon` | **신선한 레몬즙** | 25ml (0.85oz · 지거 15ml+10ml) |  |
+| `na_as_orange` | **차가운 오렌지 주스** | 45ml (1.5oz · 지거 45ml 1회) |  |
+| `na_as_cran` | **크랜베리 주스** | 30ml (1oz · 지거 30ml 1회) | 살구씨·체리 뉘앙스 보강 |
+| `na_as_syrup` | **심플시럽 (또는 아몬드 시럽)** | 15ml (0.5oz · 지거 15ml 1회) |  |
+| `na_as_ice` | **단단한 각얼음** | 150g |  |
+
+#### 🥣 미리 준비할 용기 · 바 도구
+| 용기 | 용도 및 준비 포인트 |
+| :--- | :--- |
+| **온더락 글라스 & 쉐이커** | 10초 쉐이킹 후 서브 |
+
+#### Step 1. [재료 손질] 전 재료 10초 쉐이킹 후 온더락 서브
+1. 쉐이커에 **레몬즙 `{{na_as_lemon}}`**, **오렌지 주스 `{{na_as_orange}}`**, **크랜베리 주스 `{{na_as_cran}}`**, **심플시럽 `{{na_as_syrup}}`**과 얼음을 넣고 **10초간** 쉐이킹해 새 얼음(`{{na_as_ice}}`) 잔에 담아 완성합니다.
+
 ---
 
 ## 💡 바텐더 팁 & 대체 재료 (Tips)
 
 * **플래밍 닥터 페퍼 / 아마레또 코크 (My Bar 수록):** 하이볼 글라스에 얼음을 채우고 **디사론노 30ml + 럼(또는 보드카) 15ml + 콜라 120ml**를 부으면 체리 아몬드 콜라 맛으로 유명한 **'닥터 페퍼(Dr. Pepper)'** 음료 맛과 99% 똑같은 신기하고 맛있는 칵테일이 됩니다!
+
+---
+
+## 🔗 출처 및 레퍼런스 (Sources)
+
+* **기본 레시피 출처:** [Disaronno 공식 — Disaronno Sour](https://disaronno.com/int/drinks/disaronno-sour/) · [Difford's Guide — Amaretto Sour (Morgenthaler)](https://www.diffordsguide.com/cocktails/recipe/3263/amaretto-sour-by-jeffrey-morgenthaler) · [Wikipedia — Amaretto sour](https://en.wikipedia.org/wiki/Amaretto_sour)
+* **무알코올 베리에이션:** 무알코올 체리 시트러스 사워 *(🤖 AI 버전)*

@@ -91,3 +91,29 @@
 
 #### Step 1. [재료 손질] 깔바도스 · 레몬즙 · 심플시럽 12초 쉐이킹 후 온더락 서브
 1. 쉐이커에 **깔바도스 `{{cs_calvados}}`**, **레몬즙 `{{cs_lemon}}`**, **심플시럽 `{{cs_syrup}}`**과 얼음을 넣고 **12초간** 강하게 쉐이킹한 뒤, 새 얼음이 담긴 온더락 글라스에 걸러 따라 완성합니다.
+
+### [모드] 🍃 무알코올 애플 토닉 (Virgin Calvados Tonic · 🤖 AI 버전)
+깔바도스 대신 차가운 사과 주스와 토닉워터, 레몬즙을 1:2 비율로 빌드해 산뜻하게 마시는 **🤖 AI 버전** 목테일입니다.
+
+| 변수 | 재료 | 수량 / 분량 (1잔 기준) | 비고 |
+| :--- | :--- | :--- | :--- |
+| `na_ct_apple` | **차가운 사과 주스** | 60ml (2oz · 지거 30ml 2회) |  |
+| `na_ct_tonic` | **차가운 토닉워터** | 120ml (4oz · 지거 30ml 4회) |  |
+| `na_ct_lemon` | **신선한 레몬즙** | 15ml (0.5oz · 지거 15ml 1회) |  |
+| `na_ct_ice` | **단단한 각얼음** | 150g (잔 가득) |  |
+
+#### 🥣 미리 준비할 용기 · 바 도구
+| 용기 | 용도 및 준비 포인트 |
+| :--- | :--- |
+| **하이볼 글라스** | 얼음 가득 채워 빌드 |
+
+#### Step 1. [재료 손질] 사과 주스·레몬즙·토닉워터 빌드
+1. 얼음(`{{na_ct_ice}}`)을 채운 잔에 **사과 주스 `{{na_ct_apple}}`**, **레몬즙 `{{na_ct_lemon}}`**을 넣고 **토닉워터 `{{na_ct_tonic}}`**를 채워 1회 리프트해 완성합니다.
+
+---
+
+## 🔗 출처 및 레퍼런스 (Sources)
+
+* **기본 레시피 출처:** [Difford's Guide — 20 Best Calvados Cocktails](https://www.diffordsguide.com/encyclopedia/2503/cocktails/20-best-calvados-cocktails) · [Wikipedia — Calvados](https://en.wikipedia.org/wiki/Calvados)
+* **엔젤 페이스 출처:** [IBA 공식 레시피 — Angel Face](https://iba-world.com/iba-cocktail/angel-face/)
+* **무알코올 베리에이션:** 무알코올 애플 토닉 *(🤖 AI 버전)*

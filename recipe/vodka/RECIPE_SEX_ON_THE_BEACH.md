@@ -105,3 +105,9 @@
 
 * **그라데이션이 섞이지 않게 붓는 비결:** 당도가 높고 차가운 액체일수록 비중이 무거워 아래에 자리 잡습니다. Step 2의 `보드카+피치트리+오렌지 주스`를 먼저 얼음과 충분히 저어 온도를 낮춘 뒤, 얼음을 잔 위까지 보충하고 크랜베리 주스를 얼음 윗면에 살포시 흘려 보내면 누구나 쉽게 투톤 레이어를 만들 수 있습니다!
 * **멜론 볼 / 미도리 샤워로 응용:** 피치트리 대신 초록빛 멜론 리큐르인 **미도리(Midori)**를 넣으면 에메랄드빛 해변을 닮은 트로피컬 칵테일로도 응용할 수 있습니다.
+
+---
+
+## 🔗 출처 및 레퍼런스 (Sources)
+
+* **기본 레시피 출처:** [IBA 공식 레시피 — Sex on the Beach](https://iba-world.com/iba-cocktail/sex-on-the-beach/) · [Wikipedia — Sex on the Beach](https://en.wikipedia.org/wiki/Sex_on_the_Beach)
