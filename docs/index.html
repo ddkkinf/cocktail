@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Offline-bundled Marked.js & Bundled Recipes -->
     <script src="./vendor/marked.min.js"></script>
-    <script src="./bundled-recipes.js?v=mxlhekrw"></script>
+    <script src="./bundled-recipes.js?v=mxu7s3we"></script>
     <style>
         :root {
             --primary: #B45309;
@@ -4309,7 +4309,7 @@
                         type="text"
                         id="finder-search-input"
                         class="finder-search-input"
-                        placeholder="재료 이름 검색 (예: 코인트로, 진, 라임, 깔바도스, 진저에일...)"
+                        placeholder="재료 이름 검색 (예: 사과주스, 자몽주스, 우유, 꿀, 진, 라임, 위스키...)"
                         autocomplete="off"
                     >
                     <button type="button" class="finder-search-submit" onclick="submitFinderInput()">+ 추가</button>
@@ -4517,6 +4517,7 @@
     let currentGlassType = 'all';   // 'all' | '하이볼 글라스' | '칵테일 글라스' | '온더락 글라스'
     let onlyMakeableFilter = false; // 내 재료로 만들 수 있는(또는 1개 부족한) 칵테일만 보기
     const MY_BAR_STORAGE_KEY = 'cocktail_my_bar_items_v1';
+    const MY_BAR_MIGRATION_KEY = 'cocktail_my_bar_migrated_v2';
 
     // Canonical ingredient catalog for My Bar Quick Selection & Synonym Matching
     const USER_CURRENT_BAR_PRESET = [
@@ -4524,7 +4525,17 @@
         'amaretto', 'cointreau', 'kahlua',
         'cranberry_juice', 'orange_juice', 'ginger_ale',
         'soda', 'cola', 'cider', 'tonic',
-        'lime', 'lemon', 'sugar_syrup', 'mint'
+        'milk_cream', 'espresso',
+        'lime', 'lemon', 'sugar_syrup', 'honey', 'salt', 'egg_white', 'mint'
+    ];
+
+    // Universally easy-to-stock convenience store / supermarket / kitchen ingredients
+    const COMMON_PANTRY_PRESET = [
+        'tonic', 'soda', 'ginger_ale', 'cola', 'cider',
+        'orange_juice', 'apple_juice', 'grapefruit_juice', 'cranberry_juice',
+        'pineapple_juice', 'peach_juice', 'tomato_juice',
+        'milk_cream', 'espresso', 'earl_grey',
+        'lemon', 'lime', 'sugar_syrup', 'honey', 'salt', 'egg_white'
     ];
 
     const MY_BAR_CATALOG = [
@@ -4533,22 +4544,47 @@
         { key: 'vodka', label: '🍸 보드카', group: '기주/리큐르', regex: /보드카|앱솔루트|스미노프|그레이구스/i },
         { key: 'gin', label: '🌿 드라이 진', group: '기주/리큐르', regex: /드라이\s*진|봄베이|탱커레이|비피터|고든스|(?:^|[\s·,(])진(?:$|[\s·,)])/i },
         { key: 'tequila', label: '🌵 데킬라', group: '기주/리큐르', regex: /데킬라|호세쿠엘보|패트론|돈훌리오/i },
+        { key: 'whisky', label: '🥃 위스키(스카치·버번)', group: '기주/리큐르', regex: /위스키|스카치|버번|가쿠빈|짐빔|제임슨|조니워커/i },
         { key: 'amaretto', label: '🌰 디사론노(아마레또)', group: '기주/리큐르', regex: /아마레또|디사론노/i },
         { key: 'cointreau', label: '🍊 코인트로(트리플섹)', group: '기주/리큐르', regex: /코인트로|트리플섹|오렌지\s*리큐르/i },
         { key: 'kahlua', label: '☕ 깔루아(커피리큐르)', group: '기주/리큐르', regex: /깔루아|커피\s*리큐르/i },
-        { key: 'whisky', label: '🥃 위스키(스카치·버번)', group: '기주/리큐르', regex: /위스키|스카치|버번|가쿠빈|짐빔|제임슨|조니워커/i },
         { key: 'peachtree', label: '🍑 피치트리(복숭아)', group: '기주/리큐르', regex: /피치트리|복숭아\s*리큐르|피치\s*리큐르/i },
-        { key: 'cranberry_juice', label: '🍒 크랜베리 쥬스', group: '탄산/주스', regex: /크랜베리\s*주스|크랜베리|그레나딘/i },
-        { key: 'orange_juice', label: '🍊 오렌지 쥬스', group: '탄산/주스', regex: /오렌지\s*주스/i },
-        { key: 'ginger_ale', label: '🍺 진저에일', group: '탄산/주스', regex: /진저에일|진저비어/i },
-        { key: 'tonic', label: '🫧 토닉워터', group: '탄산/주스', regex: /토닉워터|토닉/i },
-        { key: 'soda', label: '💧 탄산수', group: '탄산/주스', regex: /탄산수|씨그램|트레비|클럽소다/i },
-        { key: 'cola', label: '🥤 콜라', group: '탄산/주스', regex: /콜라|코카콜라|펩시/i },
-        { key: 'cider', label: '🥤 사이다(스프라이트)', group: '탄산/주스', regex: /사이다|스프라이트|칠성/i },
-        { key: 'lime', label: '🍋‍🟩 라임쥬스(생라임)', group: '과일/부재료', regex: /라임/i },
-        { key: 'lemon', label: '🍋 레몬쥬스(생레몬)', group: '과일/부재료', regex: /레몬|스윗앤사워/i },
-        { key: 'sugar_syrup', label: '🍯 설탕·시럽·소금(기본부재료)', group: '과일/부재료', regex: /설탕|심플시럽|시럽|소금|우유|생크림|에스프레소|블랙커피/i },
-        { key: 'mint', label: '🌿 민트(허브)', group: '과일/부재료', regex: /민트/i }
+        { key: 'campari', label: '🟥 캄파리', group: '기주/리큐르', regex: /캄파리|campari/i },
+        { key: 'sweet_vermouth', label: '🍷 스위트 베르무트', group: '기주/리큐르', regex: /베르무트|vermouth/i },
+        { key: 'sparkling_wine', label: '🥂 스파클링 와인(샴페인)', group: '기주/리큐르', regex: /스파클링\s*와인|샴페인|카바|프로세코/i },
+        { key: 'cassis', label: '🫐 크렘 드 카시스', group: '기주/리큐르', regex: /카시스|블랙커런트/i },
+        { key: 'benedictine', label: '🌿 베네딕틴 D.O.M.', group: '기주/리큐르', regex: /베네딕틴/i },
+
+        { key: 'tonic', label: '🫧 토닉워터', group: '탄산/믹서', regex: /토닉워터|토닉/i },
+        { key: 'soda', label: '💧 탄산수', group: '탄산/믹서', regex: /탄산수|씨그램|트레비|클럽소다/i },
+        { key: 'ginger_ale', label: '🍺 진저에일(진저비어)', group: '탄산/믹서', regex: /진저에일|진저비어/i },
+        { key: 'cola', label: '🥤 콜라', group: '탄산/믹서', regex: /콜라|코카콜라|펩시/i },
+        { key: 'cider', label: '🥤 사이다(스프라이트)', group: '탄산/믹서', regex: /사이다|스프라이트|칠성/i },
+
+        { key: 'orange_juice', label: '🍊 오렌지 주스', group: '주스/유제품·티', regex: /오렌지\s*주스/i },
+        { key: 'apple_juice', label: '🍎 사과 주스', group: '주스/유제품·티', regex: /사과\s*주스|애플\s*주스/i },
+        { key: 'grapefruit_juice', label: '🩷 자몽 주스', group: '주스/유제품·티', regex: /자몽\s*주스|자몽/i },
+        { key: 'cranberry_juice', label: '🍒 크랜베리 주스', group: '주스/유제품·티', regex: /크랜베리\s*주스|크랜베리/i },
+        { key: 'pineapple_juice', label: '🍍 파인애플 주스', group: '주스/유제품·티', regex: /파인애플\s*주스|파인애플/i },
+        { key: 'peach_juice', label: '🍑 복숭아 주스(넥타)', group: '주스/유제품·티', regex: /복숭아\s*주스|복숭아\s*시럽|복숭아\s*넥타|복숭아\s*아이스티/i },
+        { key: 'tomato_juice', label: '🍅 토마토 주스', group: '주스/유제품·티', regex: /토마토\s*주스|토마토/i },
+        { key: 'milk_cream', label: '🥛 우유·생크림', group: '주스/유제품·티', regex: /우유|생크림|휘핑크림|귀리우유|두유/i },
+        { key: 'espresso', label: '☕ 에스프레소·블랙커피', group: '주스/유제품·티', regex: /에스프레소|블랙커피|콜드브루|뜨거운\s*블랙커피/i },
+        { key: 'earl_grey', label: '🫖 얼그레이·홍차', group: '주스/유제품·티', regex: /얼그레이|홍차|아이스티/i },
+        { key: 'coconut_milk', label: '🥥 코코넛 밀크·크림', group: '주스/유제품·티', regex: /코코넛\s*크림|코코넛\s*밀크|코코넛/i },
+
+        { key: 'lemon', label: '🍋 레몬즙(생레몬)', group: '과일/주방 부재료', regex: /레몬|스윗앤사워/i },
+        { key: 'lime', label: '🍋‍🟩 라임즙(생라임)', group: '과일/주방 부재료', regex: /라임/i },
+        { key: 'sugar_syrup', label: '🍯 설탕·심플시럽', group: '과일/주방 부재료', regex: /설탕|심플시럽|아가베\s*시럽|바닐라\s*시럽|아몬드\s*시럽|오르자\s*시럽|시나몬\s*슈가/i },
+        { key: 'honey', label: '🐝 꿀(꿀시럽)', group: '과일/주방 부재료', regex: /꿀시럽|천연\s*꿀|(?:^|[\s·,(])꿀(?:$|[\s·,)])/i },
+        { key: 'salt', label: '🧂 소금(솔트 리밍)', group: '과일/주방 부재료', regex: /소금|셀러리\s*솔트/i },
+        { key: 'egg_white', label: '🥚 계란 흰자', group: '과일/주방 부재료', regex: /계란\s*흰자|달걀\s*흰자/i },
+        { key: 'mint', label: '🌿 민트(허브)', group: '과일/주방 부재료', regex: /민트/i },
+        { key: 'basil', label: '🌱 바질(허브)', group: '과일/주방 부재료', regex: /바질/i },
+        { key: 'grenadine', label: '🌺 그레나딘 시럽', group: '과일/주방 부재료', regex: /그레나딘|석류\s*시럽/i },
+        { key: 'bitters', label: '💧 앙고스투라 비터스', group: '과일/주방 부재료', regex: /비터스|앙고스투라/i },
+        { key: 'worcestershire', label: '🌶️ 우스터소스·타바스코', group: '과일/주방 부재료', regex: /우스터소스|타바스코|핫소스/i },
+        { key: 'cinnamon', label: '🪵 시나몬(계피)', group: '과일/주방 부재료', regex: /시나몬|계피/i }
     ];
 
     function loadMyBarItems() {
@@ -4556,7 +4592,19 @@
             const raw = localStorage.getItem(MY_BAR_STORAGE_KEY);
             if (!raw) return [...USER_CURRENT_BAR_PRESET];
             const arr = JSON.parse(raw);
-            return Array.isArray(arr) ? arr.filter(Boolean) : [...USER_CURRENT_BAR_PRESET];
+            if (!Array.isArray(arr)) return [...USER_CURRENT_BAR_PRESET];
+            const cleaned = arr.filter(Boolean);
+            // One-time migration: v1 bundled milk/espresso/salt/honey inside sugar_syrup
+            if (!localStorage.getItem(MY_BAR_MIGRATION_KEY)) {
+                if (cleaned.includes('sugar_syrup')) {
+                    for (const splitKey of ['milk_cream', 'espresso', 'salt', 'honey']) {
+                        if (!cleaned.includes(splitKey)) cleaned.push(splitKey);
+                    }
+                    try { localStorage.setItem(MY_BAR_STORAGE_KEY, JSON.stringify(cleaned)); } catch (_) {}
+                }
+                try { localStorage.setItem(MY_BAR_MIGRATION_KEY, '1'); } catch (_) {}
+            }
+            return cleaned;
         } catch (_) {
             return [...USER_CURRENT_BAR_PRESET];
         }
@@ -4580,9 +4628,10 @@
         if (!ing || !ing.name) return false;
         const n = ing.name;
         const note = ing.rawNote || ing.note || '';
-        // Ice and optional garnishes do not block making a cocktail
+        // Ice, plain water, and optional garnishes do not block making a cocktail
         if (/얼음|각얼음|크러쉬드\s*아이스|아이스볼/.test(n)) return false;
-        if (/\(선택\)|가니쉬|머리순|시나몬\s*스틱|오렌지\s*필|슬라이스/.test(n)) return false;
+        if (!/탄산수|토닉/.test(n) && /^(?:뜨거운|따뜻한|차가운)?\s*물(?:\s*\(|$)|온수/.test(n.trim())) return false;
+        if (/\(선택\)|가니쉬|머리순|시나몬\s*스틱|오렌지\s*필|오렌지\s*껍질|레몬\s*껍질|라임\s*껍질|슬라이스/.test(n)) return false;
         if (/생레몬\s*없을\s*때\s*선택/.test(note)) return false;
         if (/웨지/.test(n) && !/라임\s*\(웨지/.test(n)) {
             // If recipe already has lemon_juice or lime_juice separately, wedge is garnish
@@ -4677,11 +4726,16 @@
         { key: 'tequila', icon: '🌵', name: '데킬라', group: '기주 · 스피릿', aliases: ['tequila', '호세쿠엘보', '패트론', '돈훌리오'], regex: /데킬라|호세쿠엘보|패트론|돈훌리오/i },
         { key: 'whisky', icon: '🥃', name: '위스키 (스카치·버번)', group: '기주 · 스피릿', aliases: ['whisky', 'whiskey', '스카치', '버번', '가쿠빈', '짐빔', '제임슨', '조니워커'], regex: /위스키|스카치|버번|가쿠빈|짐빔|제임슨|조니워커/i },
         { key: 'calvados', icon: '🍏', name: '깔바도스 (사과 브랜디)', group: '기주 · 스피릿', aliases: ['calvados', '칼바도스', '사과 브랜디', '브랜디'], regex: /깔바도스|칼바도스|사과\s*브랜디/i },
+        { key: 'sparkling_wine', icon: '🥂', name: '스파클링 와인 (샴페인)', group: '기주 · 스피릿', aliases: ['champagne', 'prosecco', 'cava', '샴페인', '스파클링', '카바', '프로세코'], regex: /스파클링\s*와인|샴페인|카바|프로세코/i },
 
         { key: 'cointreau', icon: '🍊', name: '코인트로 (트리플섹)', group: '리큐르', aliases: ['cointreau', 'triple sec', '오렌지 리큐르', '트리플섹'], regex: /코인트로|트리플섹|오렌지\s*리큐르/i },
         { key: 'amaretto', icon: '🌰', name: '디사론노 (아마레또)', group: '리큐르', aliases: ['amaretto', 'disaronno', '아마레또', '아몬드 리큐르'], regex: /아마레또|디사론노/i },
         { key: 'kahlua', icon: '☕', name: '깔루아 (커피 리큐르)', group: '리큐르', aliases: ['kahlua', '커피 리큐르', '칼루아'], regex: /깔루아|커피\s*리큐르/i },
         { key: 'peachtree', icon: '🍑', name: '피치트리 (복숭아 리큐르)', group: '리큐르', aliases: ['peachtree', 'peach', '복숭아 리큐르', '피치'], regex: /피치트리|복숭아\s*리큐르|피치\s*리큐르/i },
+        { key: 'campari', icon: '🟥', name: '캄파리', group: '리큐르', aliases: ['campari', '캄파리', '비터 리큐르'], regex: /캄파리|campari/i },
+        { key: 'sweet_vermouth', icon: '🍷', name: '스위트 베르무트', group: '리큐르', aliases: ['vermouth', '베르무트', '친자노', '마티니 로쏘'], regex: /베르무트|vermouth/i },
+        { key: 'cassis', icon: '🫐', name: '크렘 드 카시스', group: '리큐르', aliases: ['cassis', '카시스', '블랙커런트'], regex: /카시스|블랙커런트/i },
+        { key: 'benedictine', icon: '🌿', name: '베네딕틴 D.O.M.', group: '리큐르', aliases: ['benedictine', '베네딕틴', '허브 리큐르'], regex: /베네딕틴/i },
 
         { key: 'tonic', icon: '🫧', name: '토닉워터', group: '믹서 · 탄산', aliases: ['tonic', '토닉', '진로토닉', '슈웹스', '피버트리'], regex: /토닉워터|토닉/i },
         { key: 'soda', icon: '💧', name: '탄산수 (클럽소다)', group: '믹서 · 탄산', aliases: ['soda', '탄산', '클럽소다', '씨그램', '트레비'], regex: /탄산수|씨그램|트레비|클럽소다/i },
@@ -4689,22 +4743,30 @@
         { key: 'cola', icon: '🥤', name: '콜라', group: '믹서 · 탄산', aliases: ['cola', 'coke', '코카콜라', '펩시'], regex: /콜라|코카콜라|펩시/i },
         { key: 'cider', icon: '🥤', name: '사이다 (스프라이트)', group: '믹서 · 탄산', aliases: ['cider', 'sprite', '스프라이트', '칠성'], regex: /사이다|스프라이트|칠성/i },
 
-        { key: 'cranberry_juice', icon: '🍒', name: '크랜베리 주스', group: '주스 · 유제품', aliases: ['cranberry', '크랜베리', '크랜베리 쥬스'], regex: /크랜베리\s*주스|크랜베리/i },
         { key: 'orange_juice', icon: '🍊', name: '오렌지 주스', group: '주스 · 유제품', aliases: ['orange juice', '오렌지', '오렌지 쥬스'], regex: /오렌지\s*주스/i },
-        { key: 'pineapple_juice', icon: '🍍', name: '파인애플 주스', group: '주스 · 유제품', aliases: ['pineapple', '파인애플'], regex: /파인애플\s*주스|파인애플/i },
-        { key: 'peach_juice', icon: '🍑', name: '복숭아 주스', group: '주스 · 유제품', aliases: ['복숭아', '피치 주스'], regex: /복숭아\s*주스|복숭아\s*시럽/i },
-        { key: 'milk_cream', icon: '🥛', name: '우유 · 생크림', group: '주스 · 유제품', aliases: ['milk', 'cream', '우유', '생크림'], regex: /우유|생크림/i },
-        { key: 'espresso', icon: '☕', name: '에스프레소 · 블랙커피', group: '주스 · 유제품', aliases: ['espresso', 'coffee', '커피', '에스프레소'], regex: /에스프레소|블랙커피/i },
+        { key: 'apple_juice', icon: '🍎', name: '사과 주스', group: '주스 · 유제품', aliases: ['apple juice', '사과', '사과주스', '애플주스'], regex: /사과\s*주스|애플\s*주스/i },
+        { key: 'grapefruit_juice', icon: '🩷', name: '자몽 주스', group: '주스 · 유제품', aliases: ['grapefruit', '자몽', '자몽주스', '자몽쥬스'], regex: /자몽\s*주스|자몽/i },
+        { key: 'cranberry_juice', icon: '🍒', name: '크랜베리 주스', group: '주스 · 유제품', aliases: ['cranberry', '크랜베리', '크랜베리 쥬스'], regex: /크랜베리\s*주스|크랜베리/i },
+        { key: 'pineapple_juice', icon: '🍍', name: '파인애플 주스', group: '주스 · 유제품', aliases: ['pineapple', '파인애플', '파인애플주스'], regex: /파인애플\s*주스|파인애플/i },
+        { key: 'peach_juice', icon: '🍑', name: '복숭아 주스 (넥타)', group: '주스 · 유제품', aliases: ['복숭아', '피치 주스', '복숭아주스', '넥타'], regex: /복숭아\s*주스|복숭아\s*시럽|복숭아\s*넥타|복숭아\s*아이스티/i },
+        { key: 'tomato_juice', icon: '🍅', name: '토마토 주스', group: '주스 · 유제품', aliases: ['tomato', '토마토', '토마토주스'], regex: /토마토\s*주스|토마토/i },
+        { key: 'milk_cream', icon: '🥛', name: '우유 · 생크림', group: '주스 · 유제품', aliases: ['milk', 'cream', '우유', '생크림', '휘핑크림'], regex: /우유|생크림|휘핑크림|귀리우유|두유/i },
+        { key: 'espresso', icon: '☕', name: '에스프레소 · 블랙커피', group: '주스 · 유제품', aliases: ['espresso', 'coffee', 'cold brew', '커피', '에스프레소', '콜드브루'], regex: /에스프레소|블랙커피|콜드브루/i },
+        { key: 'earl_grey', icon: '🫖', name: '얼그레이 · 홍차', group: '주스 · 유제품', aliases: ['earl grey', 'tea', '얼그레이', '홍차', '아이스티'], regex: /얼그레이|홍차|아이스티/i },
+        { key: 'coconut_milk', icon: '🥥', name: '코코넛 밀크 · 크림', group: '주스 · 유제품', aliases: ['coconut', '코코넛', '코코넛밀크', '코코넛크림'], regex: /코코넛\s*크림|코코넛\s*밀크|코코넛/i },
 
         { key: 'lemon', icon: '🍋', name: '레몬즙 (생레몬)', group: '시트러스 · 부재료', aliases: ['lemon', '레몬', '레몬주스', '스윗앤사워'], regex: /레몬|스윗앤사워/i },
         { key: 'lime', icon: '🍋‍🟩', name: '라임즙 (생라임)', group: '시트러스 · 부재료', aliases: ['lime', '라임', '라임주스'], regex: /라임/i },
-        { key: 'sugar_syrup', icon: '🍯', name: '심플시럽 · 설탕', group: '시트러스 · 부재료', aliases: ['syrup', 'sugar', '설탕', '시럽', '심플시럽', '아가베'], regex: /설탕|심플시럽|아가베\s*시럽/i },
-        { key: 'grenadine', icon: '🌺', name: '그레나딘 시럽', group: '시트러스 · 부재료', aliases: ['grenadine', '그레나딘', '석류시럽'], regex: /그레나딘/i },
+        { key: 'sugar_syrup', icon: '🍯', name: '심플시럽 · 설탕', group: '시트러스 · 부재료', aliases: ['syrup', 'sugar', '설탕', '시럽', '심플시럽', '아가베'], regex: /설탕|심플시럽|아가베\s*시럽|바닐라\s*시럽|아몬드\s*시럽|오르자\s*시럽|시나몬\s*슈가/i },
+        { key: 'honey', icon: '🐝', name: '꿀 (꿀시럽)', group: '시트러스 · 부재료', aliases: ['honey', '꿀', '꿀시럽', '벌꿀'], regex: /꿀시럽|천연\s*꿀|(?:^|[\s·,(])꿀(?:$|[\s·,)])/i },
+        { key: 'salt', icon: '🧂', name: '소금 (솔트 리밍)', group: '시트러스 · 부재료', aliases: ['salt', '소금', '솔트'], regex: /소금|셀러리\s*솔트/i },
+        { key: 'egg_white', icon: '🥚', name: '계란 흰자', group: '시트러스 · 부재료', aliases: ['egg white', '계란', '달걀', '흰자'], regex: /계란\s*흰자|달걀\s*흰자/i },
         { key: 'mint', icon: '🌿', name: '생민트 잎', group: '시트러스 · 부재료', aliases: ['mint', '민트', '애플민트', '스피어민트'], regex: /민트/i },
-        { key: 'salt', icon: '🧂', name: '소금 (솔트 리밍)', group: '시트러스 · 부재료', aliases: ['salt', '소금'], regex: /소금/i },
+        { key: 'basil', icon: '🌱', name: '생바질 잎', group: '시트러스 · 부재료', aliases: ['basil', '바질', '생바질'], regex: /바질/i },
+        { key: 'grenadine', icon: '🌺', name: '그레나딘 시럽', group: '시트러스 · 부재료', aliases: ['grenadine', '그레나딘', '석류시럽'], regex: /그레나딘|석류\s*시럽/i },
         { key: 'bitters', icon: '💧', name: '앙고스투라 비터스', group: '시트러스 · 부재료', aliases: ['bitters', '비터스', '앙고스투라'], regex: /비터스|앙고스투라/i },
-        { key: 'earl_grey', icon: '🫖', name: '얼그레이 시럽 · 홍차', group: '시트러스 · 부재료', aliases: ['earl grey', '얼그레이', '홍차'], regex: /얼그레이|홍차/i },
-        { key: 'egg_white', icon: '🥚', name: '계란 흰자', group: '시트러스 · 부재료', aliases: ['egg white', '계란', '흰자'], regex: /계란\s*흰자/i }
+        { key: 'worcestershire', icon: '🌶️', name: '우스터소스 · 타바스코', group: '시트러스 · 부재료', aliases: ['worcestershire', 'tabasco', '우스터소스', '타바스코', '핫소스'], regex: /우스터소스|타바스코|핫소스/i },
+        { key: 'cinnamon', icon: '🪵', name: '시나몬 (계피)', group: '시트러스 · 부재료', aliases: ['cinnamon', '시나몬', '계피'], regex: /시나몬|계피/i }
     ];
 
     function loadFinderSelectedKeys() {
@@ -6806,7 +6868,26 @@
         renderMyBarMatchers();
         renderHomeDashboard();
         applyFilter();
-        showToast('🍸 내 홈바 보유 재료 17종(+기본 부재료)이 일괄 선택되었습니다!');
+        showToast(`🍸 내 홈바 기본 재료 ${USER_CURRENT_BAR_PRESET.length}종이 일괄 선택되었습니다!`);
+    }
+
+    function addCommonPantryPreset() {
+        let added = 0;
+        for (const k of COMMON_PANTRY_PRESET) {
+            if (!myBarItems.includes(k)) {
+                myBarItems.push(k);
+                added++;
+            }
+        }
+        saveMyBarItems();
+        renderMyBarMatchers();
+        renderHomeDashboard();
+        applyFilter();
+        if (added > 0) {
+            showToast(`🛒 마트·집 보편 재료 ${added}종을 추가했습니다! (총 ${myBarItems.length}종)`);
+        } else {
+            showToast(`✅ 마트·집 보편 재료 ${COMMON_PANTRY_PRESET.length}종이 이미 모두 선택되어 있어요!`);
+        }
     }
 
     let myBarTableSortKey = 'status'; // 'status' | 'title' | 'glass' | 'category'
@@ -6842,7 +6923,7 @@
 
     function buildMyBarMatcherHtml(mountContext) {
         const inputId = `mybar-input-${mountContext}`;
-        const groups = ['기주/리큐르', '탄산/주스', '과일/부재료'];
+        const groups = ['기주/리큐르', '탄산/믹서', '주스/유제품·티', '과일/주방 부재료'];
         const customTokens = myBarItems.filter(k => !MY_BAR_CATALOG.some(c => c.key === k));
 
         const readyRecipes = [];
@@ -6987,8 +7068,11 @@
                         <span style="font-size:0.76rem; font-weight:700; color:#059669;">(${myBarItems.length}개 선택됨)</span>
                     </div>
                     <div class="mybar-actions">
-                        <button class="mybar-filter-btn" onclick="applyUserCurrentBarPreset()" title="깔바도스·럼·보드카·진·데킬라·디사론노·코인트로·깔루아·주스·탄산 17종 원터치 세팅">
-                            🏠 내 홈바 기본 재료 세팅
+                        <button class="mybar-filter-btn" onclick="addCommonPantryPreset()" title="사과·자몽·파인애플·토마토 주스, 우유, 커피, 홍차, 꿀, 계란, 소금 등 마트·집 상비 재료 일괄 추가">
+                            🛒 마트·집 보편 재료 추가
+                        </button>
+                        <button class="mybar-filter-btn" onclick="applyUserCurrentBarPreset()" title="내 홈바 기본 보유 재료 원터치 복원">
+                            🏠 내 홈바 기본 (${USER_CURRENT_BAR_PRESET.length}종)
                         </button>
                         ${myBarItems.length > 0 ? `
                             <button class="mybar-filter-btn ${onlyMakeableFilter ? 'active' : ''}" onclick="toggleOnlyMakeableFilter()">
@@ -6999,7 +7083,7 @@
                     </div>
                 </div>
                 <div class="mybar-input-row">
-                    <input type="text" id="${inputId}" class="mybar-text-input" placeholder="가지고 있는 술·음료·과일 입력 (예: 위스키, 탄산수, 라임, 콜라...)" onkeydown="if(event.key==='Enter') addMyBarTextFromInput('${inputId}')">
+                    <input type="text" id="${inputId}" class="mybar-text-input" placeholder="가지고 있는 술·음료·과일 입력 (예: 위스키, 사과주스, 자몽주스, 우유, 꿀, 레몬...)" onkeydown="if(event.key==='Enter') addMyBarTextFromInput('${inputId}')">
                     <button class="mybar-add-btn" onclick="addMyBarTextFromInput('${inputId}')">+ 재료 추가</button>
                 </div>
                 <div class="mybar-chip-groups">
@@ -8115,8 +8199,11 @@
                     <button class="settings-action-btn primary" onclick="syncRecipesFromGitHub(true)">
                         🔄 지금 웹 최신 레시피 동기화
                     </button>
+                    <button class="settings-action-btn" onclick="addCommonPantryPreset()">
+                        🛒 마트·집 보편 재료 일괄 추가
+                    </button>
                     <button class="settings-action-btn" onclick="applyUserCurrentBarPreset()">
-                        🏠 내 홈바 보유 재료 17종 기본 복원
+                        🏠 내 홈바 보유 재료 ${USER_CURRENT_BAR_PRESET.length}종 기본 복원
                     </button>
                     <button class="settings-action-btn" onclick="clearRecentViewHistory()">
                         🕘 조회 · 많이 본 기록 초기화

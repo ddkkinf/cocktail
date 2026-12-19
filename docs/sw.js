@@ -2,7 +2,7 @@
 // Enables offline launch on iOS Safari "Add to Home Screen" & mobile browsers
 // while always fetching the latest recipes/UI when online.
 
-const CACHE_VERSION = 'dev-cocktail-pwa-v6';
+const CACHE_VERSION = 'dev-cocktail-pwa-v7';
 
 const CORE_ASSETS = [
   './',
@@ -17,6 +17,7 @@ const CORE_ASSETS = [
   './images/recipes/amaretto-sour-hero.svg',
   './images/recipes/amaretto-stone-sour-hero.svg',
   './images/recipes/balalaika-hero.svg',
+  './images/recipes/bay-breeze-hero.svg',
   './images/recipes/bees-knees-hero.svg',
   './images/recipes/black-russian-hero.svg',
   './images/recipes/bloody-mary-hero.svg',
@@ -34,11 +35,14 @@ const CORE_ASSETS = [
   './images/recipes/cuba-libre-hero.svg',
   './images/recipes/cuba-libre-step.svg',
   './images/recipes/daiquiri-hero.svg',
+  './images/recipes/dirty-shirley-hero.svg',
   './images/recipes/disaronno-fizz-hero.svg',
   './images/recipes/el-diablo-hero.svg',
   './images/recipes/french-75-hero.svg',
   './images/recipes/french-connection-hero.svg',
+  './images/recipes/fuzzy-navel-hero.svg',
   './images/recipes/gin-basil-smash-hero.svg',
+  './images/recipes/gin-fizz-hero.svg',
   './images/recipes/gin-tonic-hero.svg',
   './images/recipes/godfather-hero.svg',
   './images/recipes/godfather-step.svg',
@@ -46,6 +50,9 @@ const CORE_ASSETS = [
   './images/recipes/highball-hero.svg',
   './images/recipes/highball-step.svg',
   './images/recipes/honeymoon-hero.svg',
+  './images/recipes/hot-toddy-hero.svg',
+  './images/recipes/irish-coffee-hero.svg',
+  './images/recipes/john-daly-hero.svg',
   './images/recipes/juan-collins-hero.svg',
   './images/recipes/kahlua-milk-hero.svg',
   './images/recipes/kahlua-sour-hero.svg',
@@ -54,6 +61,7 @@ const CORE_ASSETS = [
   './images/recipes/mai-tai-hero.svg',
   './images/recipes/manhattan-hero.svg',
   './images/recipes/margarita-hero.svg',
+  './images/recipes/matador-hero.svg',
   './images/recipes/mint-julep-hero.svg',
   './images/recipes/mojito-hero.svg',
   './images/recipes/mojito-step.svg',
@@ -65,9 +73,11 @@ const CORE_ASSETS = [
   './images/recipes/peach-crush-step.svg',
   './images/recipes/pegu-club-hero.svg',
   './images/recipes/pina-colada-hero.svg',
+  './images/recipes/pineapple-daiquiri-hero.svg',
   './images/recipes/ranch-water-hero.svg',
   './images/recipes/rum-collins-hero.svg',
   './images/recipes/rum-punch-hero.svg',
+  './images/recipes/salty-dog-hero.svg',
   './images/recipes/sea-breeze-hero.svg',
   './images/recipes/sex-on-the-beach-hero.svg',
   './images/recipes/sex-on-the-beach-step.svg',
@@ -78,6 +88,7 @@ const CORE_ASSETS = [
   './images/recipes/vodka-sour-hero.svg',
   './images/recipes/vodka-tonic-hero.svg',
   './images/recipes/whiskey-sour-hero.svg',
+  './images/recipes/whisky-apple-hero.svg',
   './images/recipes/white-lady-hero.svg',
   './images/recipes/xyz-between-the-sheets-hero.svg'
 ];
