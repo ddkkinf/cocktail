@@ -5,6 +5,7 @@ GitHub Markdown 기반의 **스마트 홈바 & 칵테일 레시피 웹 · 안드
 
 * 🌐 **웹사이트:** [https://ddkkinf.github.io/cocktail/](https://ddkkinf.github.io/cocktail/)
 * 📲 **안드로이드 앱(APK) 최신 다운로드:** [dev-cocktail.apk 바로 받기](https://github.com/ddkkinf/cocktail/releases/latest/download/dev-cocktail.apk)
+* 📐 **아키텍처 & DB 테이블 설계 문서:** [docs/DESIGN.md](docs/DESIGN.md)
 
 ---
 
