@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildNormalizedDatabase } from './build-db.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -96,6 +97,7 @@ bundled.sort((a, b) => a.path.localeCompare(b.path));
 
 const contentHash = computeRecipesHash(bundled);
 const imageHashes = collectImageHashes(imagesDir);
+const dbStats = buildNormalizedDatabase();
 const nowIso = new Date().toISOString();
 const versionStamp = Date.now().toString(36);
 
@@ -120,9 +122,13 @@ if (stampHtml) {
     const indexHtmlPath = path.join(docsDir, 'index.html');
     if (fs.existsSync(indexHtmlPath)) {
         const html = fs.readFileSync(indexHtmlPath, 'utf8');
-        const updatedHtml = html.replace(
+        let updatedHtml = html.replace(
             /<script src="\.\/bundled-recipes\.js(?:\?v=[^"]*)?"><\/script>/,
             `<script src="./bundled-recipes.js?v=${versionStamp}"></script>`
+        );
+        updatedHtml = updatedHtml.replace(
+            /<script src="\.\/bundled-db\.js(?:\?v=[^"]*)?"><\/script>/,
+            `<script src="./bundled-db.js?v=${versionStamp}"></script>`
         );
         if (updatedHtml !== html) {
             fs.writeFileSync(indexHtmlPath, updatedHtml, 'utf8');
@@ -130,4 +136,4 @@ if (stampHtml) {
     }
 }
 
-console.log(`Bundled ${bundled.length} recipe(s) & ${Object.keys(imageHashes).length} image hash(es) (hash=${contentHash})`);
+console.log(`Bundled ${bundled.length} recipe(s), ${Object.keys(imageHashes).length} image hash(es), DB(ing=${dbStats.ingredientCount}, cocktails=${dbStats.cocktailCount}, map=${dbStats.mappingCount}, hash=${dbStats.dbHash})`);

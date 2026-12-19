@@ -1,0 +1,2495 @@
+{
+  "schema_version": 1,
+  "table": "master_cocktails",
+  "description": "관리대상 칵테일 마스터 테이블 (Primary Key: id)",
+  "generated_at": "2026-12-19T09:57:30.009Z",
+  "categories": [
+    {
+      "code": "whisky",
+      "label": "위스키 베이스",
+      "icon": "🥃",
+      "sort_order": 1
+    },
+    {
+      "code": "rum",
+      "label": "럼 베이스",
+      "icon": "🏴‍☠️",
+      "sort_order": 2
+    },
+    {
+      "code": "vodka",
+      "label": "보드카 베이스",
+      "icon": "🍸",
+      "sort_order": 3
+    },
+    {
+      "code": "gin",
+      "label": "진 베이스",
+      "icon": "🌿",
+      "sort_order": 4
+    },
+    {
+      "code": "tequila",
+      "label": "데킬라 베이스",
+      "icon": "🌵",
+      "sort_order": 5
+    },
+    {
+      "code": "calvados",
+      "label": "깔바도스/브랜디 베이스",
+      "icon": "🍏",
+      "sort_order": 6
+    },
+    {
+      "code": "liqueur",
+      "label": "리큐르/과일 베이스",
+      "icon": "🍑",
+      "sort_order": 7
+    },
+    {
+      "code": "mixed",
+      "label": "믹스/시그니처 베이스",
+      "icon": "🍹",
+      "sort_order": 8
+    }
+  ],
+  "rows": [
+    {
+      "id": "recipe/whisky/RECIPE_GODFATHER.md",
+      "slug": "godfather",
+      "title": "갓파더 (Godfather)",
+      "icon": "🥃",
+      "base_category_code": "whisky",
+      "base_category_label": "위스키 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "",
+      "hero_image": "./images/recipes/godfather-hero.svg",
+      "recipe_path": "recipe/whisky/RECIPE_GODFATHER.md",
+      "has_mocktail_variant": false,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "달콤 부드러운 2:1 디저트 갓파더 (입문자 · 버번 스타일)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "갓마더 (Godmother · 깔끔한 보드카 베이스)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/whisky/RECIPE_GOLD_RUSH.md",
+      "slug": "gold-rush",
+      "title": "골드 러시 (Gold Rush)",
+      "icon": "🥇",
+      "base_category_code": "whisky",
+      "base_category_label": "위스키 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 22% ABV",
+      "hero_image": "./images/recipes/gold-rush-hero.svg",
+      "recipe_path": "recipe/whisky/RECIPE_GOLD_RUSH.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 허니 진저 골드 러시 (Virgin Gold Rush · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
+      "slug": "lynchburg-lemonade",
+      "title": "린치버그 레모네이드 (Lynchburg Lemonade)",
+      "icon": "🍋",
+      "base_category_code": "whisky",
+      "base_category_label": "위스키 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 11% ABV",
+      "hero_image": "./images/recipes/lynchburg-lemonade-hero.svg",
+      "recipe_path": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 시트러스 레모네이드 (Virgin Lynchburg Lemonade · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/whisky/RECIPE_MANHATTAN.md",
+      "slug": "manhattan",
+      "title": "맨해튼 (Manhattan)",
+      "icon": "🍒",
+      "base_category_code": "whisky",
+      "base_category_label": "위스키 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "약 30% ABV",
+      "hero_image": "./images/recipes/manhattan-hero.svg",
+      "recipe_path": "recipe/whisky/RECIPE_MANHATTAN.md",
+      "has_mocktail_variant": false,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "로브 로이 (Rob Roy · 스카치 위스키 맨해튼)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/whisky/RECIPE_MINT_JULEP.md",
+      "slug": "mint-julep",
+      "title": "민트 줄렙 (Mint Julep)",
+      "icon": "🌿",
+      "base_category_code": "whisky",
+      "base_category_label": "위스키 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "약 22% ABV",
+      "hero_image": "./images/recipes/mint-julep-hero.svg",
+      "recipe_path": "recipe/whisky/RECIPE_MINT_JULEP.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 버진 민트 줄렙 (Virgin Mint Julep · 진저 민트 줄렙 · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/whisky/RECIPE_IRISH_COFFEE.md",
+      "slug": "irish-coffee",
+      "title": "아이리시 커피 & 에스프레소 토닉 (Irish Coffee)",
+      "icon": "☕",
+      "base_category_code": "whisky",
+      "base_category_label": "위스키 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 4분",
+      "difficulty": "보통",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/irish-coffee-hero.svg",
+      "recipe_path": "recipe/whisky/RECIPE_IRISH_COFFEE.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "아이스 위스키 콜드브루 토닉 (Whisky Espresso Tonic · 🤖 AI 버전)",
+          "is_mocktail": false,
+          "is_ai_variant": true
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 에스프레소 토닉 (Espresso Tonic · 카페 클래식)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/whisky/RECIPE_OLD_FASHIONED.md",
+      "slug": "old-fashioned",
+      "title": "올드 패션드 (Old Fashioned)",
+      "icon": "🥃",
+      "base_category_code": "whisky",
+      "base_category_label": "위스키 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 32% ABV",
+      "hero_image": "./images/recipes/old-fashioned-hero.svg",
+      "recipe_path": "recipe/whisky/RECIPE_OLD_FASHIONED.md",
+      "has_mocktail_variant": false,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "깔바도스 올드 패션드 (Calvados Old Fashioned · 보유 기주 변주)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
+      "slug": "whiskey-sour",
+      "title": "위스키 사워 (Whiskey Sour) & 존 콜린스 · 아마레또 위스키 사워",
+      "icon": "🥃",
+      "base_category_code": "whisky",
+      "base_category_label": "위스키 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "",
+      "hero_image": "./images/recipes/whiskey-sour-hero.svg",
+      "recipe_path": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "존 콜린스 (John Collins · 위스키 + 레몬 + 시럽 + 탄산수 롱드링크)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "아마레또 위스키 사워 (모건탈러 스타일 · 위스키 + 디사론노)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 버진 티 사워 (Virgin Tea Sour · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
+      "slug": "whisky-apple",
+      "title": "위스키 애플 & 애플 진저 하이볼 (Whisky Apple & Apple Ginger)",
+      "icon": "🍎",
+      "base_category_code": "whisky",
+      "base_category_label": "위스키 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "매우 쉬움",
+      "abv_label": "약 11% ABV",
+      "hero_image": "./images/recipes/whisky-apple-hero.svg",
+      "recipe_path": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "애플 진저 하이볼 (Apple Ginger Highball)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 스파클링 애플 진저 (Virgin Apple Ginger Fizz · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/whisky/RECIPE_HIGHBALL.md",
+      "slug": "highball",
+      "title": "위스키 하이볼",
+      "icon": "🥃",
+      "base_category_code": "whisky",
+      "base_category_label": "위스키 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "",
+      "hero_image": "./images/recipes/highball-hero.svg",
+      "recipe_path": "recipe/whisky/RECIPE_HIGHBALL.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "달콤 청량 진저에일 · 토닉 하이볼 (입문자 인기 1위)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "홍차 향 가득 얼그레이 하이볼 (트렌디 바 시그니처)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 얼그레이 레몬 하이볼 (Virgin Tea Highball · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/whisky/RECIPE_HOT_TODDY.md",
+      "slug": "hot-toddy",
+      "title": "핫 토디 (Hot Toddy)",
+      "icon": "🍯",
+      "base_category_code": "whisky",
+      "base_category_label": "위스키 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "매우 쉬움",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/hot-toddy-hero.svg",
+      "recipe_path": "recipe/whisky/RECIPE_HOT_TODDY.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "얼그레이 핫 토디 (Earl Grey Hot Toddy)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 허니 레몬 시나몬 티 (Virgin Hot Toddy)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/rum/RECIPE_DAIQUIRI.md",
+      "slug": "daiquiri",
+      "title": "다이키리 (Daiquiri) & 바카디 · 다크 앤 스토미",
+      "icon": "🍸",
+      "base_category_code": "rum",
+      "base_category_label": "럼 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "",
+      "hero_image": "./images/recipes/daiquiri-hero.svg",
+      "recipe_path": "recipe/rum/RECIPE_DAIQUIRI.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "다크 앤 스토미 & 럼 벅 (Dark 'n' Stormy / Rum Buck · 럼 + 라임 + 진저에일)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 버진 라임 다이키리 (Virgin Lime Daiquiri · 논알콜 목테일)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/rum/RECIPE_RUM_COLLINS.md",
+      "slug": "rum-collins",
+      "title": "럼 콜린스 (Rum Collins · 페드로 콜린스)",
+      "icon": "🫧",
+      "base_category_code": "rum",
+      "base_category_label": "럼 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/rum-collins-hero.svg",
+      "recipe_path": "recipe/rum/RECIPE_RUM_COLLINS.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 라임 레몬 스파클러 (Virgin Rum Collins · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/rum/RECIPE_MAI_TAI.md",
+      "slug": "mai-tai",
+      "title": "마이 타이 (Mai Tai)",
+      "icon": "🌺",
+      "base_category_code": "rum",
+      "base_category_label": "럼 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "약 22% ABV",
+      "hero_image": "./images/recipes/mai-tai-hero.svg",
+      "recipe_path": "recipe/rum/RECIPE_MAI_TAI.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 버진 마이 타이 (Virgin Mai Tai · 트로피컬 시트러스 목테일)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/rum/RECIPE_CABLE_CAR.md",
+      "slug": "cable-car",
+      "title": "케이블 카 (Cable Car)",
+      "icon": "🚋",
+      "base_category_code": "rum",
+      "base_category_label": "럼 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "약 20% ABV",
+      "hero_image": "./images/recipes/cable-car-hero.svg",
+      "recipe_path": "recipe/rum/RECIPE_CABLE_CAR.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 시나몬 오렌지 사워 (Virgin Cable Car · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
+      "slug": "cuba-libre",
+      "title": "쿠바 리브레 (Cuba Libre · 럼콕)",
+      "icon": "🥃",
+      "base_category_code": "rum",
+      "base_category_label": "럼 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "",
+      "hero_image": "./images/recipes/cuba-libre-hero.svg",
+      "recipe_path": "recipe/rum/RECIPE_CUBA_LIBRE.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "캡틴모간 · 다크 럼 쿠바 리브레 (바닐라 카라멜 풍미)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "로이 로저스 / 버진 럼콕 (Roy Rogers · 클래식 콜라 목테일)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/rum/RECIPE_MOJITO.md",
+      "slug": "mojito",
+      "title": "클래식 모히또 (Mojito)",
+      "icon": "🌿",
+      "base_category_code": "rum",
+      "base_category_label": "럼 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 4분",
+      "difficulty": "보통",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/mojito-hero.svg",
+      "recipe_path": "recipe/rum/RECIPE_MOJITO.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "1분 완성 사이다(스프라이트) 모히또 (초간단 홈바 인기!)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 버진 모히또 (Virgin Mojito · 논알콜 에이드)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
+      "slug": "pineapple-daiquiri",
+      "title": "파인애플 다이키리 & 코코넛 럼 쿨러 (Pineapple Daiquiri)",
+      "icon": "🍍",
+      "base_category_code": "rum",
+      "base_category_label": "럼 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 14% ABV",
+      "hero_image": "./images/recipes/pineapple-daiquiri-hero.svg",
+      "recipe_path": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "코코넛 럼 쿨러 (Coconut Rum Cooler · 🤖 AI 버전)",
+          "is_mocktail": false,
+          "is_ai_variant": true
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 버진 파인애플 다이키리 (Virgin Pineapple Daiquiri)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/rum/RECIPE_RUM_PUNCH.md",
+      "slug": "rum-punch",
+      "title": "플랜터스 펀치 (Planter's Punch · 카리브 럼 펀치)",
+      "icon": "🏝️",
+      "base_category_code": "rum",
+      "base_category_label": "럼 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 12% ABV",
+      "hero_image": "./images/recipes/rum-punch-hero.svg",
+      "recipe_path": "recipe/rum/RECIPE_RUM_PUNCH.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 카리브 프루트 펀치 (Virgin Fruit Punch · 논알콜 파티 펀치)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/rum/RECIPE_PINA_COLADA.md",
+      "slug": "pina-colada",
+      "title": "피나 콜라다 (Piña Colada)",
+      "icon": "🍍",
+      "base_category_code": "rum",
+      "base_category_label": "럼 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/pina-colada-hero.svg",
+      "recipe_path": "recipe/rum/RECIPE_PINA_COLADA.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 버진 피나 콜라다 (Virgin Piña Colada · 리조트 대표 목테일)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
+      "slug": "xyz-between-the-sheets",
+      "title": "X.Y.Z. & 비트윈 더 시츠 · 홈바 마이 타이",
+      "icon": "🏴‍☠️",
+      "base_category_code": "rum",
+      "base_category_label": "럼 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "약 24% ABV",
+      "hero_image": "./images/recipes/xyz-between-the-sheets-hero.svg",
+      "recipe_path": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "비트윈 더 시츠 (Between the Sheets · IBA 공식 · 깔바도스 + 럼 + 코인트로)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "홈바 마이 타이 (Homebar Mai Tai · 디사론노 아몬드 버전)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "럼 토닉 (Rum & Tonic · 화이트 럼 + 토닉워터 + 라임)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-3",
+          "title": "무알코올 버진 트로피컬 시트러스 (Virgin X.Y.Z. · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
+      "slug": "dirty-shirley",
+      "title": "더티 셜리 & 셜리 템플 (Dirty Shirley & Shirley Temple)",
+      "icon": "🌺",
+      "base_category_code": "vodka",
+      "base_category_label": "보드카 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 1분",
+      "difficulty": "매우 쉬움",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/dirty-shirley-hero.svg",
+      "recipe_path": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 클래식 셜리 템플 (Shirley Temple · 원조 목테일)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 로이 로저스 (Roy Rogers · 콜라 + 그레나딘)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
+      "slug": "moscow-mule",
+      "title": "모스코 뮬 (Moscow Mule) & 보드카 주스 하이볼",
+      "icon": "🍺",
+      "base_category_code": "vodka",
+      "base_category_label": "보드카 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "",
+      "hero_image": "./images/recipes/moscow-mule-hero.svg",
+      "recipe_path": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "스크류드라이버 (Screwdriver · 보드카 + 오렌지 주스)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "케이프 코드 & 마드라스 (Cape Cod / Madras · 크랜베리 & 오렌지)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 버진 모스코 뮬 (Virgin Moscow Mule · 진저 라임 목테일)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/vodka/RECIPE_BALALAIKA.md",
+      "slug": "balalaika",
+      "title": "발랄라이카 (Balalaika)",
+      "icon": "🎻",
+      "base_category_code": "vodka",
+      "base_category_label": "보드카 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 24% ABV",
+      "hero_image": "./images/recipes/balalaika-hero.svg",
+      "recipe_path": "recipe/vodka/RECIPE_BALALAIKA.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 시트러스 트위스트 (Virgin Balalaika · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
+      "slug": "bay-breeze",
+      "title": "베이 브리즈 (Bay Breeze · 하와이안 시 브리즈)",
+      "icon": "🍍",
+      "base_category_code": "vodka",
+      "base_category_label": "보드카 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 11% ABV",
+      "hero_image": "./images/recipes/bay-breeze-hero.svg",
+      "recipe_path": "recipe/vodka/RECIPE_BAY_BREEZE.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "치치 (Chi-Chi · 보드카 + 파인애플 + 코코넛 밀크)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 버진 베이 브리즈 (Virgin Bay Breeze)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/vodka/RECIPE_VODKA_SOUR.md",
+      "slug": "vodka-sour",
+      "title": "보드카 사워 (Vodka Sour)",
+      "icon": "🍋",
+      "base_category_code": "vodka",
+      "base_category_label": "보드카 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 19% ABV",
+      "hero_image": "./images/recipes/vodka-sour-hero.svg",
+      "recipe_path": "recipe/vodka/RECIPE_VODKA_SOUR.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 실키 레몬 사워 (Virgin Lemon Sour · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/vodka/RECIPE_VODKA_COLLINS.md",
+      "slug": "vodka-collins",
+      "title": "보드카 콜린스 (Vodka Collins)",
+      "icon": "🫧",
+      "base_category_code": "vodka",
+      "base_category_label": "보드카 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/vodka-collins-hero.svg",
+      "recipe_path": "recipe/vodka/RECIPE_VODKA_COLLINS.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 클래식 레몬 피즈 (Virgin Vodka Collins)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/vodka/RECIPE_VODKA_TONIC.md",
+      "slug": "vodka-tonic",
+      "title": "보드카 토닉 (Vodka Tonic) & 보드카 소다 · 보드카 김렛",
+      "icon": "🍸",
+      "base_category_code": "vodka",
+      "base_category_label": "보드카 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/vodka-tonic-hero.svg",
+      "recipe_path": "recipe/vodka/RECIPE_VODKA_TONIC.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "보드카 소다 / 리키 (Vodka Soda · 제로슈거 클린 하이볼)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "보드카 김렛 (Vodka Gimlet · 깔끔한 라임 숏드링크)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 더블 시트러스 토닉 (Virgin Citrus Tonic · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
+      "slug": "black-russian",
+      "title": "블랙 러시안 & 화이트 러시안 · 에스프레소 마티니",
+      "icon": "🥃",
+      "base_category_code": "vodka",
+      "base_category_label": "보드카 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "",
+      "hero_image": "./images/recipes/black-russian-hero.svg",
+      "recipe_path": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "화이트 러시안 (White Russian · 우유/크림 레이어링)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "에스프레소 마티니 (Espresso Martini · 칵테일 글라스)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "마인드 이레이저 & 블랙 마술 (Mind Eraser · 보드카 + 깔루아 + 탄산수/콜라)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-3",
+          "title": "무알코올 버진 화이트 러시안 / 크림 콜드브루 (Virgin White Russian · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/vodka/RECIPE_BLOODY_MARY.md",
+      "slug": "bloody-mary",
+      "title": "블러디 메리 (Bloody Mary)",
+      "icon": "🍅",
+      "base_category_code": "vodka",
+      "base_category_label": "보드카 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "약 11% ABV",
+      "hero_image": "./images/recipes/bloody-mary-hero.svg",
+      "recipe_path": "recipe/vodka/RECIPE_BLOODY_MARY.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 버진 메리 (Virgin Mary · 클래식 토마토 목테일)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/vodka/RECIPE_SEX_ON_THE_BEACH.md",
+      "slug": "sex-on-the-beach",
+      "title": "섹스 온 더 비치 (Sex on the Beach)",
+      "icon": "🏖️",
+      "base_category_code": "vodka",
+      "base_category_label": "보드카 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "",
+      "hero_image": "./images/recipes/sex-on-the-beach-hero.svg",
+      "recipe_path": "recipe/vodka/RECIPE_SEX_ON_THE_BEACH.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "세이프 섹스 온 더 비치 (Safe Sex on the Beach · 무알코올 목테일)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/vodka/RECIPE_SALTY_DOG.md",
+      "slug": "salty-dog",
+      "title": "솔티 독 & 그레이하운드 (Salty Dog & Greyhound)",
+      "icon": "🧂",
+      "base_category_code": "vodka",
+      "base_category_label": "보드카 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 11% ABV",
+      "hero_image": "./images/recipes/salty-dog-hero.svg",
+      "recipe_path": "recipe/vodka/RECIPE_SALTY_DOG.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "그레이하운드 (Greyhound · 소금 없이 깔끔하게)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 버진 솔티 독 (Virgin Salty Dog · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/vodka/RECIPE_SEA_BREEZE.md",
+      "slug": "sea-breeze",
+      "title": "시 브리즈 (Sea Breeze)",
+      "icon": "🌊",
+      "base_category_code": "vodka",
+      "base_category_label": "보드카 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 11% ABV",
+      "hero_image": "./images/recipes/sea-breeze-hero.svg",
+      "recipe_path": "recipe/vodka/RECIPE_SEA_BREEZE.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 버진 시 브리즈 (Virgin Sea Breeze)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/vodka/RECIPE_JOHN_DALY.md",
+      "slug": "john-daly",
+      "title": "존 데일리 & 아놀드 파머 (John Daly & Arnold Palmer)",
+      "icon": "🫖",
+      "base_category_code": "vodka",
+      "base_category_label": "보드카 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 3분 (홍차 냉침 시 미리 준비)",
+      "difficulty": "쉬움",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/john-daly-hero.svg",
+      "recipe_path": "recipe/vodka/RECIPE_JOHN_DALY.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "복숭아 아이스티 보드카 (Peach Tea Vodka · 🤖 AI 버전)",
+          "is_mocktail": false,
+          "is_ai_variant": true
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 아놀드 파머 (Arnold Palmer · 오리지널 목테일)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
+      "slug": "cosmopolitan",
+      "title": "코스모폴리탄 (Cosmopolitan) & 카미카제",
+      "icon": "🍸",
+      "base_category_code": "vodka",
+      "base_category_label": "보드카 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "",
+      "hero_image": "./images/recipes/cosmopolitan-hero.svg",
+      "recipe_path": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "카미카제 (Kamikaze · 보드카 + 코인트로 + 라임 1:1:1)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "레몬 드롭 마티니 (Lemon Drop Martini · 보드카 + 코인트로 + 레몬 + 설탕)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 버진 코스모폴리탄 (Virgin Cosmopolitan · 루비 목테일)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/gin/RECIPE_NEGRONI.md",
+      "slug": "negroni",
+      "title": "네그로니 (Negroni)",
+      "icon": "🍊",
+      "base_category_code": "gin",
+      "base_category_label": "진 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 24% ABV",
+      "hero_image": "./images/recipes/negroni-hero.svg",
+      "recipe_path": "recipe/gin/RECIPE_NEGRONI.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "불바디에 (Boulevardier · IBA 공식 · 진 대신 위스키)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 루비 비터 토닉 (Virgin Negroni Spritz · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/gin/RECIPE_BEES_KNEES.md",
+      "slug": "bees-knees",
+      "title": "비스 니즈 (Bee's Knees)",
+      "icon": "🐝",
+      "base_category_code": "gin",
+      "base_category_label": "진 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 21% ABV",
+      "hero_image": "./images/recipes/bees-knees-hero.svg",
+      "recipe_path": "recipe/gin/RECIPE_BEES_KNEES.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 허니 레몬 피즈 (Virgin Bee's Knees · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/gin/RECIPE_SOUTHSIDE.md",
+      "slug": "southside",
+      "title": "사우스사이드 (Southside) & 진-진 뮬 · 오렌지 블로썸",
+      "icon": "🌿",
+      "base_category_code": "gin",
+      "base_category_label": "진 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "",
+      "hero_image": "./images/recipes/southside-hero.svg",
+      "recipe_path": "recipe/gin/RECIPE_SOUTHSIDE.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "사우스사이드 피즈 (Southside Fizz · 탄산수 롱드링크)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "진-진 뮬 (Gin-Gin Mule · 진 + 민트 + 라임 + 진저에일)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "오렌지 블로썸 (Orange Blossom · 드라이 진 + 오렌지 주스)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-3",
+          "title": "무알코올 버진 사우스사이드 피즈 (Virgin Southside Fizz · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
+      "slug": "gin-basil-smash",
+      "title": "진 바질 스매시 (Gin Basil Smash · 진 민트 스매시)",
+      "icon": "🌱",
+      "base_category_code": "gin",
+      "base_category_label": "진 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "약 20% ABV",
+      "hero_image": "./images/recipes/gin-basil-smash-hero.svg",
+      "recipe_path": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "진 민트 스매시 (Gin Mint Smash · 보유 생민트 100% 매칭)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 허브 레몬 스매시 (Virgin Herb Smash · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/gin/RECIPE_GIN_FIZZ.md",
+      "slug": "gin-fizz",
+      "title": "진 피즈 & 실버 피즈 (Gin Fizz & Silver Fizz)",
+      "icon": "🍸",
+      "base_category_code": "gin",
+      "base_category_label": "진 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 13% ABV",
+      "hero_image": "./images/recipes/gin-fizz-hero.svg",
+      "recipe_path": "recipe/gin/RECIPE_GIN_FIZZ.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "실버 피즈 (Silver Fizz · 계란 흰자 벨벳 폼)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 버진 레몬 피즈 (Virgin Lemon Fizz)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/gin/RECIPE_GIN_TONIC.md",
+      "slug": "gin-tonic",
+      "title": "진토닉 (Gin & Tonic) & 진 리키",
+      "icon": "🍸",
+      "base_category_code": "gin",
+      "base_category_label": "진 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/gin-tonic-hero.svg",
+      "recipe_path": "recipe/gin/RECIPE_GIN_TONIC.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "진 리키 (Gin Rickey · 무가당 탄산수 드라이 하이볼)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "진 벅 (Gin Buck · 런던 뮬 · 진 + 레몬 + 진저에일)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 보태니컬 라임 토닉 (Virgin Gin & Tonic · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/gin/RECIPE_PEGU_CLUB.md",
+      "slug": "pegu-club",
+      "title": "페구 클럽 (Pegu Club)",
+      "icon": "🍸",
+      "base_category_code": "gin",
+      "base_category_label": "진 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 24% ABV",
+      "hero_image": "./images/recipes/pegu-club-hero.svg",
+      "recipe_path": "recipe/gin/RECIPE_PEGU_CLUB.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 시트러스 클럽 에이드 (Virgin Pegu Club · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/gin/RECIPE_FRENCH_75.md",
+      "slug": "french-75",
+      "title": "프렌치 75 (French 75)",
+      "icon": "🥂",
+      "base_category_code": "gin",
+      "base_category_label": "진 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 15% ABV",
+      "hero_image": "./images/recipes/french-75-hero.svg",
+      "recipe_path": "recipe/gin/RECIPE_FRENCH_75.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 버진 프렌치 75 (Virgin French 75 · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/gin/RECIPE_WHITE_LADY.md",
+      "slug": "white-lady",
+      "title": "화이트 레이디 (White Lady) & 김렛",
+      "icon": "🍸",
+      "base_category_code": "gin",
+      "base_category_label": "진 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "약 23% ABV",
+      "hero_image": "./images/recipes/white-lady-hero.svg",
+      "recipe_path": "recipe/gin/RECIPE_WHITE_LADY.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "김렛 (Gimlet · 진 + 라임즙 + 심플시럽)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "진 피즈 & 톰 콜린스 (Gin Fizz / Tom Collins · 탄산수 롱드링크)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 시트러스 화이트 피즈 (Virgin White Lady Fizz · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/tequila/RECIPE_TEQUILA_SOUR.md",
+      "slug": "tequila-sour",
+      "title": "데킬라 사워 (Tequila Sour)",
+      "icon": "🍋",
+      "base_category_code": "tequila",
+      "base_category_label": "데킬라 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "약 18% ABV",
+      "hero_image": "./images/recipes/tequila-sour-hero.svg",
+      "recipe_path": "recipe/tequila/RECIPE_TEQUILA_SOUR.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 라임 레몬 사워 (Virgin Citrus Sour · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
+      "slug": "tequila-sunrise",
+      "title": "데킬라 선라이즈 & 팔로마 · 멕시칸 뮬",
+      "icon": "🌅",
+      "base_category_code": "tequila",
+      "base_category_label": "데킬라 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/tequila-sunrise-hero.svg",
+      "recipe_path": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "멕시칸 뮬 (Mexican Mule · 데킬라 + 라임 + 진저에일)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "데킬라 슬래머 & 소다 하이볼 (Tequila Slammer · 데킬라 + 사이다)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 선라이즈 / 셜리 템플 선라이즈 (Virgin Tequila Sunrise)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/tequila/RECIPE_RANCH_WATER.md",
+      "slug": "ranch-water",
+      "title": "랜치 워터 (Ranch Water) & 데킬라 토닉 · 바탕가",
+      "icon": "🌵",
+      "base_category_code": "tequila",
+      "base_category_label": "데킬라 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "",
+      "hero_image": "./images/recipes/ranch-water-hero.svg",
+      "recipe_path": "recipe/tequila/RECIPE_RANCH_WATER.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "데킬라 토닉 (Tequila Tonic · 데킬라 + 토닉워터 + 라임)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "바탕가 (Batanga · 데킬라 + 라임 + 콜라 + 소금 리밍)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 버진 랜치 워터 (Virgin Ranch Water · 솔티 라임 소다 · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/tequila/RECIPE_MARGARITA.md",
+      "slug": "margarita",
+      "title": "마가리타 (Margarita) & 데킬라 샤워",
+      "icon": "🍸",
+      "base_category_code": "tequila",
+      "base_category_label": "데킬라 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "약 22% ABV",
+      "hero_image": "./images/recipes/margarita-hero.svg",
+      "recipe_path": "recipe/tequila/RECIPE_MARGARITA.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "토미스 마가리타 (Tommy's Margarita · 시럽 + 라임 버전)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "브레이브 불 (Brave Bull · 데킬라 + 깔루아 온더락)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 버진 마가리타 (Virgin Margarita · 솔트 림 목테일)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/tequila/RECIPE_MATADOR.md",
+      "slug": "matador",
+      "title": "마타도르 (Matador)",
+      "icon": "🍍",
+      "base_category_code": "tequila",
+      "base_category_label": "데킬라 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 12% ABV",
+      "hero_image": "./images/recipes/matador-hero.svg",
+      "recipe_path": "recipe/tequila/RECIPE_MATADOR.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "마타도르 스파클링 하이볼 (Matador Highball · 🤖 AI 버전)",
+          "is_mocktail": false,
+          "is_ai_variant": true
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 버진 파인애플 라임 피즈 (Virgin Matador Fizz · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/tequila/RECIPE_EL_DIABLO.md",
+      "slug": "el-diablo",
+      "title": "엘 디아블로 (El Diablo)",
+      "icon": "😈",
+      "base_category_code": "tequila",
+      "base_category_label": "데킬라 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 12% ABV",
+      "hero_image": "./images/recipes/el-diablo-hero.svg",
+      "recipe_path": "recipe/tequila/RECIPE_EL_DIABLO.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "홈바 크랜베리 엘 디아블로 (보유 재료 100% · 🤖 AI 버전)",
+          "is_mocktail": false,
+          "is_ai_variant": true
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 베리 진저 디아블로 (Virgin El Diablo · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/tequila/RECIPE_CANTARITO.md",
+      "slug": "cantarito",
+      "title": "칸타리토 (Cantarito)",
+      "icon": "🏺",
+      "base_category_code": "tequila",
+      "base_category_label": "데킬라 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/cantarito-hero.svg",
+      "recipe_path": "recipe/tequila/RECIPE_CANTARITO.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 버진 칸타리토 (Virgin Cantarito · 멕시칸 시트러스 에이드)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/tequila/RECIPE_PALOMA.md",
+      "slug": "paloma",
+      "title": "팔로마 (Paloma)",
+      "icon": "🩷",
+      "base_category_code": "tequila",
+      "base_category_label": "데킬라 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 11% ABV",
+      "hero_image": "./images/recipes/paloma-hero.svg",
+      "recipe_path": "recipe/tequila/RECIPE_PALOMA.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "홈바 루비 시트러스 팔로마 (오렌지+크랜베리+탄산수 · 🤖 AI 버전)",
+          "is_mocktail": false,
+          "is_ai_variant": true
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 버진 팔로마 (Virgin Paloma)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/tequila/RECIPE_JUAN_COLLINS.md",
+      "slug": "juan-collins",
+      "title": "후안 콜린스 (Juan Collins · 호세 콜린스)",
+      "icon": "🫧",
+      "base_category_code": "tequila",
+      "base_category_label": "데킬라 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/juan-collins-hero.svg",
+      "recipe_path": "recipe/tequila/RECIPE_JUAN_COLLINS.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 버진 콜린스 (Virgin Collins · 스파클링 레모네이드)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
+      "slug": "calvados-mojito",
+      "title": "깔바도스 모히또 (Calvados Mojito)",
+      "icon": "🌿",
+      "base_category_code": "calvados",
+      "base_category_label": "깔바도스/브랜디 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/calvados-mojito-hero.svg",
+      "recipe_path": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 애플 민트 모히또 (Virgin Apple Mojito · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
+      "slug": "calvados-sidecar",
+      "title": "깔바도스 애플 카트 (Apple Cart · Calvados Sidecar)",
+      "icon": "🍏",
+      "base_category_code": "calvados",
+      "base_category_label": "깔바도스/브랜디 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "약 24% ABV",
+      "hero_image": "./images/recipes/calvados-sidecar-hero.svg",
+      "recipe_path": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "애플 프렌치 커넥션 (Calvados French Connection · 깔바도스 + 디사론노 온더락)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "잭 로즈 & 깔바도스 진저 하이볼 (Jack Rose / Calvados Highball)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 애플 시트러스 사워 (Virgin Apple Cart · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
+      "slug": "calvados-cocktail",
+      "title": "깔바도스 칵테일 (Calvados Cocktail)",
+      "icon": "🍏",
+      "base_category_code": "calvados",
+      "base_category_label": "깔바도스/브랜디 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 18% ABV",
+      "hero_image": "./images/recipes/calvados-cocktail-hero.svg",
+      "recipe_path": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 애플 오렌지 쿨러 (Non-Alcoholic Calvados Cocktail · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
+      "slug": "calvados-collins",
+      "title": "깔바도스 콜린스 (Calvados Collins · 잭 콜린스)",
+      "icon": "🍋",
+      "base_category_code": "calvados",
+      "base_category_label": "깔바도스/브랜디 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/calvados-collins-hero.svg",
+      "recipe_path": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 애플 레몬 콜린스 (Virgin Apple Collins · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
+      "slug": "calvados-tonic",
+      "title": "깔바도스 토닉 & 엔젤 페이스 · 깔바도스 사워",
+      "icon": "🍏",
+      "base_category_code": "calvados",
+      "base_category_label": "깔바도스/브랜디 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 10% ABV",
+      "hero_image": "./images/recipes/calvados-tonic-hero.svg",
+      "recipe_path": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "엔젤 페이스 (Angel Face · IBA 공식 · 진 + 깔바도스 + 디사론노)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "깔바도스 사워 (Calvados Sour · 사과 브랜디 사워)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 애플 토닉 (Virgin Calvados Tonic · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
+      "slug": "calvados-mule",
+      "title": "노르망디 뮬 (Normandy Mule · 깔바도스 뮬)",
+      "icon": "🫚",
+      "base_category_code": "calvados",
+      "base_category_label": "깔바도스/브랜디 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 11% ABV",
+      "hero_image": "./images/recipes/calvados-mule-hero.svg",
+      "recipe_path": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 애플 진저 뮬 (Virgin Apple Mule · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/calvados/RECIPE_HONEYMOON.md",
+      "slug": "honeymoon",
+      "title": "허니문 칵테일 (Honeymoon Cocktail)",
+      "icon": "🍯",
+      "base_category_code": "calvados",
+      "base_category_label": "깔바도스/브랜디 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "약 22% ABV",
+      "hero_image": "./images/recipes/honeymoon-hero.svg",
+      "recipe_path": "recipe/calvados/RECIPE_HONEYMOON.md",
+      "has_mocktail_variant": false,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "홈바 허니문 (꿀시럽 + 디사론노 대체 · 🤖 AI 버전)",
+          "is_mocktail": false,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/liqueur/RECIPE_KAHLUA_MILK.md",
+      "slug": "kahlua-milk",
+      "title": "깔루아 밀크 (Kahlúa Milk) & 깔루아 토닉 · 깔루아 콜라",
+      "icon": "☕",
+      "base_category_code": "liqueur",
+      "base_category_label": "리큐르/과일 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "아주 쉬움",
+      "abv_label": "약 5% ABV",
+      "hero_image": "./images/recipes/kahlua-milk-hero.svg",
+      "recipe_path": "recipe/liqueur/RECIPE_KAHLUA_MILK.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "깔루아 토닉 & 소다 (Kahlúa Tonic · 에스프레소 토닉 스타일)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "깔루아 콜라 (Kahlúa Coke · 커피 콜라 하이볼)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 달콤 아이스 라떼 & 에스프레소 토닉 (Virgin Kahlúa · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
+      "slug": "kahlua-sour",
+      "title": "깔루아 사워 & 머드슬라이드 (Kahlúa Sour & Mudslide)",
+      "icon": "☕",
+      "base_category_code": "liqueur",
+      "base_category_label": "리큐르/과일 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "약 11% ABV",
+      "hero_image": "./images/recipes/kahlua-sour-hero.svg",
+      "recipe_path": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "머드슬라이드 (Mudslide · 깔루아 + 보드카 + 베일리스/크림)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 아이스 커피 레몬 로마노 (Virgin Coffee Sour · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/liqueur/RECIPE_DISARONNO_FIZZ.md",
+      "slug": "disaronno-fizz",
+      "title": "디사론노 피즈 (Disaronno Fizz · 디사론노 스프리츠)",
+      "icon": "🌰",
+      "base_category_code": "liqueur",
+      "base_category_label": "리큐르/과일 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 7% ABV",
+      "hero_image": "./images/recipes/disaronno-fizz-hero.svg",
+      "recipe_path": "recipe/liqueur/RECIPE_DISARONNO_FIZZ.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 아몬드 레몬 피즈 (Virgin Disaronno Fizz · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
+      "slug": "amaretto-sour",
+      "title": "아마레또 사워 (Amaretto Sour) & 보스톤 쿨러",
+      "icon": "🥃",
+      "base_category_code": "liqueur",
+      "base_category_label": "리큐르/과일 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "",
+      "hero_image": "./images/recipes/amaretto-sour-hero.svg",
+      "recipe_path": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "보카치오 & 디사론노 크랜베리·오렌지 (Disaronno Fizz / Bocaccio)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "토스티드 아몬드 (Toasted Almond · 디사론노 + 깔루아 + 우유/크림)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "아마레또 콕 (Amaretto & Coke · 닥터페퍼 칵테일)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-3",
+          "title": "무알코올 체리 시트러스 사워 (Virgin Amaretto Sour · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
+      "slug": "amaretto-stone-sour",
+      "title": "아마레또 스톤 사워 (Amaretto Stone Sour)",
+      "icon": "🍊",
+      "base_category_code": "liqueur",
+      "base_category_label": "리큐르/과일 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "약 11% ABV",
+      "hero_image": "./images/recipes/amaretto-stone-sour-hero.svg",
+      "recipe_path": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 오렌지 스톤 사워 (Virgin Stone Sour · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
+      "slug": "cointreau-mule",
+      "title": "코인트로 뮬 (Cointreau Mule)",
+      "icon": "🍊",
+      "base_category_code": "liqueur",
+      "base_category_label": "리큐르/과일 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 11% ABV",
+      "hero_image": "./images/recipes/cointreau-mule-hero.svg",
+      "recipe_path": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "무알코올 오렌지 진저 뮬 (Virgin Orange Mule · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
+      "slug": "cointreau-fizz",
+      "title": "코인트로 피즈 (Cointreau Fizz) & 코인트로 토닉 · 크랜베리 피즈",
+      "icon": "🍊",
+      "base_category_code": "liqueur",
+      "base_category_label": "리큐르/과일 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "",
+      "hero_image": "./images/recipes/cointreau-fizz-hero.svg",
+      "recipe_path": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "코인트로 토닉 (Cointreau Tonic · 오렌지 토닉 하이볼)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "코인트로 크랜베리 피즈 (Cointreau Cranberry Fizz)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 버진 오렌지 라임 피즈 (Virgin Cointreau Fizz · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
+      "slug": "fuzzy-navel",
+      "title": "퍼지 네이블 (Fuzzy Navel)",
+      "icon": "🍑",
+      "base_category_code": "liqueur",
+      "base_category_label": "리큐르/과일 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 1분",
+      "difficulty": "매우 쉬움",
+      "abv_label": "약 6% ABV",
+      "hero_image": "./images/recipes/fuzzy-navel-hero.svg",
+      "recipe_path": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "헤어리 네이블 (Hairy Navel · 보드카 추가)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 버진 퍼지 네이블 (Virgin Fuzzy Navel)",
+          "is_mocktail": true,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/liqueur/RECIPE_FRENCH_CONNECTION.md",
+      "slug": "french-connection",
+      "title": "프렌치 커넥션 (French Connection)",
+      "icon": "🥃",
+      "base_category_code": "liqueur",
+      "base_category_label": "리큐르/과일 베이스",
+      "glass_type": "온더락 글라스",
+      "prep_time": "약 2분",
+      "difficulty": "쉬움",
+      "abv_label": "약 33% ABV",
+      "hero_image": "./images/recipes/french-connection-hero.svg",
+      "recipe_path": "recipe/liqueur/RECIPE_FRENCH_CONNECTION.md",
+      "has_mocktail_variant": false,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "드라이 2:1 깔바도스 프렌치 커넥션 (덜 달고 깊은 어른 맛)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        }
+      ]
+    },
+    {
+      "id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
+      "slug": "peach-crush",
+      "title": "피치 크러시 (Peach Crush)",
+      "icon": "🍑",
+      "base_category_code": "liqueur",
+      "base_category_label": "리큐르/과일 베이스",
+      "glass_type": "칵테일 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "쉬움",
+      "abv_label": "",
+      "hero_image": "./images/recipes/peach-crush-hero.svg",
+      "recipe_path": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "퍼지 네이블 (Fuzzy Navel · 피치트리 + 오렌지 주스)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "우우 (Woo Woo · 보드카 추가 고도수 피치 & 크랜베리)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-2",
+          "title": "무알코올 버진 피치 크러시 (Virgin Peach Crush · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    },
+    {
+      "id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
+      "slug": "long-island-iced-tea",
+      "title": "롱 아일랜드 아이스티 (Long Island Iced Tea) & 롱 비치",
+      "icon": "🍹",
+      "base_category_code": "mixed",
+      "base_category_label": "믹스/시그니처 베이스",
+      "glass_type": "하이볼 글라스",
+      "prep_time": "약 3분",
+      "difficulty": "보통",
+      "abv_label": "",
+      "hero_image": "./images/recipes/long-island-iced-tea-hero.svg",
+      "recipe_path": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
+      "has_mocktail_variant": true,
+      "variants": [
+        {
+          "variant_id": "base",
+          "title": "클래식 기본",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-0",
+          "title": "롱 비치 아이스티 (Long Beach Iced Tea · 콜라 대신 크랜베리 주스!)",
+          "is_mocktail": false,
+          "is_ai_variant": false
+        },
+        {
+          "variant_id": "mode-1",
+          "title": "무알코올 버진 롱 아일랜드 아이스티 (Virgin Long Island Iced Tea · 🤖 AI 버전)",
+          "is_mocktail": true,
+          "is_ai_variant": true
+        }
+      ]
+    }
+  ]
+}

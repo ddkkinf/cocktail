@@ -2,13 +2,15 @@
 // Enables offline launch on iOS Safari "Add to Home Screen" & mobile browsers
 // while always fetching the latest recipes/UI when online.
 
-const CACHE_VERSION = 'dev-cocktail-pwa-v7';
+const CACHE_VERSION = 'dev-cocktail-pwa-v8';
 
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './vendor/marked.min.js',
+  './bundled-db.js',
+  './db-manifest.json',
   './bundled-recipes.js',
   './recipes-manifest.json',
   './images/app-icon-192.png',

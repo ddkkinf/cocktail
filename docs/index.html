@@ -19,7 +19,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Offline-bundled Marked.js & Bundled Recipes -->
     <script src="./vendor/marked.min.js"></script>
-    <script src="./bundled-recipes.js?v=mxu7s3we"></script>
+    <script src="./bundled-db.js?v=mxu8urxz"></script>
+    <script src="./bundled-recipes.js?v=mxu8urxz"></script>
     <style>
         :root {
             --primary: #B45309;
@@ -4209,13 +4210,13 @@
             <div class="home-stats-strip">
                 <button class="home-stat-tile" onclick="navigateToTab('mybar')">
                     <div class="home-stat-value emerald" id="home-stat-mybar">0종</div>
-                    <div class="home-stat-label">내 홈바 재료</div>
+                    <div class="home-stat-label">홈바 등록 재료</div>
                 </button>
-                <button class="home-stat-tile" onclick="navigateToTab('mybar')">
+                <button class="home-stat-tile" onclick="navigateToTab('finder')">
                     <div class="home-stat-value" id="home-stat-ready">0잔</div>
                     <div class="home-stat-label">바로 제조 가능</div>
                 </button>
-                <button class="home-stat-tile" onclick="openRecipesMenu({ category: 'all', glassType: 'all', mealPrepOnly: false })">
+                <button class="home-stat-tile" onclick="openRecipesMenu({ category: 'all', glassType: 'all' })">
                     <div class="home-stat-value sky" id="home-stat-total">0종</div>
                     <div class="home-stat-label">전체 칵테일</div>
                 </button>
@@ -4234,23 +4235,23 @@
             </div>
         </div>
 
-        <!-- Dual Lounge Entry: New One-by-One Search vs Existing Chip My Bar -->
+        <!-- Dual Lounge Entry: 1) 홈바 관리 -> 2) 칵테일 찾기 -->
         <div class="lounge-entry-grid">
-            <button class="lounge-entry-card finder-cta" onclick="navigateToTab('finder', { focusSearch: true })">
-                <div class="lounge-entry-top">
-                    <span style="font-size:1.35rem;">🔍</span>
-                    <span class="lounge-entry-badge">NEW · 1개씩</span>
-                </div>
-                <div class="lounge-entry-title">재료별 칵테일 검색</div>
-                <div class="lounge-entry-desc">재료를 하나씩 검색해 만들 수 있는 칵테일을 바로 조합해 보세요</div>
-            </button>
             <button class="lounge-entry-card mybar-cta" onclick="navigateToTab('mybar')">
                 <div class="lounge-entry-top">
                     <span style="font-size:1.35rem;">🧊</span>
-                    <span class="lounge-entry-badge" id="home-mybar-entry-badge">칩 선택</span>
+                    <span class="lounge-entry-badge" id="home-mybar-entry-badge">재료 등록</span>
                 </div>
-                <div class="lounge-entry-title">내 홈바 일괄 선택</div>
-                <div class="lounge-entry-desc">가진 술·음료 칩을 한눈에 체크하고 제조 가능 표로 확인</div>
+                <div class="lounge-entry-title">홈바 관리</div>
+                <div class="lounge-entry-desc">집에 보유한 술·음료·부재료를 관리대상 재료에서 선택해 등록</div>
+            </button>
+            <button class="lounge-entry-card finder-cta" onclick="navigateToTab('finder')">
+                <div class="lounge-entry-top">
+                    <span style="font-size:1.35rem;">🔍</span>
+                    <span class="lounge-entry-badge" id="home-finder-entry-badge">홈바 전용</span>
+                </div>
+                <div class="lounge-entry-title">칵테일 찾기</div>
+                <div class="lounge-entry-desc">홈바에 등록한 재료만으로 만들 수 있는 칵테일을 즉시 탐색</div>
             </button>
         </div>
 
@@ -4258,22 +4259,21 @@
         <div class="home-section-block">
             <div class="home-section-header">
                 <h2 id="home-carousel-heading">🍸 지금 바로 만들 수 있는 한 잔</h2>
-                <button class="home-more-link" onclick="navigateToTab('mybar')">전체 표 보기 →</button>
+                <button class="home-more-link" onclick="navigateToTab('finder')">칵테일 찾기 →</button>
             </div>
             <div id="home-makeable-carousel" class="lounge-carousel"></div>
         </div>
 
-        <!-- Unified Bar Cabinet Explorer (Base / Glass / Easy Mix) -->
+        <!-- Unified Bar Cabinet Explorer (Base / Glass) -->
         <div class="home-section-block">
             <div class="home-section-header">
                 <h2>🥃 바 캐비닛 탐색</h2>
-                <button class="home-more-link" onclick="openRecipesMenu({ category: 'all', glassType: 'all', mealPrepOnly: false })">전체 메뉴 →</button>
+                <button class="home-more-link" onclick="openRecipesMenu({ category: 'all', glassType: 'all' })">전체 메뉴 →</button>
             </div>
             <div class="bar-cabinet-card">
                 <div class="cabinet-seg-tabs" id="home-cabinet-tabs">
-                    <button class="cabinet-seg-btn active" data-cabinet="base" onclick="setHomeCabinetTab('base')">🍸 베이스 기주</button>
+                    <button class="cabinet-seg-btn active" data-cabinet="base" onclick="setHomeCabinetTab('base')">🍸 베이스 기주별</button>
                     <button class="cabinet-seg-btn" data-cabinet="glass" onclick="setHomeCabinetTab('glass')">🥃 글라스별</button>
-                    <button class="cabinet-seg-btn" data-cabinet="easy" onclick="openRecipesMenu({ category: 'all', mealPrepOnly: true })">🍃 논알콜·이지</button>
                 </div>
                 <div id="home-cabinet-grid" class="home-cat-grid"></div>
             </div>
@@ -4283,7 +4283,7 @@
         <div class="home-section-block">
             <div class="home-section-header">
                 <h2 id="home-recent-heading">🕘 최근에 본 칵테일</h2>
-                <button class="home-more-link" onclick="openRecipesMenu({ category: 'all', mealPrepOnly: false, sortMode: currentSortMode })">전체 목록 →</button>
+                <button class="home-more-link" onclick="openRecipesMenu({ category: 'all', sortMode: currentSortMode })">전체 목록 →</button>
             </div>
             <div class="home-sort-tabs" id="home-sort-tabs">
                 <button class="home-sort-tab active" data-sort="recent_viewed" onclick="setSortMode('recent_viewed')">🕘 최근에 본 (30초+)</button>
@@ -4296,23 +4296,38 @@
     </section>
 
     <!-- ==========================================
-         VIEW 2: INGREDIENT FINDER (신규 · 재료 하나씩 검색)
+         VIEW 2: HOME BAR MANAGER (홈바 관리 · 재료 등록 전용)
+         ========================================== -->
+    <section id="view-mybar" class="app-view">
+        <div class="view-topbar">
+            <div class="view-topbar-left">
+                <h2>🧊 홈바 관리</h2>
+            </div>
+            <button class="home-taste-pill" style="background:#0F172A; color:#FDE68A; border-color:#334155;" onclick="navigateToTab('finder')">
+                🔍 칵테일 찾기 →
+            </button>
+        </div>
+        <div id="mybar-tab-mount"></div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 3: COCKTAIL FINDER (칵테일 찾기 · 홈바 등록 재료 전용)
          ========================================== -->
     <section id="view-finder" class="app-view">
         <div class="finder-hero">
-            <div class="finder-hero-title">🔍 재료로 칵테일 찾기</div>
-            <div class="finder-hero-desc">재료를 하나씩 검색해 추가하면, 해당 재료로 만들 수 있는 칵테일과 베리에이션을 즉시 찾아드려요.</div>
+            <div class="finder-hero-title">🔍 칵테일 찾기</div>
+            <div class="finder-hero-desc">홈바 관리에 등록한 재료만 기준으로 만들 수 있는 칵테일을 바로 찾아드려요.</div>
             <div class="finder-search-wrap" id="finder-search-wrap">
                 <div class="finder-search-box">
-                    <span style="font-size:1.05rem;">🍋</span>
+                    <span style="font-size:1.05rem;">🧊</span>
                     <input
                         type="text"
                         id="finder-search-input"
                         class="finder-search-input"
-                        placeholder="재료 이름 검색 (예: 사과주스, 자몽주스, 우유, 꿀, 진, 라임, 위스키...)"
+                        placeholder="홈바에 등록한 재료 이름으로 필터 검색..."
                         autocomplete="off"
                     >
-                    <button type="button" class="finder-search-submit" onclick="submitFinderInput()">+ 추가</button>
+                    <button type="button" class="finder-search-submit" onclick="submitFinderInput()">+ 선택</button>
                 </div>
                 <div id="finder-dropdown" class="finder-dropdown" role="listbox"></div>
             </div>
@@ -4322,36 +4337,17 @@
     </section>
 
     <!-- ==========================================
-         VIEW 3: MY BAR SELECTOR (기존 칩 선택 화면 유지)
-         ========================================== -->
-    <section id="view-mybar" class="app-view">
-        <div class="view-topbar">
-            <div class="view-topbar-left">
-                <h2>🧊 내 홈바 재료 선택</h2>
-            </div>
-            <div class="mybar-view-toggle" id="mybar-view-toggle">
-                <button class="mybar-view-btn active" data-mode="table" onclick="setMyBarDisplayMode('table')">📋 표 보기</button>
-                <button class="mybar-view-btn" data-mode="cards" onclick="setMyBarDisplayMode('cards')">🃏 카드 보기</button>
-            </div>
-        </div>
-        <div id="mybar-tab-mount"></div>
-    </section>
-
-    <!-- ==========================================
          VIEW 4: COCKTAIL MENU BROWSER (전체 칵테일 메뉴)
          ========================================== -->
     <section id="view-recipes" class="app-view">
         <div class="view-topbar">
             <div class="view-topbar-left">
-                <h2 id="recipes-view-title">📖 칵테일 메뉴</h2>
+                <h2 id="recipes-view-title">📖 전체 칵테일 메뉴</h2>
             </div>
             <button class="home-taste-pill" style="background:white; color:#92400E; border-color:#FDE68A;" onclick="navigateToTab('settings')" id="recipes-gochujang-pill">
                 🍸 도수 100%
             </button>
         </div>
-
-        <!-- Slim MyBar Quick Filter Strip (Chip selector lives cleanly in '내 홈바' tab) -->
-        <div id="recipes-mybar-strip" class="recipes-mybar-strip"></div>
 
         <!-- Filter & Sort Controls -->
         <div class="filter-controls">
@@ -4362,16 +4358,17 @@
                 <button class="glass-tab active" onclick="filterByGlassType('all')">전체 글라스</button>
             </div>
             <div class="sort-tabs" id="sort-tabs">
-                <button class="sort-tab active" data-sort="recent_viewed" onclick="setSortMode('recent_viewed')">🕘 최근에 본 (30초+)</button>
+                <button class="sort-tab active" data-sort="recent_viewed" onclick="setSortMode('recent_viewed')">🕘 최근에 본</button>
                 <button class="sort-tab" data-sort="newly_added" onclick="setSortMode('newly_added')">🆕 최근 추가된</button>
                 <button class="sort-tab" data-sort="most_viewed" onclick="setSortMode('most_viewed')">🔥 많이 본</button>
+                <button class="sort-tab" data-sort="name_asc" onclick="setSortMode('name_asc')">🔤 가나다순</button>
             </div>
         </div>
 
         <div class="search-container">
             <div class="search-wrapper">
                 <span class="search-icon">🔍</span>
-                <input type="text" id="search-input" placeholder="칵테일 이름이나 기주(위스키·럼·보드카·피치트리)를 검색해보세요...">
+                <input type="text" id="search-input" placeholder="칵테일 이름, 베이스 기주, 재료 이름으로 검색해보세요...">
             </div>
         </div>
 
@@ -4395,20 +4392,20 @@
     </section>
 </div>
 
-<!-- Persistent Bottom Tab Bar (5-Tab Cocktail Bar Navigation) -->
+<!-- Persistent Bottom Tab Bar (5-Tab Cocktail Bar Navigation: 라운지 -> 홈바 관리 -> 칵테일 찾기 -> 메뉴 -> 설정) -->
 <nav id="bottom-tab-bar" class="bottom-tab-bar" aria-label="메인 하단 메뉴">
     <div class="bottom-tab-inner">
         <button class="bottom-tab-btn active" data-tab="home" onclick="navigateToTab('home')">
             <span class="tab-icon">🍸</span>
             <span class="tab-label">라운지</span>
         </button>
-        <button class="bottom-tab-btn" data-tab="finder" onclick="navigateToTab('finder')">
-            <span class="tab-icon">🔍</span>
-            <span class="tab-label">재료검색</span>
-        </button>
         <button class="bottom-tab-btn" data-tab="mybar" onclick="navigateToTab('mybar')">
             <span class="tab-icon">🧊</span>
-            <span class="tab-label">내 홈바</span>
+            <span class="tab-label">홈바 관리</span>
+        </button>
+        <button class="bottom-tab-btn" data-tab="finder" onclick="navigateToTab('finder')">
+            <span class="tab-icon">🔍</span>
+            <span class="tab-label">칵테일 찾기</span>
         </button>
         <button class="bottom-tab-btn" data-tab="recipes" onclick="navigateToTab('recipes')">
             <span class="tab-icon">📖</span>
@@ -4509,135 +4506,404 @@
     }
 
     let appSettings = loadAppSettings();
-    let currentTab = 'home';        // 'home' | 'recipes' | 'settings'
-    let mealPrepOnlyFilter = false; // 밀프렙(양념육·만능소스) 레시피 모아보기 필터
+    let currentTab = 'home';        // 'home' | 'mybar' | 'finder' | 'recipes' | 'settings'
 
     let allRecipes = [];
     let currentCategory = 'all';
     let currentGlassType = 'all';   // 'all' | '하이볼 글라스' | '칵테일 글라스' | '온더락 글라스'
-    let onlyMakeableFilter = false; // 내 재료로 만들 수 있는(또는 1개 부족한) 칵테일만 보기
-    const MY_BAR_STORAGE_KEY = 'cocktail_my_bar_items_v1';
-    const MY_BAR_MIGRATION_KEY = 'cocktail_my_bar_migrated_v2';
 
-    // Canonical ingredient catalog for My Bar Quick Selection & Synonym Matching
-    const USER_CURRENT_BAR_PRESET = [
-        'calvados', 'rum', 'vodka', 'gin', 'tequila',
-        'amaretto', 'cointreau', 'kahlua',
-        'cranberry_juice', 'orange_juice', 'ginger_ale',
-        'soda', 'cola', 'cider', 'tonic',
-        'milk_cream', 'espresso',
-        'lime', 'lemon', 'sugar_syrup', 'honey', 'salt', 'egg_white', 'mint'
-    ];
+    // =========================================================================
+    // NORMALIZED RELATIONAL DATABASE LAYER (CocktailDB · IndexedDB v1)
+    // Tables:
+    //   1. master_ingredients  (PK: id)                - 관리대상 재료
+    //   2. homebar_ingredients (PK/FK: ingredient_id)  - 홈바 등록 재료
+    //   3. master_cocktails    (PK: id)                - 관리대상 칵테일
+    //   4. cocktail_ingredients(PK: id, FKs: cocktail_id, ingredient_id)
+    // =========================================================================
+    const COCKTAIL_IDB_NAME = 'CocktailDB';
+    const COCKTAIL_IDB_VERSION = 1;
+    const HOMEBAR_DB_MIRROR_KEY = 'cocktail_db_homebar_v1';
+    const LEGACY_MY_BAR_KEY = 'cocktail_my_bar_items_v1';
+    const FINDER_STORAGE_KEY = 'cocktail_finder_selected_v2';
 
-    // Universally easy-to-stock convenience store / supermarket / kitchen ingredients
-    const COMMON_PANTRY_PRESET = [
-        'tonic', 'soda', 'ginger_ale', 'cola', 'cider',
-        'orange_juice', 'apple_juice', 'grapefruit_juice', 'cranberry_juice',
-        'pineapple_juice', 'peach_juice', 'tomato_juice',
-        'milk_cream', 'espresso', 'earl_grey',
-        'lemon', 'lime', 'sugar_syrup', 'honey', 'salt', 'egg_white'
-    ];
+    const CocktailDB = (() => {
+        const bundled = (window.BUNDLED_DB && window.BUNDLED_DB.tables)
+            ? window.BUNDLED_DB
+            : { schema_version: 1, db_hash: '', ingredient_categories: [], cocktail_categories: [], tables: { master_ingredients: [], master_cocktails: [], cocktail_ingredients: [] } };
 
-    const MY_BAR_CATALOG = [
-        { key: 'calvados', label: '🍏 깔바도스(사과브랜디)', group: '기주/리큐르', regex: /깔바도스|칼바도스|사과\s*브랜디/i },
-        { key: 'rum', label: '🏴‍☠️ 럼(화이트·다크)', group: '기주/리큐르', regex: /럼|바카디|하바나|캡틴모간/i },
-        { key: 'vodka', label: '🍸 보드카', group: '기주/리큐르', regex: /보드카|앱솔루트|스미노프|그레이구스/i },
-        { key: 'gin', label: '🌿 드라이 진', group: '기주/리큐르', regex: /드라이\s*진|봄베이|탱커레이|비피터|고든스|(?:^|[\s·,(])진(?:$|[\s·,)])/i },
-        { key: 'tequila', label: '🌵 데킬라', group: '기주/리큐르', regex: /데킬라|호세쿠엘보|패트론|돈훌리오/i },
-        { key: 'whisky', label: '🥃 위스키(스카치·버번)', group: '기주/리큐르', regex: /위스키|스카치|버번|가쿠빈|짐빔|제임슨|조니워커/i },
-        { key: 'amaretto', label: '🌰 디사론노(아마레또)', group: '기주/리큐르', regex: /아마레또|디사론노/i },
-        { key: 'cointreau', label: '🍊 코인트로(트리플섹)', group: '기주/리큐르', regex: /코인트로|트리플섹|오렌지\s*리큐르/i },
-        { key: 'kahlua', label: '☕ 깔루아(커피리큐르)', group: '기주/리큐르', regex: /깔루아|커피\s*리큐르/i },
-        { key: 'peachtree', label: '🍑 피치트리(복숭아)', group: '기주/리큐르', regex: /피치트리|복숭아\s*리큐르|피치\s*리큐르/i },
-        { key: 'campari', label: '🟥 캄파리', group: '기주/리큐르', regex: /캄파리|campari/i },
-        { key: 'sweet_vermouth', label: '🍷 스위트 베르무트', group: '기주/리큐르', regex: /베르무트|vermouth/i },
-        { key: 'sparkling_wine', label: '🥂 스파클링 와인(샴페인)', group: '기주/리큐르', regex: /스파클링\s*와인|샴페인|카바|프로세코/i },
-        { key: 'cassis', label: '🫐 크렘 드 카시스', group: '기주/리큐르', regex: /카시스|블랙커런트/i },
-        { key: 'benedictine', label: '🌿 베네딕틴 D.O.M.', group: '기주/리큐르', regex: /베네딕틴/i },
+        const ingredientCategories = [...(bundled.ingredient_categories || [])].sort((a, b) => a.sort_order - b.sort_order);
+        const cocktailCategories = [...(bundled.cocktail_categories || [])].sort((a, b) => a.sort_order - b.sort_order);
 
-        { key: 'tonic', label: '🫧 토닉워터', group: '탄산/믹서', regex: /토닉워터|토닉/i },
-        { key: 'soda', label: '💧 탄산수', group: '탄산/믹서', regex: /탄산수|씨그램|트레비|클럽소다/i },
-        { key: 'ginger_ale', label: '🍺 진저에일(진저비어)', group: '탄산/믹서', regex: /진저에일|진저비어/i },
-        { key: 'cola', label: '🥤 콜라', group: '탄산/믹서', regex: /콜라|코카콜라|펩시/i },
-        { key: 'cider', label: '🥤 사이다(스프라이트)', group: '탄산/믹서', regex: /사이다|스프라이트|칠성/i },
+        const masterIngredients = [...(bundled.tables.master_ingredients || [])].sort((a, b) => a.sort_order - b.sort_order);
+        const masterCocktails = [...(bundled.tables.master_cocktails || [])];
+        const cocktailIngredients = [...(bundled.tables.cocktail_ingredients || [])];
 
-        { key: 'orange_juice', label: '🍊 오렌지 주스', group: '주스/유제품·티', regex: /오렌지\s*주스/i },
-        { key: 'apple_juice', label: '🍎 사과 주스', group: '주스/유제품·티', regex: /사과\s*주스|애플\s*주스/i },
-        { key: 'grapefruit_juice', label: '🩷 자몽 주스', group: '주스/유제품·티', regex: /자몽\s*주스|자몽/i },
-        { key: 'cranberry_juice', label: '🍒 크랜베리 주스', group: '주스/유제품·티', regex: /크랜베리\s*주스|크랜베리/i },
-        { key: 'pineapple_juice', label: '🍍 파인애플 주스', group: '주스/유제품·티', regex: /파인애플\s*주스|파인애플/i },
-        { key: 'peach_juice', label: '🍑 복숭아 주스(넥타)', group: '주스/유제품·티', regex: /복숭아\s*주스|복숭아\s*시럽|복숭아\s*넥타|복숭아\s*아이스티/i },
-        { key: 'tomato_juice', label: '🍅 토마토 주스', group: '주스/유제품·티', regex: /토마토\s*주스|토마토/i },
-        { key: 'milk_cream', label: '🥛 우유·생크림', group: '주스/유제품·티', regex: /우유|생크림|휘핑크림|귀리우유|두유/i },
-        { key: 'espresso', label: '☕ 에스프레소·블랙커피', group: '주스/유제품·티', regex: /에스프레소|블랙커피|콜드브루|뜨거운\s*블랙커피/i },
-        { key: 'earl_grey', label: '🫖 얼그레이·홍차', group: '주스/유제품·티', regex: /얼그레이|홍차|아이스티/i },
-        { key: 'coconut_milk', label: '🥥 코코넛 밀크·크림', group: '주스/유제품·티', regex: /코코넛\s*크림|코코넛\s*밀크|코코넛/i },
+        const ingredientById = new Map(masterIngredients.map(r => [r.id, r]));
+        const cocktailById = new Map(masterCocktails.map(r => [r.id, r]));
 
-        { key: 'lemon', label: '🍋 레몬즙(생레몬)', group: '과일/주방 부재료', regex: /레몬|스윗앤사워/i },
-        { key: 'lime', label: '🍋‍🟩 라임즙(생라임)', group: '과일/주방 부재료', regex: /라임/i },
-        { key: 'sugar_syrup', label: '🍯 설탕·심플시럽', group: '과일/주방 부재료', regex: /설탕|심플시럽|아가베\s*시럽|바닐라\s*시럽|아몬드\s*시럽|오르자\s*시럽|시나몬\s*슈가/i },
-        { key: 'honey', label: '🐝 꿀(꿀시럽)', group: '과일/주방 부재료', regex: /꿀시럽|천연\s*꿀|(?:^|[\s·,(])꿀(?:$|[\s·,)])/i },
-        { key: 'salt', label: '🧂 소금(솔트 리밍)', group: '과일/주방 부재료', regex: /소금|셀러리\s*솔트/i },
-        { key: 'egg_white', label: '🥚 계란 흰자', group: '과일/주방 부재료', regex: /계란\s*흰자|달걀\s*흰자/i },
-        { key: 'mint', label: '🌿 민트(허브)', group: '과일/주방 부재료', regex: /민트/i },
-        { key: 'basil', label: '🌱 바질(허브)', group: '과일/주방 부재료', regex: /바질/i },
-        { key: 'grenadine', label: '🌺 그레나딘 시럽', group: '과일/주방 부재료', regex: /그레나딘|석류\s*시럽/i },
-        { key: 'bitters', label: '💧 앙고스투라 비터스', group: '과일/주방 부재료', regex: /비터스|앙고스투라/i },
-        { key: 'worcestershire', label: '🌶️ 우스터소스·타바스코', group: '과일/주방 부재료', regex: /우스터소스|타바스코|핫소스/i },
-        { key: 'cinnamon', label: '🪵 시나몬(계피)', group: '과일/주방 부재료', regex: /시나몬|계피/i }
-    ];
-
-    function loadMyBarItems() {
-        try {
-            const raw = localStorage.getItem(MY_BAR_STORAGE_KEY);
-            if (!raw) return [...USER_CURRENT_BAR_PRESET];
-            const arr = JSON.parse(raw);
-            if (!Array.isArray(arr)) return [...USER_CURRENT_BAR_PRESET];
-            const cleaned = arr.filter(Boolean);
-            // One-time migration: v1 bundled milk/espresso/salt/honey inside sugar_syrup
-            if (!localStorage.getItem(MY_BAR_MIGRATION_KEY)) {
-                if (cleaned.includes('sugar_syrup')) {
-                    for (const splitKey of ['milk_cream', 'espresso', 'salt', 'honey']) {
-                        if (!cleaned.includes(splitKey)) cleaned.push(splitKey);
-                    }
-                    try { localStorage.setItem(MY_BAR_STORAGE_KEY, JSON.stringify(cleaned)); } catch (_) {}
-                }
-                try { localStorage.setItem(MY_BAR_MIGRATION_KEY, '1'); } catch (_) {}
-            }
-            return cleaned;
-        } catch (_) {
-            return [...USER_CURRENT_BAR_PRESET];
+        // Index: cocktail_id -> Map<variant_id, cocktail_ingredients[]>
+        const ingRowsByCocktail = new Map();
+        for (const row of cocktailIngredients) {
+            if (!ingRowsByCocktail.has(row.cocktail_id)) ingRowsByCocktail.set(row.cocktail_id, new Map());
+            const varMap = ingRowsByCocktail.get(row.cocktail_id);
+            if (!varMap.has(row.variant_id)) varMap.set(row.variant_id, []);
+            varMap.get(row.variant_id).push(row);
         }
-    }
 
-    let myBarItems = loadMyBarItems(); // Array of canonical keys or custom ingredient tokens
+        const defaultHomebarIds = masterIngredients.filter(r => r.is_default_homebar).map(r => r.id);
+        const commonPantryIds = masterIngredients.filter(r => r.is_common_pantry).map(r => r.id);
 
-    function saveMyBarItems() {
-        try {
-            localStorage.setItem(MY_BAR_STORAGE_KEY, JSON.stringify(myBarItems));
-        } catch (_) {}
-    }
+        // Table 2: homebar_ingredients (strict FK -> master_ingredients.id)
+        let homebarRows = []; // [{ ingredient_id, registered_at }]
+        let homebarIdSet = new Set();
+        let idbReady = false;
+        let idbHandle = null;
+
+        function setHomebarRowsInMemory(rows) {
+            const dedup = new Map();
+            for (const row of (rows || [])) {
+                const id = typeof row === 'string' ? row : row && row.ingredient_id;
+                if (!id || !ingredientById.has(id)) continue; // Strict FK constraint
+                if (!dedup.has(id)) {
+                    dedup.set(id, {
+                        ingredient_id: id,
+                        registered_at: (row && row.registered_at) || new Date().toISOString()
+                    });
+                }
+            }
+            homebarRows = Array.from(dedup.values()).sort((a, b) => {
+                const ia = ingredientById.get(a.ingredient_id);
+                const ib = ingredientById.get(b.ingredient_id);
+                return (ia ? ia.sort_order : 999) - (ib ? ib.sort_order : 999);
+            });
+            homebarIdSet = new Set(homebarRows.map(r => r.ingredient_id));
+        }
+
+        function loadHomebarSyncFromMirror() {
+            try {
+                const rawV1 = localStorage.getItem(HOMEBAR_DB_MIRROR_KEY);
+                if (rawV1) {
+                    const parsed = JSON.parse(rawV1);
+                    if (Array.isArray(parsed)) {
+                        setHomebarRowsInMemory(parsed);
+                        return;
+                    }
+                }
+                // One-time migration from legacy cocktail_my_bar_items_v1
+                const legacyRaw = localStorage.getItem(LEGACY_MY_BAR_KEY);
+                if (legacyRaw) {
+                    const legacyArr = JSON.parse(legacyRaw);
+                    if (Array.isArray(legacyArr)) {
+                        const expanded = [...legacyArr];
+                        if (expanded.includes('sugar_syrup')) {
+                            for (const k of ['milk_cream', 'espresso', 'salt', 'honey']) {
+                                if (!expanded.includes(k)) expanded.push(k);
+                            }
+                        }
+                        setHomebarRowsInMemory(expanded);
+                        persistHomebarMirror();
+                        return;
+                    }
+                }
+            } catch (_) {}
+            setHomebarRowsInMemory(defaultHomebarIds);
+            persistHomebarMirror();
+        }
+
+        function persistHomebarMirror() {
+            try {
+                localStorage.setItem(HOMEBAR_DB_MIRROR_KEY, JSON.stringify(homebarRows));
+            } catch (_) {}
+        }
+
+        function openIndexedDB() {
+            return new Promise((resolve) => {
+                if (typeof indexedDB === 'undefined') { resolve(null); return; }
+                try {
+                    const req = indexedDB.open(COCKTAIL_IDB_NAME, COCKTAIL_IDB_VERSION);
+                    req.onupgradeneeded = (e) => {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains('master_ingredients')) {
+                            const st = db.createObjectStore('master_ingredients', { keyPath: 'id' });
+                            st.createIndex('by_category', 'category_code', { unique: false });
+                        }
+                        if (!db.objectStoreNames.contains('homebar_ingredients')) {
+                            db.createObjectStore('homebar_ingredients', { keyPath: 'ingredient_id' });
+                        }
+                        if (!db.objectStoreNames.contains('master_cocktails')) {
+                            const st = db.createObjectStore('master_cocktails', { keyPath: 'id' });
+                            st.createIndex('by_base', 'base_category_code', { unique: false });
+                        }
+                        if (!db.objectStoreNames.contains('cocktail_ingredients')) {
+                            const st = db.createObjectStore('cocktail_ingredients', { keyPath: 'id' });
+                            st.createIndex('by_cocktail', 'cocktail_id', { unique: false });
+                            st.createIndex('by_ingredient', 'ingredient_id', { unique: false });
+                        }
+                    };
+                    req.onsuccess = (e) => {
+                        idbHandle = e.target.result;
+                        idbReady = true;
+                        resolve(idbHandle);
+                    };
+                    req.onerror = () => resolve(null);
+                } catch (_) {
+                    resolve(null);
+                }
+            });
+        }
+
+        function replaceStoreRows(db, storeName, rows) {
+            return new Promise((resolve) => {
+                if (!db) { resolve(); return; }
+                try {
+                    const tx = db.transaction(storeName, 'readwrite');
+                    const store = tx.objectStore(storeName);
+                    store.clear();
+                    for (const row of rows) store.put(row);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => resolve();
+                } catch (_) {
+                    resolve();
+                }
+            });
+        }
+
+        function readAllStoreRows(db, storeName) {
+            return new Promise((resolve) => {
+                if (!db) { resolve(null); return; }
+                try {
+                    const tx = db.transaction(storeName, 'readonly');
+                    const req = tx.objectStore(storeName).getAll();
+                    req.onsuccess = () => resolve(req.result || []);
+                    req.onerror = () => resolve(null);
+                } catch (_) {
+                    resolve(null);
+                }
+            });
+        }
+
+        function syncHomebarToIDB() {
+            if (idbHandle) {
+                replaceStoreRows(idbHandle, 'homebar_ingredients', homebarRows);
+            }
+        }
+
+        async function initIndexedDB() {
+            const db = await openIndexedDB();
+            if (!db) return;
+            await replaceStoreRows(db, 'master_ingredients', masterIngredients);
+            await replaceStoreRows(db, 'master_cocktails', masterCocktails);
+            await replaceStoreRows(db, 'cocktail_ingredients', cocktailIngredients);
+
+            const idbHomebar = await readAllStoreRows(db, 'homebar_ingredients');
+            const hasMirror = !!localStorage.getItem(HOMEBAR_DB_MIRROR_KEY);
+            if (idbHomebar && idbHomebar.length > 0 && !hasMirror) {
+                setHomebarRowsInMemory(idbHomebar);
+                persistHomebarMirror();
+            } else {
+                await replaceStoreRows(db, 'homebar_ingredients', homebarRows);
+            }
+        }
+
+        loadHomebarSyncFromMirror();
+        initIndexedDB().catch(() => {});
+
+        function isRowSatisfiedBySet(row, idSet) {
+            if (idSet.has(row.ingredient_id)) return true;
+            if (Array.isArray(row.alt_ingredient_ids) && row.alt_ingredient_ids.length > 0) {
+                return row.alt_ingredient_ids.some(altId => idSet.has(altId));
+            }
+            return false;
+        }
+
+        function getIngredientShortLabel(id) {
+            const ing = ingredientById.get(id);
+            return ing ? ing.short_name : id;
+        }
+
+        function evaluateVariantAgainstSet(cocktailId, variant, availableSet, filterSelectedIds = []) {
+            const varMap = ingRowsByCocktail.get(cocktailId);
+            const rows = (varMap && varMap.get(variant.variant_id)) || [];
+            const essentialRows = rows.filter(r => r.is_essential);
+
+            const satisfiedRows = [];
+            const missingRows = [];
+            for (const row of essentialRows) {
+                if (isRowSatisfiedBySet(row, availableSet)) {
+                    satisfiedRows.push(row);
+                } else {
+                    missingRows.push(row);
+                }
+            }
+
+            // Check which selected filter IDs appear in this variant (essential or optional)
+            const matchedFilterIds = new Set();
+            for (const fid of filterSelectedIds) {
+                if (rows.some(r => r.ingredient_id === fid || (r.alt_ingredient_ids || []).includes(fid))) {
+                    matchedFilterIds.add(fid);
+                }
+            }
+
+            const total = essentialRows.length;
+            const matchedCount = satisfiedRows.length;
+            const missingCount = missingRows.length;
+            return {
+                cocktailId,
+                variantId: variant.variant_id,
+                modeId: variant.variant_id,
+                modeLabel: variant.title,
+                isMocktail: Boolean(variant.is_mocktail),
+                isAiVariant: Boolean(variant.is_ai_variant),
+                total,
+                matchedCount,
+                missingCount,
+                isReady: total > 0 && missingCount === 0,
+                isAlmost: total > 0 && missingCount === 1 && matchedCount >= 1,
+                ratio: total > 0 ? matchedCount / total : 0,
+                satisfiedRows,
+                missingRows,
+                matchedNames: satisfiedRows.map(r => getIngredientShortLabel(r.ingredient_id)),
+                missingNames: missingRows.map(r => getIngredientShortLabel(r.ingredient_id)),
+                matchedFilterCount: matchedFilterIds.size,
+                allFilterMatched: filterSelectedIds.length > 0 && matchedFilterIds.size === filterSelectedIds.length,
+                anyFilterMatched: matchedFilterIds.size > 0
+            };
+        }
+
+        function evaluateCocktail(cocktailId, options = {}) {
+            const { drinkType = 'alcoholic', filterIds = [], availableSet = homebarIdSet } = options;
+            const cocktail = cocktailById.get(cocktailId);
+            if (!cocktail || !cocktail.variants || cocktail.variants.length === 0) return null;
+
+            const targetVariants = cocktail.variants.filter(v => {
+                if (drinkType === 'alcoholic') return !v.is_mocktail;
+                if (drinkType === 'mocktail') return v.is_mocktail;
+                return true;
+            });
+            if (targetVariants.length === 0) return null;
+
+            let evaluated = targetVariants.map(v => evaluateVariantAgainstSet(cocktailId, v, availableSet, filterIds));
+            if (filterIds.length > 0) {
+                evaluated = evaluated.filter(e => e.anyFilterMatched);
+                if (evaluated.length === 0) return null;
+            }
+
+            evaluated.sort((a, b) => {
+                if (filterIds.length > 0) {
+                    if (a.allFilterMatched !== b.allFilterMatched) return a.allFilterMatched ? -1 : 1;
+                    if (b.matchedFilterCount !== a.matchedFilterCount) return b.matchedFilterCount - a.matchedFilterCount;
+                }
+                if (a.isReady !== b.isReady) return a.isReady ? -1 : 1;
+                if (a.missingCount !== b.missingCount) return a.missingCount - b.missingCount;
+                if (a.isMocktail !== b.isMocktail) return a.isMocktail ? 1 : -1;
+                if (b.matchedCount !== a.matchedCount) return b.matchedCount - a.matchedCount;
+                return b.ratio - a.ratio;
+            });
+
+            const best = evaluated[0];
+            const extraCount = evaluated.slice(1).filter(e => e.isReady || (filterIds.length > 0 && e.allFilterMatched)).length;
+            return { ...best, extraMatchingCount: extraCount };
+        }
+
+        return {
+            schemaVersion: bundled.schema_version || 1,
+            dbHash: bundled.db_hash || '',
+            ingredientCategories,
+            cocktailCategories,
+            masterIngredients,
+            masterCocktails,
+            cocktailIngredients,
+            defaultHomebarIds,
+            commonPantryIds,
+
+            getIngredient(id) { return ingredientById.get(id) || null; },
+            getCocktail(id) { return cocktailById.get(id) || null; },
+            getHomebarRows() {
+                return homebarRows.map(r => ({ ...r, ingredient: ingredientById.get(r.ingredient_id) })).filter(r => r.ingredient);
+            },
+            getHomebarIds() { return homebarRows.map(r => r.ingredient_id); },
+            getHomebarIdSet() { return homebarIdSet; },
+            getHomebarCount() { return homebarRows.length; },
+            hasHomebar(id) { return homebarIdSet.has(id); },
+
+            toggleHomebar(id) {
+                if (!ingredientById.has(id)) return false;
+                if (homebarIdSet.has(id)) {
+                    setHomebarRowsInMemory(homebarRows.filter(r => r.ingredient_id !== id));
+                } else {
+                    setHomebarRowsInMemory([...homebarRows, { ingredient_id: id, registered_at: new Date().toISOString() }]);
+                }
+                persistHomebarMirror();
+                syncHomebarToIDB();
+                return homebarIdSet.has(id);
+            },
+            addHomebarIds(ids) {
+                let added = 0;
+                const next = [...homebarRows];
+                const now = new Date().toISOString();
+                for (const id of ids) {
+                    if (ingredientById.has(id) && !homebarIdSet.has(id)) {
+                        next.push({ ingredient_id: id, registered_at: now });
+                        added++;
+                    }
+                }
+                if (added > 0) {
+                    setHomebarRowsInMemory(next);
+                    persistHomebarMirror();
+                    syncHomebarToIDB();
+                }
+                return added;
+            },
+            setHomebarIds(ids) {
+                const now = new Date().toISOString();
+                setHomebarRowsInMemory(ids.map(id => ({ ingredient_id: id, registered_at: now })));
+                persistHomebarMirror();
+                syncHomebarToIDB();
+            },
+            clearHomebar() {
+                setHomebarRowsInMemory([]);
+                persistHomebarMirror();
+                syncHomebarToIDB();
+            },
+            evaluateCocktail,
+            countCocktailsUsingIngredient(ingId, drinkType = 'all') {
+                let cnt = 0;
+                for (const c of masterCocktails) {
+                    const ev = evaluateCocktail(c.id, { drinkType, filterIds: [ingId] });
+                    if (ev && ev.allFilterMatched) cnt++;
+                }
+                return cnt;
+            },
+            getStats() {
+                return {
+                    storageEngine: idbReady ? 'IndexedDB (CocktailDB v1)' : 'LocalStorage Mirror',
+                    masterIngredients: masterIngredients.length,
+                    homebarIngredients: homebarRows.length,
+                    masterCocktails: masterCocktails.length,
+                    cocktailIngredients: cocktailIngredients.length,
+                    dbHash: bundled.db_hash || ''
+                };
+            },
+            exportSnapshotJson() {
+                return JSON.stringify({
+                    database: COCKTAIL_IDB_NAME,
+                    schema_version: COCKTAIL_IDB_VERSION,
+                    exported_at: new Date().toISOString(),
+                    tables: {
+                        master_ingredients: masterIngredients,
+                        homebar_ingredients: homebarRows,
+                        master_cocktails: masterCocktails,
+                        cocktail_ingredients: cocktailIngredients
+                    }
+                }, null, 2);
+            }
+        };
+    })();
 
     function getGlassIcon(glassType) {
         if (/온더락/.test(glassType || '')) return '🥃';
         if (/칵테일/.test(glassType || '')) return '🍸';
-        return '🥂'; // 하이볼 글라스
-    }
-
-    function isEssentialCocktailIngredient(ing) {
-        if (!ing || !ing.name) return false;
-        const n = ing.name;
-        const note = ing.rawNote || ing.note || '';
-        // Ice, plain water, and optional garnishes do not block making a cocktail
-        if (/얼음|각얼음|크러쉬드\s*아이스|아이스볼/.test(n)) return false;
-        if (!/탄산수|토닉/.test(n) && /^(?:뜨거운|따뜻한|차가운)?\s*물(?:\s*\(|$)|온수/.test(n.trim())) return false;
-        if (/\(선택\)|가니쉬|머리순|시나몬\s*스틱|오렌지\s*필|오렌지\s*껍질|레몬\s*껍질|라임\s*껍질|슬라이스/.test(n)) return false;
-        if (/생레몬\s*없을\s*때\s*선택/.test(note)) return false;
-        if (/웨지/.test(n) && !/라임\s*\(웨지/.test(n)) {
-            // If recipe already has lemon_juice or lime_juice separately, wedge is garnish
-            return false;
-        }
-        return true;
+        return '🥂';
     }
 
     function normalizeShortIngLabel(rawName) {
@@ -4649,272 +4915,39 @@
             .trim();
     }
 
-    function doesUserHaveIngredient(ingName) {
-        if (!ingName || myBarItems.length === 0) return false;
-        const cleanName = ingName.toLowerCase();
-        for (const token of myBarItems) {
-            const catItem = MY_BAR_CATALOG.find(c => c.key === token);
-            if (catItem) {
-                if (catItem.regex.test(ingName)) return true;
-            } else {
-                const customLower = token.toLowerCase().trim();
-                if (customLower && cleanName.includes(customLower)) return true;
-            }
-        }
-        return false;
+    function evaluateRecipeAgainstMyBar(recipe, drinkType = 'alcoholic') {
+        if (!recipe || CocktailDB.getHomebarCount() === 0) return null;
+        return CocktailDB.evaluateCocktail(recipe.id, { drinkType });
     }
 
-    function evaluateIngredientSetMatch(ingList, modeLabel = '기본 레시피', modeId = 'base') {
-        const essentials = (ingList || []).filter(isEssentialCocktailIngredient);
-        if (essentials.length === 0) {
-            return { total: 0, matchedCount: 0, missingCount: 0, matchedNames: [], missingNames: [], ratio: 0, modeLabel, modeId };
-        }
-        const matchedNames = [];
-        const missingNames = [];
-        for (const ing of essentials) {
-            const shortName = normalizeShortIngLabel(ing.name);
-            if (doesUserHaveIngredient(ing.name)) {
-                matchedNames.push(shortName);
-            } else {
-                missingNames.push(shortName);
-            }
-        }
-        return {
-            total: essentials.length,
-            matchedCount: matchedNames.length,
-            missingCount: missingNames.length,
-            matchedNames,
-            missingNames,
-            ratio: matchedNames.length / essentials.length,
-            modeLabel,
-            modeId
-        };
-    }
-
-    function evaluateRecipeAgainstMyBar(recipe) {
-        if (!recipe || myBarItems.length === 0) return null;
-        const candidates = [
-            evaluateIngredientSetMatch(recipe.ingredients, '기본 레시피', 'base')
-        ];
-        for (const m of (recipe.modes || [])) {
-            if (m.ingredients && m.ingredients.length > 0) {
-                candidates.push(evaluateIngredientSetMatch(m.ingredients, m.title, m.id));
-            }
-        }
-        // Pick the mode/base that the user is closest to making (lowest missingCount, then highest matchedCount)
-        candidates.sort((a, b) => {
-            if (a.missingCount !== b.missingCount) return a.missingCount - b.missingCount;
-            if (b.matchedCount !== a.matchedCount) return b.matchedCount - a.matchedCount;
-            return b.ratio - a.ratio;
-        });
-        const best = candidates[0];
-        return {
-            ...best,
-            isReady: best.total > 0 && best.missingCount === 0,
-            isAlmost: best.total > 0 && best.missingCount === 1 && best.matchedCount >= 1
-        };
-    }
-
-    // =========================================================================
-    // ONE-BY-ONE INGREDIENT FINDER CATALOG & STATE
-    // =========================================================================
-    const FINDER_STORAGE_KEY = 'cocktail_finder_selected_v1';
-    const FINDER_CATALOG = [
-        { key: 'vodka', icon: '🍸', name: '보드카', group: '기주 · 스피릿', aliases: ['vodka', '앱솔루트', '스미노프', '그레이구스'], regex: /보드카|앱솔루트|스미노프|그레이구스/i },
-        { key: 'gin', icon: '🌿', name: '드라이 진', group: '기주 · 스피릿', aliases: ['gin', '진', '봄베이', '탱커레이', '비피터', '고든스'], regex: /드라이\s*진|봄베이|탱커레이|비피터|고든스|(?:^|[\s·,(])진(?:$|[\s·,)])/i },
-        { key: 'rum', icon: '🏴‍☠️', name: '럼 (화이트·다크)', group: '기주 · 스피릿', aliases: ['rum', '화이트 럼', '다크 럼', '바카디', '하바나', '캡틴모간'], regex: /럼|바카디|하바나|캡틴모간/i },
-        { key: 'tequila', icon: '🌵', name: '데킬라', group: '기주 · 스피릿', aliases: ['tequila', '호세쿠엘보', '패트론', '돈훌리오'], regex: /데킬라|호세쿠엘보|패트론|돈훌리오/i },
-        { key: 'whisky', icon: '🥃', name: '위스키 (스카치·버번)', group: '기주 · 스피릿', aliases: ['whisky', 'whiskey', '스카치', '버번', '가쿠빈', '짐빔', '제임슨', '조니워커'], regex: /위스키|스카치|버번|가쿠빈|짐빔|제임슨|조니워커/i },
-        { key: 'calvados', icon: '🍏', name: '깔바도스 (사과 브랜디)', group: '기주 · 스피릿', aliases: ['calvados', '칼바도스', '사과 브랜디', '브랜디'], regex: /깔바도스|칼바도스|사과\s*브랜디/i },
-        { key: 'sparkling_wine', icon: '🥂', name: '스파클링 와인 (샴페인)', group: '기주 · 스피릿', aliases: ['champagne', 'prosecco', 'cava', '샴페인', '스파클링', '카바', '프로세코'], regex: /스파클링\s*와인|샴페인|카바|프로세코/i },
-
-        { key: 'cointreau', icon: '🍊', name: '코인트로 (트리플섹)', group: '리큐르', aliases: ['cointreau', 'triple sec', '오렌지 리큐르', '트리플섹'], regex: /코인트로|트리플섹|오렌지\s*리큐르/i },
-        { key: 'amaretto', icon: '🌰', name: '디사론노 (아마레또)', group: '리큐르', aliases: ['amaretto', 'disaronno', '아마레또', '아몬드 리큐르'], regex: /아마레또|디사론노/i },
-        { key: 'kahlua', icon: '☕', name: '깔루아 (커피 리큐르)', group: '리큐르', aliases: ['kahlua', '커피 리큐르', '칼루아'], regex: /깔루아|커피\s*리큐르/i },
-        { key: 'peachtree', icon: '🍑', name: '피치트리 (복숭아 리큐르)', group: '리큐르', aliases: ['peachtree', 'peach', '복숭아 리큐르', '피치'], regex: /피치트리|복숭아\s*리큐르|피치\s*리큐르/i },
-        { key: 'campari', icon: '🟥', name: '캄파리', group: '리큐르', aliases: ['campari', '캄파리', '비터 리큐르'], regex: /캄파리|campari/i },
-        { key: 'sweet_vermouth', icon: '🍷', name: '스위트 베르무트', group: '리큐르', aliases: ['vermouth', '베르무트', '친자노', '마티니 로쏘'], regex: /베르무트|vermouth/i },
-        { key: 'cassis', icon: '🫐', name: '크렘 드 카시스', group: '리큐르', aliases: ['cassis', '카시스', '블랙커런트'], regex: /카시스|블랙커런트/i },
-        { key: 'benedictine', icon: '🌿', name: '베네딕틴 D.O.M.', group: '리큐르', aliases: ['benedictine', '베네딕틴', '허브 리큐르'], regex: /베네딕틴/i },
-
-        { key: 'tonic', icon: '🫧', name: '토닉워터', group: '믹서 · 탄산', aliases: ['tonic', '토닉', '진로토닉', '슈웹스', '피버트리'], regex: /토닉워터|토닉/i },
-        { key: 'soda', icon: '💧', name: '탄산수 (클럽소다)', group: '믹서 · 탄산', aliases: ['soda', '탄산', '클럽소다', '씨그램', '트레비'], regex: /탄산수|씨그램|트레비|클럽소다/i },
-        { key: 'ginger_ale', icon: '🍺', name: '진저에일 (진저비어)', group: '믹서 · 탄산', aliases: ['ginger ale', 'ginger beer', '진저', '진저비어'], regex: /진저에일|진저비어/i },
-        { key: 'cola', icon: '🥤', name: '콜라', group: '믹서 · 탄산', aliases: ['cola', 'coke', '코카콜라', '펩시'], regex: /콜라|코카콜라|펩시/i },
-        { key: 'cider', icon: '🥤', name: '사이다 (스프라이트)', group: '믹서 · 탄산', aliases: ['cider', 'sprite', '스프라이트', '칠성'], regex: /사이다|스프라이트|칠성/i },
-
-        { key: 'orange_juice', icon: '🍊', name: '오렌지 주스', group: '주스 · 유제품', aliases: ['orange juice', '오렌지', '오렌지 쥬스'], regex: /오렌지\s*주스/i },
-        { key: 'apple_juice', icon: '🍎', name: '사과 주스', group: '주스 · 유제품', aliases: ['apple juice', '사과', '사과주스', '애플주스'], regex: /사과\s*주스|애플\s*주스/i },
-        { key: 'grapefruit_juice', icon: '🩷', name: '자몽 주스', group: '주스 · 유제품', aliases: ['grapefruit', '자몽', '자몽주스', '자몽쥬스'], regex: /자몽\s*주스|자몽/i },
-        { key: 'cranberry_juice', icon: '🍒', name: '크랜베리 주스', group: '주스 · 유제품', aliases: ['cranberry', '크랜베리', '크랜베리 쥬스'], regex: /크랜베리\s*주스|크랜베리/i },
-        { key: 'pineapple_juice', icon: '🍍', name: '파인애플 주스', group: '주스 · 유제품', aliases: ['pineapple', '파인애플', '파인애플주스'], regex: /파인애플\s*주스|파인애플/i },
-        { key: 'peach_juice', icon: '🍑', name: '복숭아 주스 (넥타)', group: '주스 · 유제품', aliases: ['복숭아', '피치 주스', '복숭아주스', '넥타'], regex: /복숭아\s*주스|복숭아\s*시럽|복숭아\s*넥타|복숭아\s*아이스티/i },
-        { key: 'tomato_juice', icon: '🍅', name: '토마토 주스', group: '주스 · 유제품', aliases: ['tomato', '토마토', '토마토주스'], regex: /토마토\s*주스|토마토/i },
-        { key: 'milk_cream', icon: '🥛', name: '우유 · 생크림', group: '주스 · 유제품', aliases: ['milk', 'cream', '우유', '생크림', '휘핑크림'], regex: /우유|생크림|휘핑크림|귀리우유|두유/i },
-        { key: 'espresso', icon: '☕', name: '에스프레소 · 블랙커피', group: '주스 · 유제품', aliases: ['espresso', 'coffee', 'cold brew', '커피', '에스프레소', '콜드브루'], regex: /에스프레소|블랙커피|콜드브루/i },
-        { key: 'earl_grey', icon: '🫖', name: '얼그레이 · 홍차', group: '주스 · 유제품', aliases: ['earl grey', 'tea', '얼그레이', '홍차', '아이스티'], regex: /얼그레이|홍차|아이스티/i },
-        { key: 'coconut_milk', icon: '🥥', name: '코코넛 밀크 · 크림', group: '주스 · 유제품', aliases: ['coconut', '코코넛', '코코넛밀크', '코코넛크림'], regex: /코코넛\s*크림|코코넛\s*밀크|코코넛/i },
-
-        { key: 'lemon', icon: '🍋', name: '레몬즙 (생레몬)', group: '시트러스 · 부재료', aliases: ['lemon', '레몬', '레몬주스', '스윗앤사워'], regex: /레몬|스윗앤사워/i },
-        { key: 'lime', icon: '🍋‍🟩', name: '라임즙 (생라임)', group: '시트러스 · 부재료', aliases: ['lime', '라임', '라임주스'], regex: /라임/i },
-        { key: 'sugar_syrup', icon: '🍯', name: '심플시럽 · 설탕', group: '시트러스 · 부재료', aliases: ['syrup', 'sugar', '설탕', '시럽', '심플시럽', '아가베'], regex: /설탕|심플시럽|아가베\s*시럽|바닐라\s*시럽|아몬드\s*시럽|오르자\s*시럽|시나몬\s*슈가/i },
-        { key: 'honey', icon: '🐝', name: '꿀 (꿀시럽)', group: '시트러스 · 부재료', aliases: ['honey', '꿀', '꿀시럽', '벌꿀'], regex: /꿀시럽|천연\s*꿀|(?:^|[\s·,(])꿀(?:$|[\s·,)])/i },
-        { key: 'salt', icon: '🧂', name: '소금 (솔트 리밍)', group: '시트러스 · 부재료', aliases: ['salt', '소금', '솔트'], regex: /소금|셀러리\s*솔트/i },
-        { key: 'egg_white', icon: '🥚', name: '계란 흰자', group: '시트러스 · 부재료', aliases: ['egg white', '계란', '달걀', '흰자'], regex: /계란\s*흰자|달걀\s*흰자/i },
-        { key: 'mint', icon: '🌿', name: '생민트 잎', group: '시트러스 · 부재료', aliases: ['mint', '민트', '애플민트', '스피어민트'], regex: /민트/i },
-        { key: 'basil', icon: '🌱', name: '생바질 잎', group: '시트러스 · 부재료', aliases: ['basil', '바질', '생바질'], regex: /바질/i },
-        { key: 'grenadine', icon: '🌺', name: '그레나딘 시럽', group: '시트러스 · 부재료', aliases: ['grenadine', '그레나딘', '석류시럽'], regex: /그레나딘|석류\s*시럽/i },
-        { key: 'bitters', icon: '💧', name: '앙고스투라 비터스', group: '시트러스 · 부재료', aliases: ['bitters', '비터스', '앙고스투라'], regex: /비터스|앙고스투라/i },
-        { key: 'worcestershire', icon: '🌶️', name: '우스터소스 · 타바스코', group: '시트러스 · 부재료', aliases: ['worcestershire', 'tabasco', '우스터소스', '타바스코', '핫소스'], regex: /우스터소스|타바스코|핫소스/i },
-        { key: 'cinnamon', icon: '🪵', name: '시나몬 (계피)', group: '시트러스 · 부재료', aliases: ['cinnamon', '시나몬', '계피'], regex: /시나몬|계피/i }
-    ];
-
+    // Finder state (strictly scoped to CocktailDB.homebar_ingredients!)
     function loadFinderSelectedKeys() {
         try {
             const raw = localStorage.getItem(FINDER_STORAGE_KEY);
             if (!raw) return [];
             const arr = JSON.parse(raw);
-            return Array.isArray(arr) ? arr.filter(Boolean) : [];
+            return Array.isArray(arr) ? arr.filter(id => CocktailDB.hasHomebar(id)) : [];
         } catch (_) {
             return [];
         }
     }
 
     let finderSelectedKeys = loadFinderSelectedKeys();
-    let finderMatchMode = 'and'; // 'and' | 'or'
+    let finderMatchMode = 'and';       // 'and' | 'or'
+    let finderDrinkType = 'alcoholic'; // 'alcoholic' | 'mocktail' | 'all'
+    let finderDisplayMode = 'cards';   // 'cards' | 'table'
+    let finderTableSortKey = 'status'; // 'status' | 'title' | 'glass' | 'category'
+    let finderTableSortDir = 'asc';    // 'asc' | 'desc'
     let finderHighlightIndex = -1;
-    let homeCabinetTab = 'base'; // 'base' | 'glass'
-    let myBarDisplayMode = 'table'; // 'table' | 'cards'
+    let homebarSearchQuery = '';
+    let homeCabinetTab = 'base';       // 'base' | 'glass'
 
     function saveFinderSelectedKeys() {
+        // Strict referential integrity: keep only ingredients currently registered in homebar_ingredients
+        finderSelectedKeys = finderSelectedKeys.filter(id => CocktailDB.hasHomebar(id));
         try {
             localStorage.setItem(FINDER_STORAGE_KEY, JSON.stringify(finderSelectedKeys));
         } catch (_) {}
-    }
-
-    function getFinderItemMeta(keyOrCustom) {
-        const found = FINDER_CATALOG.find(c => c.key === keyOrCustom);
-        if (found) return found;
-        return {
-            key: keyOrCustom,
-            icon: '🧪',
-            name: keyOrCustom,
-            group: '직접 검색',
-            aliases: [],
-            regex: null
-        };
-    }
-
-    function doesFinderTokenMatchIngredient(token, ingName) {
-        if (!token || !ingName) return false;
-        const cat = FINDER_CATALOG.find(c => c.key === token);
-        if (cat) return cat.regex.test(ingName);
-        const low = token.toLowerCase().trim();
-        return low ? ingName.toLowerCase().includes(low) : false;
-    }
-
-    function mapIngredientNameToFinderKey(ingName) {
-        if (!ingName) return '';
-        for (const cat of FINDER_CATALOG) {
-            if (cat.regex.test(ingName)) return cat.key;
-        }
-        return normalizeShortIngLabel(ingName);
-    }
-
-    function getRecipeVariantCandidates(recipe) {
-        const list = [{
-            modeId: 'base',
-            modeLabel: '클래식 기본',
-            ingredients: recipe.ingredients || []
-        }];
-        for (const m of (recipe.modes || [])) {
-            if (m.ingredients && m.ingredients.length > 0) {
-                list.push({
-                    modeId: m.id,
-                    modeLabel: m.title.replace(/^[^\w가-힣]+/, '').trim() || m.title,
-                    ingredients: m.ingredients
-                });
-            }
-        }
-        return list;
-    }
-
-    function evaluateVariantForFinder(variant, selectedTokens) {
-        const allIngs = variant.ingredients || [];
-        const essentials = allIngs.filter(isEssentialCocktailIngredient);
-
-        const matchedTokenSet = new Set();
-        const matchedIngEntries = [];
-        const missingEssentialEntries = [];
-
-        for (const ing of allIngs) {
-            let hit = false;
-            for (const tok of selectedTokens) {
-                if (doesFinderTokenMatchIngredient(tok, ing.name)) {
-                    matchedTokenSet.add(tok);
-                    hit = true;
-                }
-            }
-            if (hit) {
-                matchedIngEntries.push(ing);
-            } else if (isEssentialCocktailIngredient(ing)) {
-                missingEssentialEntries.push(ing);
-            }
-        }
-
-        const matchedCount = matchedTokenSet.size;
-        const allSelectedMatched = selectedTokens.length > 0 && matchedCount === selectedTokens.length;
-        const essentialMatchedCount = essentials.length - missingEssentialEntries.length;
-        const isReady = essentials.length > 0 && missingEssentialEntries.length === 0 && matchedCount > 0;
-        const coverageRatio = essentials.length > 0 ? essentialMatchedCount / essentials.length : 0;
-
-        return {
-            modeId: variant.modeId,
-            modeLabel: variant.modeLabel,
-            matchedCount,
-            totalSelected: selectedTokens.length,
-            allSelectedMatched,
-            matchedIngEntries,
-            missingEssentialEntries,
-            essentialTotal: essentials.length,
-            essentialMatchedCount,
-            isReady,
-            coverageRatio
-        };
-    }
-
-    function evaluateRecipeForFinder(recipe, selectedTokens) {
-        if (!recipe || !selectedTokens || selectedTokens.length === 0) return null;
-        const variants = getRecipeVariantCandidates(recipe).map(v => evaluateVariantForFinder(v, selectedTokens));
-        const matchingVariants = variants.filter(v => v.matchedCount > 0);
-        if (matchingVariants.length === 0) return null;
-
-        matchingVariants.sort((a, b) => {
-            if (a.isReady !== b.isReady) return a.isReady ? -1 : 1;
-            if (a.allSelectedMatched !== b.allSelectedMatched) return a.allSelectedMatched ? -1 : 1;
-            if (b.matchedCount !== a.matchedCount) return b.matchedCount - a.matchedCount;
-            if (a.missingEssentialEntries.length !== b.missingEssentialEntries.length) {
-                return a.missingEssentialEntries.length - b.missingEssentialEntries.length;
-            }
-            return b.coverageRatio - a.coverageRatio;
-        });
-
-        const best = matchingVariants[0];
-        const extraMatchingModes = matchingVariants.slice(1).filter(v => v.allSelectedMatched || v.isReady);
-        return {
-            ...best,
-            extraMatchingCount: extraMatchingModes.length
-        };
-    }
-
-    function countRecipesMatchingTokens(tokens) {
-        if (!tokens || tokens.length === 0) return 0;
-        let cnt = 0;
-        for (const r of allRecipes) {
-            const ev = evaluateRecipeForFinder(r, tokens);
-            if (ev && ev.allSelectedMatched) cnt++;
-        }
-        return cnt;
     }
     let currentSortMode = loadSavedSortMode(); // 'recent_viewed' | 'newly_added' | 'most_viewed'
     let activeRecipeId = null;
@@ -5527,7 +5560,7 @@
                     <div class="timer-card finished">
                         <div class="timer-card-main">
                             <div class="timer-info">
-                                <div class="timer-label">🔔 조리 시간 완료! · ${t.label}</div>
+                                <div class="timer-label">🔔 바 타이머 완료! · ${t.label}</div>
                                 <div class="timer-digits">00:00 완료!</div>
                             </div>
                             <div class="timer-controls">
@@ -5593,7 +5626,7 @@
         } else {
             await requestWakeLockAutomatically();
             if (wakeLockSentinel) {
-                showToast('🔆 조리 중 화면이 꺼지지 않도록 유지합니다!');
+                showToast('🔆 제조 중 화면이 꺼지지 않도록 유지합니다!');
             }
         }
     }
@@ -5665,6 +5698,10 @@
 
     function sortRecipeList(list, sortMode = currentSortMode, recentViews = getRecentViewsMap(), viewCounts = getViewCountsMap()) {
         const copy = [...list];
+        if (sortMode === 'name_asc') {
+            copy.sort((a, b) => (a.title || '').localeCompare(b.title || '', 'ko'));
+            return copy;
+        }
         if (sortMode === 'newly_added') {
             copy.sort((a, b) => (b.addedAtMs || 0) - (a.addedAtMs || 0));
             return copy;
@@ -5681,7 +5718,7 @@
             });
             return copy;
         }
-        // Default: 'recent_viewed' (30초 이상 본 요리 최상단, 미조회 요리는 새로 추가된 순)
+        // Default: 'recent_viewed' (30초 이상 본 칵테일 최상단, 미조회는 새로 추가된 순)
         copy.sort((a, b) => {
             const ta = recentViews[a.id] || 0;
             const tb = recentViews[b.id] || 0;
@@ -6107,7 +6144,7 @@
             return (m && m[1]) ? m[1].replace(/\*\*/g, '').trim() : defaultValue;
         }
 
-        const servings = extractMeta(/(?:조리\s*분량|분량)[^*:\n]*[:*]+\s*([^\n*]+)/i, '1인분');
+        const servings = extractMeta(/(?:조리\s*분량|분량)[^*:\n]*[:*]+\s*([^\n*]+)/i, '1잔');
         const baseServings = parseBaseServings(servings);
         const time = extractMeta(/(?:조리\s*시간|소요\s*시간)[^*:\n]*[:*]+\s*([^\n*]+)/i, '15분');
         const difficulty = extractMeta(/난이도[^*:\n]*[:*]+\s*([^\n*]+)/i, '쉬움');
@@ -6688,10 +6725,6 @@
     // 5. HOME DASHBOARD, SETTINGS, FILTERING & INTERACTIVE MODAL
     // =========================================================================
 
-    function hasMealPrepMode(recipe) {
-        return Array.isArray(recipe.modes) && recipe.modes.some(m => /무알코올|무알콜|버진|사이다|논알콜|목테일|퍼지|진저/.test(m.title));
-    }
-
     function isGochujangIngredient(name) {
         return /위스키|버번|스카치|럼|보드카|피치트리|아마레또|디사론노|코인트로|트리플섹|깔루아|깔바도스|브랜디|코냑|리큐르|드라이\s*진|(?:^|[\s·,(])진(?:$|[\s·,)])|데킬라|베네딕틴|캄파리|베르무트|카시스|스파클링\s*와인|샴페인|아이리시\s*크림/.test(name || '') && !/진저/.test(name || '');
     }
@@ -6705,7 +6738,7 @@
     }
 
     function navigateToTab(tabName, options = {}) {
-        const validTabs = ['home', 'finder', 'mybar', 'recipes', 'settings'];
+        const validTabs = ['home', 'mybar', 'finder', 'recipes', 'settings'];
         const target = validTabs.includes(tabName) ? tabName : 'home';
         const pushHistory = options.pushHistory !== false;
         const prevTab = currentTab;
@@ -6720,7 +6753,10 @@
 
         if (target === 'home') {
             renderHomeDashboard();
+        } else if (target === 'mybar') {
+            renderMyBarMatchers();
         } else if (target === 'finder') {
+            saveFinderSelectedKeys();
             renderFinderView();
             if (options.focusSearch) {
                 setTimeout(() => {
@@ -6728,8 +6764,6 @@
                     if (inp) inp.focus();
                 }, 80);
             }
-        } else if (target === 'mybar') {
-            renderMyBarMatchers();
         } else if (target === 'settings') {
             renderSettingsView();
         } else if (target === 'recipes') {
@@ -6747,7 +6781,7 @@
     }
 
     function setSortMode(mode) {
-        if (mode !== 'recent_viewed' && mode !== 'newly_added' && mode !== 'most_viewed') return;
+        if (!['recent_viewed', 'newly_added', 'most_viewed', 'name_asc'].includes(mode)) return;
         currentSortMode = mode;
         try {
             localStorage.setItem(SORT_MODE_KEY, mode);
@@ -6757,19 +6791,18 @@
         renderHomeDashboard();
     }
 
-    function openRecipesMenu({ category = 'all', glassType = 'all', mealPrepOnly = false, sortMode = null, focusMyBar = false } = {}) {
+    function openRecipesMenu({ category = 'all', glassType = 'all', sortMode = null, focusMyBar = false } = {}) {
         if (focusMyBar) {
             navigateToTab('mybar');
             setTimeout(() => {
-                const inp = document.getElementById('mybar-input-mybar');
+                const inp = document.getElementById('homebar-search-input');
                 if (inp) inp.focus();
             }, 80);
             return;
         }
         currentCategory = category;
         currentGlassType = glassType;
-        mealPrepOnlyFilter = !!mealPrepOnly;
-        if (sortMode && (sortMode === 'recent_viewed' || sortMode === 'newly_added' || sortMode === 'most_viewed')) {
+        if (sortMode && ['recent_viewed', 'newly_added', 'most_viewed', 'name_asc'].includes(sortMode)) {
             currentSortMode = sortMode;
             try { localStorage.setItem(SORT_MODE_KEY, sortMode); } catch (_) {}
         }
@@ -6781,9 +6814,7 @@
     function updateRecipesViewHeading() {
         const titleEl = document.getElementById('recipes-view-title');
         if (!titleEl) return;
-        if (mealPrepOnlyFilter) {
-            titleEl.textContent = '🍃 논알콜 · 이지 믹스 모드';
-        } else if (currentCategory !== 'all' && currentGlassType !== 'all') {
+        if (currentCategory !== 'all' && currentGlassType !== 'all') {
             titleEl.textContent = `🍸 ${currentCategory} · ${currentGlassType}`;
         } else if (currentGlassType !== 'all') {
             titleEl.textContent = `${getGlassIcon(currentGlassType)} ${currentGlassType} 칵테일`;
@@ -6794,121 +6825,88 @@
         }
     }
 
-    function toggleMyBarItem(keyOrToken) {
-        const t = (keyOrToken || '').trim();
-        if (!t) return;
-        const idx = myBarItems.indexOf(t);
-        if (idx >= 0) {
-            myBarItems.splice(idx, 1);
-        } else {
-            myBarItems.push(t);
-        }
-        if (myBarItems.length === 0) {
-            onlyMakeableFilter = false;
-        }
-        saveMyBarItems();
+    // =========================================================================
+    // TAB 2: 홈바 관리 (HOMEBAR_INGREDIENTS TABLE MANAGEMENT ONLY)
+    // =========================================================================
+    function syncAllHomebarViews() {
+        saveFinderSelectedKeys(); // Prune unregistered ingredients from Finder
         renderMyBarMatchers();
         renderHomeDashboard();
-        applyFilter();
+        if (currentTab === 'finder') renderFinderView();
+        if (currentTab === 'recipes') applyFilter();
+        if (currentTab === 'settings') renderSettingsView();
     }
 
-    function addMyBarTextFromInput(inputId) {
-        const inp = document.getElementById(inputId);
-        if (!inp) return;
-        const raw = inp.value.trim();
-        if (!raw) return;
-        const parts = raw.split(/[,/·]+|\s+/).map(x => x.trim()).filter(Boolean);
-        let addedAny = false;
-        for (const p of parts) {
-            const foundCat = MY_BAR_CATALOG.find(c =>
-                c.label.toLowerCase().includes(p.toLowerCase()) || c.regex.test(p)
-            );
-            const targetKey = foundCat ? foundCat.key : p;
-            if (!myBarItems.includes(targetKey)) {
-                myBarItems.push(targetKey);
-                addedAny = true;
-            }
+    function toggleMyBarItem(ingredientId) {
+        const id = (ingredientId || '').trim();
+        if (!id || !CocktailDB.getIngredient(id)) return;
+        CocktailDB.toggleHomebar(id);
+        syncAllHomebarViews();
+    }
+
+    function setHomebarSearchQuery(val) {
+        homebarSearchQuery = (val || '').trim();
+        renderMyBarMatchers();
+    }
+
+    function addHomebarFromSearch() {
+        const q = (homebarSearchQuery || '').trim().toLowerCase();
+        if (!q) return;
+        const matched = CocktailDB.masterIngredients.filter(ing =>
+            ing.name.toLowerCase().includes(q) ||
+            ing.short_name.toLowerCase().includes(q) ||
+            (ing.aliases || []).some(a => a.toLowerCase().includes(q))
+        );
+        if (matched.length === 0) {
+            showToast(`'${homebarSearchQuery}'에 해당하는 관리대상 재료가 없어요.`);
+            return;
         }
-        inp.value = '';
-        if (addedAny) {
-            saveMyBarItems();
-            renderMyBarMatchers();
-            renderHomeDashboard();
-            applyFilter();
-            showToast('🧊 보유 재료가 추가되었습니다!');
-        }
+        const added = CocktailDB.addHomebarIds([matched[0].id]);
+        homebarSearchQuery = '';
+        syncAllHomebarViews();
+        showToast(added > 0
+            ? `🧊 '${matched[0].name}' 재료를 홈바에 등록했습니다!`
+            : `✅ '${matched[0].name}' 재료는 이미 홈바에 등록되어 있어요.`);
     }
 
     function clearMyBarItems() {
-        myBarItems = [];
-        onlyMakeableFilter = false;
-        saveMyBarItems();
-        renderMyBarMatchers();
-        renderHomeDashboard();
-        applyFilter();
-        showToast('🧊 선택한 보유 재료가 초기화되었습니다.');
-    }
-
-    function toggleOnlyMakeableFilter() {
-        if (myBarItems.length === 0) {
-            showToast('먼저 내 홈바 탭에서 보유 재료를 1개 이상 선택해 주세요!');
-            return;
-        }
-        onlyMakeableFilter = !onlyMakeableFilter;
-        renderMyBarMatchers();
-        applyFilter();
-        if (currentTab === 'mybar' && onlyMakeableFilter) {
-            openRecipesMenu({ category: 'all', glassType: 'all' });
-        }
+        CocktailDB.clearHomebar();
+        syncAllHomebarViews();
+        showToast('🧊 홈바 등록 재료를 모두 비웠습니다.');
     }
 
     function applyUserCurrentBarPreset() {
-        myBarItems = [...USER_CURRENT_BAR_PRESET];
-        saveMyBarItems();
-        renderMyBarMatchers();
-        renderHomeDashboard();
-        applyFilter();
-        showToast(`🍸 내 홈바 기본 재료 ${USER_CURRENT_BAR_PRESET.length}종이 일괄 선택되었습니다!`);
+        CocktailDB.setHomebarIds(CocktailDB.defaultHomebarIds);
+        syncAllHomebarViews();
+        showToast(`🏠 기본 홈바 재료 ${CocktailDB.defaultHomebarIds.length}종을 등록했습니다!`);
     }
 
     function addCommonPantryPreset() {
-        let added = 0;
-        for (const k of COMMON_PANTRY_PRESET) {
-            if (!myBarItems.includes(k)) {
-                myBarItems.push(k);
-                added++;
-            }
-        }
-        saveMyBarItems();
-        renderMyBarMatchers();
-        renderHomeDashboard();
-        applyFilter();
+        const added = CocktailDB.addHomebarIds(CocktailDB.commonPantryIds);
+        syncAllHomebarViews();
         if (added > 0) {
-            showToast(`🛒 마트·집 보편 재료 ${added}종을 추가했습니다! (총 ${myBarItems.length}종)`);
+            showToast(`🛒 마트·집 보편 재료 ${added}종을 홈바에 추가했습니다! (총 ${CocktailDB.getHomebarCount()}종)`);
         } else {
-            showToast(`✅ 마트·집 보편 재료 ${COMMON_PANTRY_PRESET.length}종이 이미 모두 선택되어 있어요!`);
+            showToast(`✅ 마트·집 보편 재료 ${CocktailDB.commonPantryIds.length}종이 이미 모두 등록되어 있어요!`);
         }
     }
 
-    let myBarTableSortKey = 'status'; // 'status' | 'title' | 'glass' | 'category'
-    let myBarTableSortDir = 'asc';    // 'asc' | 'desc'
-
-    function setMyBarTableSort(key) {
-        if (myBarTableSortKey === key) {
-            myBarTableSortDir = myBarTableSortDir === 'asc' ? 'desc' : 'asc';
-        } else {
-            myBarTableSortKey = key;
-            myBarTableSortDir = 'asc';
+    function exportCocktailDbSnapshot() {
+        try {
+            const json = CocktailDB.exportSnapshotJson();
+            const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `cocktail-db-snapshot-${new Date().toISOString().slice(0, 10)}.json`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast('💾 CocktailDB 테이블 스냅샷(JSON)을 저장했습니다!');
+        } catch (_) {
+            showToast('⚠️ 스냅샷 내보내기에 실패했습니다.');
         }
-        renderMyBarMatchers();
-    }
-
-    function setMyBarDisplayMode(mode) {
-        myBarDisplayMode = mode === 'cards' ? 'cards' : 'table';
-        document.querySelectorAll('#mybar-view-toggle .mybar-view-btn[data-mode]').forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-mode') === myBarDisplayMode);
-        });
-        renderMyBarMatchers();
     }
 
     function shortGlassLabel(glassType) {
@@ -6921,273 +6919,159 @@
         return category.replace(/\s*베이스$/g, '').replace(/\/.*$/, '').trim();
     }
 
-    function buildMyBarMatcherHtml(mountContext) {
-        const inputId = `mybar-input-${mountContext}`;
-        const groups = ['기주/리큐르', '탄산/믹서', '주스/유제품·티', '과일/주방 부재료'];
-        const customTokens = myBarItems.filter(k => !MY_BAR_CATALOG.some(c => c.key === k));
+    function buildMyBarMatcherHtml() {
+        const registeredRows = CocktailDB.getHomebarRows();
+        const totalMaster = CocktailDB.masterIngredients.length;
+        const q = (homebarSearchQuery || '').toLowerCase();
 
-        const readyRecipes = [];
-        const almostRecipes = [];
-        if (myBarItems.length > 0) {
-            for (const r of allRecipes) {
-                const ev = evaluateRecipeAgainstMyBar(r);
-                if (!ev) continue;
-                if (ev.isReady) readyRecipes.push({ recipe: r, ev, statusRank: 0 });
-                else if (ev.isAlmost) almostRecipes.push({ recipe: r, ev, statusRank: 1 });
-            }
-        }
+        const registeredPillsHtml = registeredRows.length > 0
+            ? registeredRows.map(row => {
+                const ing = row.ingredient;
+                return `
+                    <button type="button" class="mybar-ing-chip active" onclick="toggleMyBarItem('${ing.id}')" title="눌러서 홈바에서 제거">
+                        <span>${ing.icon} ${ing.short_name}</span>
+                        <span style="opacity:0.78; margin-left:0.15rem;">✕</span>
+                    </button>
+                `;
+            }).join('')
+            : `<div style="font-size:0.82rem; color:#64748B; padding:0.45rem 0.2rem;">아직 등록된 재료가 없습니다. 아래 관리대상 재료에서 집에 있는 재료를 선택해 추가하세요.</div>`;
 
-        let summaryHtml = '';
-        if (myBarItems.length > 0) {
-            const combinedRows = [...readyRecipes, ...almostRecipes];
-            const dirMul = myBarTableSortDir === 'asc' ? 1 : -1;
-            combinedRows.sort((a, b) => {
-                if (myBarTableSortKey === 'title') {
-                    return a.recipe.title.localeCompare(b.recipe.title, 'ko') * dirMul;
-                }
-                if (myBarTableSortKey === 'glass') {
-                    const cmp = (a.recipe.glassType || '').localeCompare(b.recipe.glassType || '', 'ko');
-                    return (cmp !== 0 ? cmp : a.statusRank - b.statusRank) * dirMul;
-                }
-                if (myBarTableSortKey === 'category') {
-                    const cmp = (a.recipe.category || '').localeCompare(b.recipe.category || '', 'ko');
-                    return (cmp !== 0 ? cmp : a.statusRank - b.statusRank) * dirMul;
-                }
-                if (a.statusRank !== b.statusRank) return (a.statusRank - b.statusRank) * dirMul;
-                const catCmp = (a.recipe.category || '').localeCompare(b.recipe.category || '', 'ko');
-                if (catCmp !== 0) return catCmp;
-                return a.recipe.title.localeCompare(b.recipe.title, 'ko');
+        const categoryBlocksHtml = CocktailDB.ingredientCategories.map(cat => {
+            const items = CocktailDB.masterIngredients.filter(ing => {
+                if (ing.category_code !== cat.code) return false;
+                if (!q) return true;
+                return ing.name.toLowerCase().includes(q) ||
+                    ing.short_name.toLowerCase().includes(q) ||
+                    cat.label.toLowerCase().includes(q) ||
+                    (ing.aliases || []).some(a => a.toLowerCase().includes(q));
             });
-
-            const sortArrow = (k) => {
-                if (myBarTableSortKey !== k) return '<span class="sort-arrow" style="opacity:0.35;">⇅</span>';
-                return `<span class="sort-arrow">${myBarTableSortDir === 'asc' ? '▲' : '▼'}</span>`;
-            };
-
-            const resultsBodyHtml = myBarDisplayMode === 'cards'
-                ? `<div class="finder-results-grid" style="margin-top:0.4rem;">
-                    ${combinedRows.map(({ recipe, ev }) => {
-                        const safeId = recipe.id.replace(/'/g, "\\'");
-                        const safeMode = (ev.modeId || 'base').replace(/'/g, "\\'");
-                        const thumbHtml = recipe.heroImage
-                            ? `<img src="${recipe.heroImage}" alt="${recipe.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleRecipeImgError(this, '${recipe.icon}')">`
-                            : `${recipe.icon}`;
-                        const cleanMode = (ev.modeLabel && ev.modeLabel !== '기본 레시피')
-                            ? ev.modeLabel.replace(/^[^\w가-힣]+/, '').trim()
-                            : '';
-                        return `
-                            <div class="finder-result-card ${ev.isReady ? 'ready' : ''}" onclick="openRecipe('${safeId}', true, '${safeMode}')">
-                                <div class="finder-result-top">
-                                    <div class="finder-result-thumb">${thumbHtml}</div>
-                                    <div class="finder-result-meta">
-                                        <div class="finder-result-badges">
-                                            ${ev.isReady
-                                                ? `<span class="finder-badge ready">✅ 바로 제조 가능</span>`
-                                                : `<span class="finder-badge match">🤏 재료 1개 부족</span>`}
-                                            ${cleanMode ? `<span class="finder-badge mode">🎛️ ${cleanMode}</span>` : ''}
-                                        </div>
-                                        <div class="finder-result-title">${recipe.title}</div>
-                                        <div class="finder-result-sub">${getGlassIcon(recipe.glassType)} ${shortGlassLabel(recipe.glassType)} · ${shortBaseLabel(recipe.category)} · ${recipe.time}</div>
-                                    </div>
-                                </div>
-                                <div class="finder-result-ings">
-                                    <div class="finder-ing-row">
-                                        ${ev.matchedNames.map(n => `<span class="finder-ing-tag matched">✓ ${n}</span>`).join('')}
-                                        ${ev.missingNames.map(n => `<span class="finder-ing-tag missing">+ 필요: ${n}</span>`).join('')}
-                                    </div>
-                                </div>
-                            </div>
-                        `;
-                    }).join('')}
-                </div>`
-                : `<div class="mybar-table-wrap">
-                    <table class="mybar-result-table">
-                        <thead>
-                            <tr>
-                                <th onclick="setMyBarTableSort('status')">상태${sortArrow('status')}</th>
-                                <th onclick="setMyBarTableSort('title')">칵테일${sortArrow('title')}</th>
-                                <th onclick="setMyBarTableSort('glass')">글라스${sortArrow('glass')}</th>
-                                <th onclick="setMyBarTableSort('category')">베이스${sortArrow('category')}</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${combinedRows.map(({ recipe, ev }) => {
-                                const safeId = recipe.id.replace(/'/g, "\\'");
-                                const safeMode = (ev.modeId || 'base').replace(/'/g, "\\'");
-                                const badgeHtml = ev.isReady
-                                    ? '<span class="mybar-status-badge ready">✅ 가능</span>'
-                                    : '<span class="mybar-status-badge almost">🤏 1개 부족</span>';
-                                const cleanMode = (ev.modeLabel && ev.modeLabel !== '기본 레시피')
-                                    ? ev.modeLabel.replace(/^[^\w가-힣]+/, '').trim()
-                                    : '';
-                                const subNoteHtml = ev.isReady
-                                    ? (cleanMode ? `<div class="mybar-cocktail-sub">🎛️ ${cleanMode}</div>` : '')
-                                    : `<div class="mybar-cocktail-sub missing">+ ${ev.missingNames.join(', ')} 필요</div>`;
-                                const glassTxt = `${getGlassIcon(recipe.glassType)} ${shortGlassLabel(recipe.glassType)}`;
-                                const baseTxt = shortBaseLabel(recipe.category);
-
-                                return `
-                                    <tr onclick="openRecipe('${safeId}', true, '${safeMode}')">
-                                        <td>${badgeHtml}</td>
-                                        <td class="mybar-cocktail-cell">
-                                            <div class="mybar-cocktail-name">${recipe.icon} ${recipe.title}</div>
-                                            ${subNoteHtml}
-                                        </td>
-                                        <td class="mybar-col-compact">${glassTxt}</td>
-                                        <td class="mybar-col-compact">${baseTxt}</td>
-                                    </tr>
-                                `;
-                            }).join('')}
-                        </tbody>
-                    </table>
-                </div>`;
-
-            summaryHtml = `
-                <div class="mybar-summary-bar visible">
-                    <div class="mybar-summary-head">
-                        <div class="mybar-summary-counts">
-                            <span class="mybar-count-pill ready">✅ 지금 바로 제조 가능 ${readyRecipes.length}종</span>
-                            ${almostRecipes.length > 0 ? `<span class="mybar-count-pill almost">🤏 재료 1개 부족 ${almostRecipes.length}종</span>` : ''}
-                        </div>
-                        <span class="mybar-summary-hint">${myBarDisplayMode === 'table' ? '항목 터치 시 레시피 열기 · 열 제목 터치 시 정렬' : '카드 터치 시 해당 모드로 바로 열기'}</span>
+            if (items.length === 0) return '';
+            const regInCat = items.filter(ing => CocktailDB.hasHomebar(ing.id)).length;
+            return `
+                <div class="mybar-chip-group-row" style="flex-direction:column; align-items:flex-start; gap:0.45rem; padding:0.55rem 0; border-bottom:1px solid #F1F5F9;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
+                        <span class="mybar-group-label" style="min-width:auto; font-size:0.8rem; color:#0F172A;">${cat.icon} ${cat.label}</span>
+                        <span style="font-size:0.74rem; font-weight:700; color:${regInCat > 0 ? '#059669' : '#94A3B8'};">${regInCat} / ${items.length} 등록</span>
                     </div>
-                    ${combinedRows.length > 0 ? resultsBodyHtml : `
-                        <div style="color:#64748B; font-size:0.82rem; padding:0.4rem 0.2rem;">
-                            아직 모든 필수 재료가 모인 칵테일이 없습니다. 위에서 보유 재료를 더 선택해 보세요!
-                        </div>
-                    `}
+                    <div style="display:flex; flex-wrap:wrap; gap:0.42rem;">
+                        ${items.map(ing => {
+                            const active = CocktailDB.hasHomebar(ing.id);
+                            return `
+                                <button type="button" class="mybar-ing-chip ${active ? 'active' : ''}" onclick="toggleMyBarItem('${ing.id}')">
+                                    <span>${active ? '✓' : '+'}</span> ${ing.icon} ${ing.name}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
                 </div>
             `;
-        }
+        }).filter(Boolean).join('');
 
         return `
-            <div class="mybar-matcher-card">
+            <div class="mybar-matcher-card" style="margin-bottom:0.9rem;">
                 <div class="mybar-header-row">
                     <div class="mybar-title">
-                        <span>🧊 내 홈바 재료 선택 / 입력</span>
-                        <span style="font-size:0.76rem; font-weight:700; color:#059669;">(${myBarItems.length}개 선택됨)</span>
+                        <span>📦 현재 홈바 등록 재료</span>
+                        <span style="font-size:0.78rem; font-weight:800; color:#059669;">(${registeredRows.length} / ${totalMaster}종)</span>
                     </div>
                     <div class="mybar-actions">
-                        <button class="mybar-filter-btn" onclick="addCommonPantryPreset()" title="사과·자몽·파인애플·토마토 주스, 우유, 커피, 홍차, 꿀, 계란, 소금 등 마트·집 상비 재료 일괄 추가">
+                        <button type="button" class="mybar-filter-btn" onclick="addCommonPantryPreset()">
                             🛒 마트·집 보편 재료 추가
                         </button>
-                        <button class="mybar-filter-btn" onclick="applyUserCurrentBarPreset()" title="내 홈바 기본 보유 재료 원터치 복원">
-                            🏠 내 홈바 기본 (${USER_CURRENT_BAR_PRESET.length}종)
+                        <button type="button" class="mybar-filter-btn" onclick="applyUserCurrentBarPreset()">
+                            🏠 기본 홈바 (${CocktailDB.defaultHomebarIds.length}종)
                         </button>
-                        ${myBarItems.length > 0 ? `
-                            <button class="mybar-filter-btn ${onlyMakeableFilter ? 'active' : ''}" onclick="toggleOnlyMakeableFilter()">
-                                ${onlyMakeableFilter ? '✓ 메뉴 탭 필터 ON' : '📖 메뉴 탭에서 보기'}
-                            </button>
-                            <button class="mybar-clear-btn" onclick="clearMyBarItems()">↺ 전체 해제</button>
+                        ${registeredRows.length > 0 ? `
+                            <button type="button" class="mybar-clear-btn" onclick="clearMyBarItems()">↺ 전체 비우기</button>
                         ` : ''}
                     </div>
                 </div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.42rem; margin-top:0.55rem;">
+                    ${registeredPillsHtml}
+                </div>
+                ${registeredRows.length > 0 ? `
+                    <div style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #CBD5E1; display:flex; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap;">
+                        <span style="font-size:0.78rem; color:#475569; font-weight:600;">등록한 재료만으로 만들 수 있는 칵테일은 <strong>칵테일 찾기</strong> 탭에서 확인하세요.</span>
+                        <button type="button" class="mybar-add-btn" onclick="navigateToTab('finder')">🔍 칵테일 찾기로 이동 →</button>
+                    </div>
+                ` : ''}
+            </div>
+
+            <div class="mybar-matcher-card">
+                <div class="mybar-header-row" style="margin-bottom:0.55rem;">
+                    <div class="mybar-title">
+                        <span>🗂️ 관리대상 재료 목록에서 추가</span>
+                        <span style="font-size:0.74rem; font-weight:700; color:#64748B;">DB 테이블 · ${totalMaster}종</span>
+                    </div>
+                </div>
                 <div class="mybar-input-row">
-                    <input type="text" id="${inputId}" class="mybar-text-input" placeholder="가지고 있는 술·음료·과일 입력 (예: 위스키, 사과주스, 자몽주스, 우유, 꿀, 레몬...)" onkeydown="if(event.key==='Enter') addMyBarTextFromInput('${inputId}')">
-                    <button class="mybar-add-btn" onclick="addMyBarTextFromInput('${inputId}')">+ 재료 추가</button>
+                    <input
+                        type="text"
+                        id="homebar-search-input"
+                        class="mybar-text-input"
+                        value="${homebarSearchQuery.replace(/"/g, '&quot;')}"
+                        placeholder="관리대상 재료 검색 (예: 위스키, 사과 주스, 자몽, 우유, 꿀, 레몬...)"
+                        oninput="setHomebarSearchQuery(this.value)"
+                        onkeydown="if(event.key==='Enter'){ event.preventDefault(); addHomebarFromSearch(); }"
+                    >
+                    ${homebarSearchQuery ? `<button type="button" class="mybar-clear-btn" onclick="setHomebarSearchQuery('')">✕</button>` : ''}
+                    <button type="button" class="mybar-add-btn" onclick="addHomebarFromSearch()">+ 등록</button>
                 </div>
                 <div class="mybar-chip-groups">
-                    ${groups.map(grp => `
-                        <div class="mybar-chip-group-row">
-                            <span class="mybar-group-label">${grp}</span>
-                            ${MY_BAR_CATALOG.filter(c => c.group === grp).map(c => {
-                                const active = myBarItems.includes(c.key);
-                                return `
-                                    <button class="mybar-ing-chip ${active ? 'active' : ''}" onclick="toggleMyBarItem('${c.key}')">
-                                        <span>${active ? '✓' : '+'}</span> ${c.label}
-                                    </button>
-                                `;
-                            }).join('')}
-                        </div>
-                    `).join('')}
-                    ${customTokens.length > 0 ? `
-                        <div class="mybar-chip-group-row">
-                            <span class="mybar-group-label">직접 입력</span>
-                            ${customTokens.map(tok => `
-                                <button class="mybar-ing-chip active" onclick="toggleMyBarItem('${tok.replace(/'/g, "\\'")}')">
-                                    <span>✓</span> ${tok} ✕
-                                </button>
-                            `).join('')}
-                        </div>
-                    ` : ''}
+                    ${categoryBlocksHtml || `<div style="font-size:0.82rem; color:#64748B; padding:0.8rem 0.2rem;">검색어와 일치하는 관리대상 재료가 없습니다.</div>`}
                 </div>
-                ${summaryHtml}
-            </div>
-        `;
-    }
-
-    function renderRecipesMyBarStrip() {
-        const stripEl = document.getElementById('recipes-mybar-strip');
-        if (!stripEl) return;
-        let readyCnt = 0;
-        let almostCnt = 0;
-        if (myBarItems.length > 0) {
-            for (const r of allRecipes) {
-                const ev = evaluateRecipeAgainstMyBar(r);
-                if (!ev) continue;
-                if (ev.isReady) readyCnt++;
-                else if (ev.isAlmost) almostCnt++;
-            }
-        }
-        stripEl.innerHTML = `
-            <div class="recipes-mybar-strip-info">
-                <span>🧊 내 홈바 ${myBarItems.length}종</span>
-                ${myBarItems.length > 0
-                    ? `<span style="color:#6EE7B7;">✅ 가능 ${readyCnt}종</span>${almostCnt > 0 ? `<span style="color:#FDE68A;">· 1개 부족 ${almostCnt}종</span>` : ''}`
-                    : `<span style="color:#CBD5E1;">재료를 선택하면 제조 가능 여부가 표시돼요</span>`}
-            </div>
-            <div class="recipes-mybar-strip-actions">
-                ${myBarItems.length > 0 ? `
-                    <button class="strip-btn ${onlyMakeableFilter ? 'active' : ''}" onclick="toggleOnlyMakeableFilter()">
-                        ${onlyMakeableFilter ? '✓ 제조 가능만 보기 ON' : '🍸 제조 가능만 보기'}
-                    </button>
-                ` : ''}
-                <button class="strip-btn" onclick="navigateToTab('mybar')">🧊 재료 선택</button>
-                <button class="strip-btn amber" onclick="navigateToTab('finder', { focusSearch: true })">🔍 재료 검색</button>
             </div>
         `;
     }
 
     function renderMyBarMatchers() {
         const mybarTabMount = document.getElementById('mybar-tab-mount');
-        if (mybarTabMount) mybarTabMount.innerHTML = buildMyBarMatcherHtml('mybar');
-        renderRecipesMyBarStrip();
+        if (!mybarTabMount) return;
+        const activeEl = document.activeElement;
+        const preserveFocus = activeEl && activeEl.id === 'homebar-search-input';
+        const selPos = preserveFocus ? activeEl.selectionStart : null;
+        mybarTabMount.innerHTML = buildMyBarMatcherHtml();
+        if (preserveFocus) {
+            const inp = document.getElementById('homebar-search-input');
+            if (inp) {
+                inp.focus();
+                if (typeof selPos === 'number') inp.setSelectionRange(selPos, selPos);
+            }
+        }
     }
 
     // =========================================================================
-    // NEW TAB: ONE-BY-ONE INGREDIENT FINDER CONTROLLER
+    // TAB 3: 칵테일 찾기 (STRICTLY SCOPED TO REGISTERED homebar_ingredients ONLY!)
     // =========================================================================
     function getFinderAutocompleteMatches(queryRaw) {
         const q = (queryRaw || '').trim().toLowerCase();
+        const registered = CocktailDB.getHomebarRows().map(r => r.ingredient);
         const scored = [];
-        for (const item of FINDER_CATALOG) {
-            if (finderSelectedKeys.includes(item.key)) continue;
-            const haystacks = [item.name.toLowerCase(), item.group.toLowerCase(), ...(item.aliases || []).map(a => a.toLowerCase())];
+        for (const ing of registered) {
+            if (finderSelectedKeys.includes(ing.id)) continue;
+            const haystacks = [
+                ing.name.toLowerCase(),
+                ing.short_name.toLowerCase(),
+                ing.category_label.toLowerCase(),
+                ...(ing.aliases || []).map(a => a.toLowerCase())
+            ];
             let matchScore = 0;
             if (!q) {
                 matchScore = 1;
-            } else if (item.name.toLowerCase().startsWith(q) || (item.aliases || []).some(a => a.toLowerCase() === q)) {
+            } else if (ing.short_name.toLowerCase().startsWith(q) || ing.name.toLowerCase().startsWith(q) || (ing.aliases || []).some(a => a.toLowerCase() === q)) {
                 matchScore = 4;
-            } else if ((item.aliases || []).some(a => a.toLowerCase().startsWith(q))) {
+            } else if ((ing.aliases || []).some(a => a.toLowerCase().startsWith(q))) {
                 matchScore = 3;
             } else if (haystacks.some(h => h.includes(q))) {
                 matchScore = 2;
             }
             if (matchScore === 0) continue;
 
-            const totalWithThis = countRecipesMatchingTokens([item.key]);
-            if (totalWithThis === 0 && !q) continue;
-            const pairedCount = finderSelectedKeys.length > 0
-                ? countRecipesMatchingTokens([...finderSelectedKeys, item.key])
-                : totalWithThis;
-            scored.push({ item, matchScore, totalWithThis, pairedCount });
+            const cnt = CocktailDB.countCocktailsUsingIngredient(ing.id, finderDrinkType);
+            scored.push({ ing, matchScore, cnt });
         }
 
-        scored.sort((a, b) => {
-            if (b.matchScore !== a.matchScore) return b.matchScore - a.matchScore;
-            if (finderSelectedKeys.length > 0 && b.pairedCount !== a.pairedCount) return b.pairedCount - a.pairedCount;
-            return b.totalWithThis - a.totalWithThis;
-        });
+        scored.sort((a, b) => b.matchScore - a.matchScore || b.cnt - a.cnt || a.ing.sort_order - b.ing.sort_order);
         return scored.slice(0, 12);
     }
 
@@ -7201,81 +7085,59 @@
         const inp = document.getElementById('finder-search-input');
         const dd = document.getElementById('finder-dropdown');
         if (!inp || !dd) return;
-        const raw = inp.value.trim();
-        const matches = getFinderAutocompleteMatches(raw);
 
-        if (matches.length === 0 && !raw) {
+        if (CocktailDB.getHomebarCount() === 0) {
             closeFinderDropdown();
             return;
         }
 
-        let html = matches.map((m, idx) => {
-            const countText = finderSelectedKeys.length > 0
-                ? (m.pairedCount > 0 ? `함께 ${m.pairedCount}종` : `단독 ${m.totalWithThis}종`)
-                : `${m.totalWithThis}종 칵테일`;
-            const countCls = (finderSelectedKeys.length > 0 && m.pairedCount > 0) ? 'finder-dd-count pairing' : 'finder-dd-count';
-            return `
-                <button
-                    type="button"
-                    class="finder-dropdown-item ${idx === finderHighlightIndex ? 'highlighted' : ''}"
-                    data-finder-key="${m.item.key}"
-                    onmousedown="event.preventDefault(); addFinderIngredient('${m.item.key}')"
-                >
-                    <div class="finder-dd-left">
-                        <span class="finder-dd-icon">${m.item.icon}</span>
-                        <div>
-                            <div class="finder-dd-name">${m.item.name}</div>
-                            <div class="finder-dd-group">${m.item.group}</div>
-                        </div>
-                    </div>
-                    <span class="${countCls}">${countText}</span>
-                </button>
-            `;
-        }).join('');
+        const raw = inp.value.trim();
+        const matches = getFinderAutocompleteMatches(raw);
 
-        if (raw && !matches.some(m => m.item.name.toLowerCase() === raw.toLowerCase())) {
-            const safeRaw = raw.replace(/'/g, "\\'").replace(/"/g, '&quot;');
-            html += `
-                <button
-                    type="button"
-                    class="finder-dropdown-item ${finderHighlightIndex === matches.length ? 'highlighted' : ''}"
-                    data-finder-custom="${safeRaw}"
-                    onmousedown="event.preventDefault(); addFinderIngredient('${safeRaw}')"
-                >
-                    <div class="finder-dd-left">
-                        <span class="finder-dd-icon">🔎</span>
-                        <div>
-                            <div class="finder-dd-name">"${raw}" 직접 검색 추가</div>
-                            <div class="finder-dd-group">레시피 재료명에서 직접 찾기</div>
-                        </div>
-                    </div>
-                    <span class="finder-dd-count">+ 추가</span>
-                </button>
+        if (matches.length === 0) {
+            if (!raw) {
+                closeFinderDropdown();
+                return;
+            }
+            dd.innerHTML = `
+                <div style="padding:0.75rem 0.9rem; font-size:0.8rem; color:#64748B;">
+                    홈바에 등록된 재료 중 <strong>"${raw}"</strong>이(가) 없습니다.
+                    <button type="button" style="margin-left:0.4rem; border:none; background:#0F172A; color:#FDE68A; padding:0.2rem 0.55rem; border-radius:999px; font-size:0.74rem; font-weight:700; cursor:pointer;" onmousedown="event.preventDefault(); closeFinderDropdown(); navigateToTab('mybar');">홈바 관리로 이동</button>
+                </div>
             `;
+            dd.classList.add('open');
+            return;
         }
 
-        dd.innerHTML = html;
+        dd.innerHTML = matches.map((m, idx) => `
+            <button
+                type="button"
+                class="finder-dropdown-item ${idx === finderHighlightIndex ? 'highlighted' : ''}"
+                data-finder-key="${m.ing.id}"
+                onmousedown="event.preventDefault(); addFinderIngredient('${m.ing.id}')"
+            >
+                <div class="finder-dd-left">
+                    <span class="finder-dd-icon">${m.ing.icon}</span>
+                    <div>
+                        <div class="finder-dd-name">${m.ing.name}</div>
+                        <div class="finder-dd-group">${m.ing.category_label} · 홈바 등록됨</div>
+                    </div>
+                </div>
+                <span class="finder-dd-count">${m.cnt}종</span>
+            </button>
+        `).join('');
         dd.classList.add('open');
     }
 
-    function addFinderIngredient(keyOrCustom, event) {
+    function addFinderIngredient(ingredientId, event) {
         if (event) event.stopPropagation();
-        const trimmed = (keyOrCustom || '').trim();
-        if (!trimmed) return;
-
-        // Normalize to catalog key if text matches a catalog entry
-        let target = trimmed;
-        if (!FINDER_CATALOG.some(c => c.key === target)) {
-            const matched = FINDER_CATALOG.find(c =>
-                c.name.toLowerCase() === trimmed.toLowerCase() ||
-                (c.aliases || []).some(a => a.toLowerCase() === trimmed.toLowerCase()) ||
-                c.regex.test(trimmed)
-            );
-            if (matched) target = matched.key;
+        const id = (ingredientId || '').trim();
+        if (!id || !CocktailDB.hasHomebar(id)) {
+            showToast('🧊 홈바 관리에 등록된 재료만 칵테일 찾기에서 선택할 수 있어요.');
+            return;
         }
-
-        if (!finderSelectedKeys.includes(target)) {
-            finderSelectedKeys.push(target);
+        if (!finderSelectedKeys.includes(id)) {
+            finderSelectedKeys.push(id);
             saveFinderSelectedKeys();
         }
         const inp = document.getElementById('finder-search-input');
@@ -7284,8 +7146,16 @@
         renderFinderView();
     }
 
-    function removeFinderIngredient(keyOrCustom) {
-        finderSelectedKeys = finderSelectedKeys.filter(k => k !== keyOrCustom);
+    function toggleFinderIngredient(ingredientId) {
+        if (finderSelectedKeys.includes(ingredientId)) {
+            removeFinderIngredient(ingredientId);
+        } else {
+            addFinderIngredient(ingredientId);
+        }
+    }
+
+    function removeFinderIngredient(ingredientId) {
+        finderSelectedKeys = finderSelectedKeys.filter(k => k !== ingredientId);
         saveFinderSelectedKeys();
         renderFinderView();
     }
@@ -7294,7 +7164,6 @@
         finderSelectedKeys = [];
         saveFinderSelectedKeys();
         renderFinderView();
-        showToast('🔍 검색 재료를 초기화했습니다.');
     }
 
     function setFinderMatchMode(mode) {
@@ -7302,19 +7171,24 @@
         renderFinderView();
     }
 
-    function copyFinderToMyBar() {
-        if (finderSelectedKeys.length === 0) return;
-        let added = 0;
-        for (const k of finderSelectedKeys) {
-            if (!myBarItems.includes(k)) {
-                myBarItems.push(k);
-                added++;
-            }
+    function setFinderDrinkType(type) {
+        finderDrinkType = ['alcoholic', 'mocktail', 'all'].includes(type) ? type : 'alcoholic';
+        renderFinderView();
+    }
+
+    function setFinderDisplayMode(mode) {
+        finderDisplayMode = mode === 'table' ? 'table' : 'cards';
+        renderFinderView();
+    }
+
+    function setFinderTableSort(key) {
+        if (finderTableSortKey === key) {
+            finderTableSortDir = finderTableSortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+            finderTableSortKey = key;
+            finderTableSortDir = 'asc';
         }
-        saveMyBarItems();
-        renderMyBarMatchers();
-        renderHomeDashboard();
-        showToast(added > 0 ? `🧊 ${added}개 재료를 내 홈바에 추가했습니다!` : '🧊 이미 내 홈바에 모두 등록된 재료입니다.');
+        renderFinderView();
     }
 
     function submitFinderInput() {
@@ -7328,43 +7202,12 @@
         }
         const matches = getFinderAutocompleteMatches(raw);
         if (finderHighlightIndex >= 0 && finderHighlightIndex < matches.length) {
-            addFinderIngredient(matches[finderHighlightIndex].item.key);
-        } else if (matches.length > 0 && matches[0].matchScore >= 3) {
-            addFinderIngredient(matches[0].item.key);
-        } else if (matches.length === 1) {
-            addFinderIngredient(matches[0].item.key);
+            addFinderIngredient(matches[finderHighlightIndex].ing.id);
+        } else if (matches.length > 0) {
+            addFinderIngredient(matches[0].ing.id);
         } else {
-            addFinderIngredient(raw);
+            showToast(`'${raw}'은(는) 홈바에 등록되지 않은 재료입니다. 홈바 관리에서 먼저 등록해 주세요.`);
         }
-    }
-
-    function getNextIngredientSuggestions() {
-        if (finderSelectedKeys.length === 0) return [];
-        const tally = new Map(); // key -> { key, totalMatches, completesCount }
-
-        for (const r of allRecipes) {
-            for (const variant of getRecipeVariantCandidates(r)) {
-                const ev = evaluateVariantForFinder(variant, finderSelectedKeys);
-                if (!ev.allSelectedMatched || ev.missingEssentialEntries.length === 0) continue;
-                const seenInVariant = new Set();
-                for (const missingIng of ev.missingEssentialEntries) {
-                    const mKey = mapIngredientNameToFinderKey(missingIng.name);
-                    if (!mKey || finderSelectedKeys.includes(mKey) || seenInVariant.has(mKey)) continue;
-                    seenInVariant.add(mKey);
-                    const rec = tally.get(mKey) || { key: mKey, totalMatches: 0, completesCount: 0 };
-                    rec.totalMatches += 1;
-                    if (ev.missingEssentialEntries.length === 1) rec.completesCount += 1;
-                    tally.set(mKey, rec);
-                }
-            }
-        }
-
-        return Array.from(tally.values())
-            .sort((a, b) => {
-                if (b.completesCount !== a.completesCount) return b.completesCount - a.completesCount;
-                return b.totalMatches - a.totalMatches;
-            })
-            .slice(0, 8);
     }
 
     function buildFinderResultCardHtml(recipe, ev) {
@@ -7376,31 +7219,21 @@
         const isVariation = ev.modeId && ev.modeId !== 'base';
 
         const statusBadge = ev.isReady
-            ? `<span class="finder-badge ready">✅ 지금 바로 제조 가능!</span>`
-            : `<span class="finder-badge match">🎯 ${ev.matchedCount}/${ev.totalSelected} 일치 · 추가 ${ev.missingEssentialEntries.length}개</span>`;
+            ? `<span class="finder-badge ready">✅ 바로 제조 가능</span>`
+            : `<span class="finder-badge match">🤏 재료 ${ev.missingCount}개 부족 (${ev.matchedCount}/${ev.total})</span>`;
 
         const shortModeLabel = (ev.modeLabel || '').split('(')[0].trim() || ev.modeLabel;
         const modeBadge = isVariation
-            ? `<span class="finder-badge mode">🎛️ ${shortModeLabel}</span>`
+            ? `<span class="finder-badge mode">${ev.isMocktail ? '🍃' : '🎛️'} ${shortModeLabel}</span>`
             : '';
 
-        const extraBadge = ev.extraMatchingCount > 0
-            ? `<span class="finder-badge" style="background:#F1F5F9; color:#334155;">+${ev.extraMatchingCount}종 모드</span>`
-            : '';
+        const matchedTagsHtml = ev.matchedNames.map(name =>
+            `<span class="finder-ing-tag matched">✓ ${name}</span>`
+        ).join('');
 
-        const matchedTagsHtml = ev.matchedIngEntries.map(ing => {
-            const label = normalizeShortIngLabel(ing.name);
-            const rawAmt = ing.rawAmount || ing.amount || '';
-            const fmt = rawAmt ? formatAmountByUnitPreference(rawAmt, appSettings.unitPreference) : null;
-            const shortAmt = fmt ? (fmt.primaryAmt || fmt.fullAmt || '') : '';
-            return `<span class="finder-ing-tag matched">✓ ${label}${shortAmt ? ` · ${shortAmt}` : ''}</span>`;
-        }).join('');
-
-        const missingTagsHtml = ev.missingEssentialEntries.map(ing => {
-            const label = normalizeShortIngLabel(ing.name);
-            const mappedKey = mapIngredientNameToFinderKey(ing.name).replace(/'/g, "\\'");
-            return `<button type="button" class="finder-ing-tag missing" onclick="addFinderIngredient('${mappedKey}', event)" title="눌러서 검색 재료에 추가">+ ${label}</button>`;
-        }).join('');
+        const missingTagsHtml = ev.missingNames.map(name =>
+            `<span class="finder-ing-tag missing" style="cursor:default;">+ 필요: ${name}</span>`
+        ).join('');
 
         return `
             <div class="finder-result-card ${ev.isReady ? 'ready' : ''}" onclick="openRecipe('${safeId}', true, '${safeMode}')">
@@ -7410,7 +7243,6 @@
                         <div class="finder-result-badges">
                             ${statusBadge}
                             ${modeBadge}
-                            ${extraBadge}
                         </div>
                         <div class="finder-result-title">${recipe.title}</div>
                         <div class="finder-result-sub">${getGlassIcon(recipe.glassType)} ${shortGlassLabel(recipe.glassType)} · ${shortBaseLabel(recipe.category)} · ${recipe.time}</div>
@@ -7426,185 +7258,208 @@
         `;
     }
 
+    function buildFinderTableHtml(rows) {
+        const dirMul = finderTableSortDir === 'asc' ? 1 : -1;
+        const sorted = [...rows].sort((a, b) => {
+            if (finderTableSortKey === 'title') return a.recipe.title.localeCompare(b.recipe.title, 'ko') * dirMul;
+            if (finderTableSortKey === 'glass') {
+                const cmp = (a.recipe.glassType || '').localeCompare(b.recipe.glassType || '', 'ko');
+                return (cmp !== 0 ? cmp : a.ev.missingCount - b.ev.missingCount) * dirMul;
+            }
+            if (finderTableSortKey === 'category') {
+                const cmp = (a.recipe.category || '').localeCompare(b.recipe.category || '', 'ko');
+                return (cmp !== 0 ? cmp : a.ev.missingCount - b.ev.missingCount) * dirMul;
+            }
+            if (a.ev.missingCount !== b.ev.missingCount) return (a.ev.missingCount - b.ev.missingCount) * dirMul;
+            return a.recipe.title.localeCompare(b.recipe.title, 'ko');
+        });
+
+        const sortArrow = (k) => {
+            if (finderTableSortKey !== k) return '<span class="sort-arrow" style="opacity:0.35;">⇅</span>';
+            return `<span class="sort-arrow">${finderTableSortDir === 'asc' ? '▲' : '▼'}</span>`;
+        };
+
+        return `
+            <div class="mybar-table-wrap">
+                <table class="mybar-result-table">
+                    <thead>
+                        <tr>
+                            <th onclick="setFinderTableSort('status')">상태${sortArrow('status')}</th>
+                            <th onclick="setFinderTableSort('title')">칵테일${sortArrow('title')}</th>
+                            <th onclick="setFinderTableSort('glass')">글라스${sortArrow('glass')}</th>
+                            <th onclick="setFinderTableSort('category')">베이스${sortArrow('category')}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${sorted.map(({ recipe, ev }) => {
+                            const safeId = recipe.id.replace(/'/g, "\\'");
+                            const safeMode = (ev.modeId || 'base').replace(/'/g, "\\'");
+                            const badgeHtml = ev.isReady
+                                ? '<span class="mybar-status-badge ready">✅ 가능</span>'
+                                : `<span class="mybar-status-badge almost">🤏 ${ev.missingCount}개 부족</span>`;
+                            const cleanMode = (ev.modeId && ev.modeId !== 'base')
+                                ? (ev.modeLabel || '').split('(')[0].trim()
+                                : '';
+                            const subNoteHtml = ev.isReady
+                                ? (cleanMode ? `<div class="mybar-cocktail-sub">${ev.isMocktail ? '🍃' : '🎛️'} ${cleanMode}</div>` : '')
+                                : `<div class="mybar-cocktail-sub missing">+ ${ev.missingNames.join(', ')} 필요</div>`;
+                            return `
+                                <tr onclick="openRecipe('${safeId}', true, '${safeMode}')">
+                                    <td>${badgeHtml}</td>
+                                    <td class="mybar-cocktail-cell">
+                                        <div class="mybar-cocktail-name">${recipe.icon} ${recipe.title}</div>
+                                        ${subNoteHtml}
+                                    </td>
+                                    <td class="mybar-col-compact">${getGlassIcon(recipe.glassType)} ${shortGlassLabel(recipe.glassType)}</td>
+                                    <td class="mybar-col-compact">${shortBaseLabel(recipe.category)}</td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+
     function renderFinderView() {
         const mount = document.getElementById('finder-content-mount');
         if (!mount) return;
 
-        // Empty state: show categorized real-ingredient explorer sorted by cocktail count
-        if (finderSelectedKeys.length === 0) {
-            const groupOrder = ['기주 · 스피릿', '리큐르', '믹서 · 탄산', '주스 · 유제품', '시트러스 · 부재료'];
-            const groupsHtml = groupOrder.map(grp => {
-                const items = FINDER_CATALOG
-                    .filter(c => c.group === grp)
-                    .map(c => ({ ...c, cnt: countRecipesMatchingTokens([c.key]) }))
-                    .filter(c => c.cnt > 0)
-                    .sort((a, b) => b.cnt - a.cnt);
-                if (items.length === 0) return '';
-                return `
-                    <div class="finder-explore-group">
-                        <div class="finder-explore-group-title">${grp}</div>
-                        <div class="finder-quick-chips">
-                            ${items.map(it => `
-                                <button type="button" class="finder-quick-chip" onclick="addFinderIngredient('${it.key}')">
-                                    <span>${it.icon} ${it.name}</span>
-                                    <span class="finder-quick-cnt">${it.cnt}종</span>
-                                </button>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }).join('');
+        // Enforce strict FK integrity: keep only ingredients currently registered in homebar_ingredients
+        finderSelectedKeys = finderSelectedKeys.filter(id => CocktailDB.hasHomebar(id));
 
+        const registeredRows = CocktailDB.getHomebarRows();
+        if (registeredRows.length === 0) {
             mount.innerHTML = `
-                <div class="finder-explore-card">
-                    <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.85rem; flex-wrap:wrap;">
-                        <div>
-                            <div style="font-size:0.96rem; font-weight:800; color:#0F172A;">✨ 먼저 재료 하나를 검색하거나 골라보세요</div>
-                            <div style="font-size:0.78rem; color:#64748B; margin-top:0.15rem;">하나를 선택하면 함께 조합할 수 있는 다음 재료도 자동으로 추천해드려요</div>
-                        </div>
-                    </div>
-                    ${groupsHtml}
+                <div class="finder-explore-card" style="text-align:center; padding:2.2rem 1.2rem;">
+                    <div style="font-size:2.3rem; margin-bottom:0.5rem;">🧊</div>
+                    <div style="font-size:1rem; font-weight:800; color:#0F172A; margin-bottom:0.4rem;">홈바에 등록된 재료가 아직 없어요</div>
+                    <div style="font-size:0.82rem; color:#64748B; margin-bottom:1.1rem;">먼저 <strong>홈바 관리</strong> 탭에서 집에 있는 재료를 등록하면, 그 재료로 만들 수 있는 칵테일을 바로 찾아드려요.</div>
+                    <button type="button" class="finder-search-submit" onclick="navigateToTab('mybar')">🧊 홈바 관리에서 재료 등록하기 →</button>
                 </div>
             `;
             return;
         }
 
-        // Evaluate all recipes against finderSelectedKeys
+        // Group ONLY registered homebar ingredients by DB category
+        const registeredByCatHtml = CocktailDB.ingredientCategories.map(cat => {
+            const items = registeredRows
+                .map(r => r.ingredient)
+                .filter(ing => ing.category_code === cat.code);
+            if (items.length === 0) return '';
+            return `
+                <div class="finder-explore-group" style="margin-bottom:0.75rem;">
+                    <div class="finder-explore-group-title">${cat.icon} ${cat.label} (${items.length})</div>
+                    <div class="finder-quick-chips">
+                        ${items.map(ing => {
+                            const active = finderSelectedKeys.includes(ing.id);
+                            return `
+                                <button
+                                    type="button"
+                                    class="finder-quick-chip ${active ? 'active' : ''}"
+                                    style="${active ? 'background:#0F172A; color:#FDE68A; border-color:#0F172A;' : ''}"
+                                    onclick="toggleFinderIngredient('${ing.id}')"
+                                >
+                                    <span>${active ? '✓ ' : ''}${ing.icon} ${ing.short_name}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }).filter(Boolean).join('');
+
+        // Evaluate all cocktails strictly against CocktailDB (homebar_ingredients + optional selected filter)
         const evaluated = [];
         for (const r of allRecipes) {
-            const ev = evaluateRecipeForFinder(r, finderSelectedKeys);
+            const ev = CocktailDB.evaluateCocktail(r.id, {
+                drinkType: finderDrinkType,
+                filterIds: finderSelectedKeys
+            });
             if (!ev) continue;
+            if (finderSelectedKeys.length > 0 && finderMatchMode === 'and' && !ev.allFilterMatched) continue;
             evaluated.push({ recipe: r, ev });
         }
 
         const readyList = evaluated
-            .filter(x => x.ev.isReady && (finderMatchMode === 'or' || x.ev.allSelectedMatched))
+            .filter(x => x.ev.isReady)
             .sort((a, b) => b.ev.matchedCount - a.ev.matchedCount || a.recipe.title.localeCompare(b.recipe.title, 'ko'));
 
-        const readyIds = new Set(readyList.map(x => x.recipe.id));
+        const almostList = evaluated
+            .filter(x => !x.ev.isReady && x.ev.isAlmost)
+            .sort((a, b) => b.ev.matchedCount - a.ev.matchedCount || a.recipe.title.localeCompare(b.recipe.title, 'ko'));
 
-        const andList = evaluated
-            .filter(x => !readyIds.has(x.recipe.id) && x.ev.allSelectedMatched)
-            .sort((a, b) => a.ev.missingEssentialEntries.length - b.ev.missingEssentialEntries.length || b.ev.coverageRatio - a.ev.coverageRatio);
+        const partialFilterList = finderSelectedKeys.length > 0
+            ? evaluated
+                .filter(x => !x.ev.isReady && !x.ev.isAlmost)
+                .sort((a, b) => a.ev.missingCount - b.ev.missingCount || b.ev.ratio - a.ev.ratio)
+            : [];
 
-        const orList = evaluated
-            .filter(x => !readyIds.has(x.recipe.id) && !x.ev.allSelectedMatched)
-            .sort((a, b) => b.ev.matchedCount - a.ev.matchedCount || a.ev.missingEssentialEntries.length - b.ev.missingEssentialEntries.length);
-
-        const nextSuggestions = getNextIngredientSuggestions();
-
-        const selectedPillsHtml = finderSelectedKeys.map(k => {
-            const meta = getFinderItemMeta(k);
-            const safeKey = k.replace(/'/g, "\\'");
-            return `
-                <button type="button" class="finder-selected-pill" onclick="removeFinderIngredient('${safeKey}')" title="눌러서 제거">
-                    <span>${meta.icon} ${meta.name}</span>
-                    <span style="opacity:0.78;">✕</span>
-                </button>
-            `;
-        }).join('');
-
-        const nextStripHtml = nextSuggestions.length > 0 ? `
-            <div class="finder-next-strip">
-                <span class="finder-next-label">💡 함께 추가하면 좋은 다음 재료 (눌러서 바로 추가)</span>
-                <div class="finder-next-chips">
-                    ${nextSuggestions.map(s => {
-                        const meta = getFinderItemMeta(s.key);
-                        const safeKey = s.key.replace(/'/g, "\\'");
-                        const badge = s.completesCount > 0 ? `바로 완성 ${s.completesCount}종` : `함께 ${s.totalMatches}종`;
-                        return `
-                            <button type="button" class="finder-next-chip" onclick="addFinderIngredient('${safeKey}')">
-                                <span>+ ${meta.icon} ${meta.name}</span>
-                                <span style="opacity:0.8; font-size:0.71rem;">(${badge})</span>
-                            </button>
-                        `;
-                    }).join('')}
-                </div>
-            </div>
-        ` : '';
-
-        const modeBarHtml = finderSelectedKeys.length >= 2 ? `
-            <div class="finder-mode-bar">
+        const controlBarHtml = `
+            <div class="finder-mode-bar" style="flex-wrap:wrap; gap:0.5rem;">
                 <div class="finder-mode-tabs">
-                    <button type="button" class="finder-mode-btn ${finderMatchMode === 'and' ? 'active' : ''}" onclick="setFinderMatchMode('and')">
-                        🎯 모두 포함 (${readyList.filter(x => x.ev.allSelectedMatched).length + andList.length})
-                    </button>
-                    <button type="button" class="finder-mode-btn ${finderMatchMode === 'or' ? 'active' : ''}" onclick="setFinderMatchMode('or')">
-                        🧩 하나라도 포함 (${evaluated.length})
-                    </button>
+                    <button type="button" class="finder-mode-btn ${finderDrinkType === 'alcoholic' ? 'active' : ''}" onclick="setFinderDrinkType('alcoholic')">🍸 알코올</button>
+                    <button type="button" class="finder-mode-btn ${finderDrinkType === 'mocktail' ? 'active' : ''}" onclick="setFinderDrinkType('mocktail')">🍃 무알코올</button>
+                    <button type="button" class="finder-mode-btn ${finderDrinkType === 'all' ? 'active' : ''}" onclick="setFinderDrinkType('all')">전체</button>
                 </div>
-                <span style="font-size:0.75rem; color:#64748B; font-weight:600;">부족한 재료 칩을 누르면 검색에 바로 추가돼요</span>
-            </div>
-        ` : `
-            <div class="finder-mode-bar">
-                <span style="font-size:0.8rem; color:#475569; font-weight:700;">총 <strong>${readyList.length + andList.length}종</strong> 칵테일에서 사용 중</span>
-                <span style="font-size:0.75rem; color:#64748B; font-weight:600;">카드 안의 [+ 재료]를 눌러 조합해 보세요</span>
+                <div class="finder-mode-tabs">
+                    ${finderSelectedKeys.length >= 2 ? `
+                        <button type="button" class="finder-mode-btn ${finderMatchMode === 'and' ? 'active' : ''}" onclick="setFinderMatchMode('and')">🎯 모두 포함</button>
+                        <button type="button" class="finder-mode-btn ${finderMatchMode === 'or' ? 'active' : ''}" onclick="setFinderMatchMode('or')">🧩 일부 포함</button>
+                    ` : ''}
+                    <button type="button" class="finder-mode-btn ${finderDisplayMode === 'cards' ? 'active' : ''}" onclick="setFinderDisplayMode('cards')">🃏 카드</button>
+                    <button type="button" class="finder-mode-btn ${finderDisplayMode === 'table' ? 'active' : ''}" onclick="setFinderDisplayMode('table')">📋 표</button>
+                </div>
             </div>
         `;
 
+        const renderSection = (title, list) => {
+            if (list.length === 0) return '';
+            const body = finderDisplayMode === 'table'
+                ? buildFinderTableHtml(list)
+                : `<div class="finder-results-grid">${list.map(x => buildFinderResultCardHtml(x.recipe, x.ev)).join('')}</div>`;
+            return `
+                <div class="finder-section-title"><span>${title} (${list.length}종)</span></div>
+                ${body}
+            `;
+        };
+
         let sectionsHtml = '';
-        if (readyList.length > 0) {
-            sectionsHtml += `
-                <div class="finder-section-title">
-                    <span>✅ 선택한 재료만으로 바로 제조 가능 (${readyList.length}종)</span>
-                </div>
-                <div class="finder-results-grid">
-                    ${readyList.map(x => buildFinderResultCardHtml(x.recipe, x.ev)).join('')}
-                </div>
-            `;
-        }
-
-        if (andList.length > 0) {
-            sectionsHtml += `
-                <div class="finder-section-title">
-                    <span>🍸 ${finderSelectedKeys.length === 1 ? '이 재료로 만들 수 있는 칵테일' : '선택한 재료가 모두 들어가는 칵테일'} (${andList.length}종)</span>
-                </div>
-                <div class="finder-results-grid">
-                    ${andList.map(x => buildFinderResultCardHtml(x.recipe, x.ev)).join('')}
-                </div>
-            `;
-        }
-
-        if (finderMatchMode === 'or' && orList.length > 0) {
-            sectionsHtml += `
-                <div class="finder-section-title">
-                    <span>✨ 선택한 재료 중 일부가 들어가는 칵테일 (${orList.length}종)</span>
-                </div>
-                <div class="finder-results-grid">
-                    ${orList.map(x => buildFinderResultCardHtml(x.recipe, x.ev)).join('')}
-                </div>
-            `;
+        sectionsHtml += renderSection('✅ 지금 바로 제조 가능', readyList);
+        sectionsHtml += renderSection('🤏 홈바에 재료 1개만 추가하면 가능', almostList);
+        if (partialFilterList.length > 0) {
+            sectionsHtml += renderSection('🧪 선택한 홈바 재료가 포함된 칵테일', partialFilterList);
         }
 
         if (!sectionsHtml) {
             sectionsHtml = `
-                <div class="finder-explore-card" style="text-align:center; padding:2rem 1rem;">
-                    <div style="font-size:2rem; margin-bottom:0.4rem;">🍹</div>
-                    <div style="font-size:0.95rem; font-weight:800; color:#0F172A; margin-bottom:0.35rem;">선택한 재료 조합이 모두 들어가는 칵테일이 아직 없어요</div>
-                    <div style="font-size:0.81rem; color:#64748B; margin-bottom:0.9rem;">일부 재료만 일치하는 칵테일을 보거나, 재료를 하나 빼서 조합해 보세요.</div>
-                    ${finderSelectedKeys.length >= 2 && finderMatchMode === 'and' ? `
-                        <button type="button" class="finder-search-submit" onclick="setFinderMatchMode('or')">🧩 하나라도 포함 보기 (${evaluated.length}종)</button>
-                    ` : ''}
+                <div class="finder-explore-card" style="text-align:center; padding:1.8rem 1rem;">
+                    <div style="font-size:1.8rem; margin-bottom:0.35rem;">🍸</div>
+                    <div style="font-size:0.93rem; font-weight:800; color:#0F172A; margin-bottom:0.3rem;">조건에 맞는 칵테일이 아직 없어요</div>
+                    <div style="font-size:0.8rem; color:#64748B; margin-bottom:0.85rem;">필터 재료를 줄이거나, 홈바 관리에서 재료를 더 등록해 보세요.</div>
+                    <div style="display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap;">
+                        ${finderSelectedKeys.length > 0 ? `<button type="button" class="finder-mini-action" onclick="clearFinderIngredients()">↺ 필터 초기화</button>` : ''}
+                        <button type="button" class="finder-search-submit" onclick="navigateToTab('mybar')">🧊 홈바 관리로 이동</button>
+                    </div>
                 </div>
             `;
         }
 
         mount.innerHTML = `
-            <div class="finder-selected-card">
-                <div class="finder-selected-head">
-                    <div class="finder-selected-title">
-                        <span>🧪 검색 중인 재료</span>
-                        <span style="color:#B45309;">(${finderSelectedKeys.length}개)</span>
+            <div class="finder-explore-card" style="margin-bottom:0.85rem;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.75rem; flex-wrap:wrap;">
+                    <div>
+                        <div style="font-size:0.94rem; font-weight:800; color:#0F172A;">🧊 내 홈바 등록 재료 (${registeredRows.length}종)</div>
+                        <div style="font-size:0.76rem; color:#64748B; margin-top:0.1rem;">재료를 눌러 특정 재료가 들어간 칵테일만 좁혀볼 수 있어요${finderSelectedKeys.length > 0 ? ` · 현재 ${finderSelectedKeys.length}종 선택` : ''}</div>
                     </div>
-                    <div class="finder-selected-actions">
-                        <button type="button" class="finder-mini-action" onclick="copyFinderToMyBar()">🧊 내 홈바에 담기</button>
-                        <button type="button" class="finder-mini-action" onclick="clearFinderIngredients()">↺ 비우기</button>
+                    <div style="display:flex; gap:0.4rem; align-items:center;">
+                        ${finderSelectedKeys.length > 0 ? `<button type="button" class="finder-mini-action" onclick="clearFinderIngredients()">↺ 선택 해제</button>` : ''}
+                        <button type="button" class="finder-mini-action" onclick="navigateToTab('mybar')">✏️ 홈바 수정</button>
                     </div>
                 </div>
-                <div class="finder-selected-pills">${selectedPillsHtml}</div>
-                ${nextStripHtml}
+                ${registeredByCatHtml}
             </div>
-            ${modeBarHtml}
+            ${controlBarHtml}
             ${sectionsHtml}
         `;
     }
@@ -7681,22 +7536,20 @@
                 const ic = getGlassIcon(gl);
                 const safeGl = gl.replace(/'/g, "\\'");
                 return `
-                    <button class="home-cat-chip" onclick="openRecipesMenu({ category: 'all', glassType: '${safeGl}', mealPrepOnly: false })">
+                    <button class="home-cat-chip" onclick="openRecipesMenu({ category: 'all', glassType: '${safeGl}' })">
                         <span>${ic} ${gl}</span>
                         <span class="home-cat-count">${cnt}</span>
                     </button>
                 `;
             }).join('');
         } else {
-            const catIcons = { '위스키 베이스': '🥃', '럼 베이스': '🍋‍🟩', '보드카 베이스': '🍸', '진 베이스': '🌿', '데킬라 베이스': '🌵', '깔바도스/브랜디 베이스': '🍏', '리큐르/과일 베이스': '🍑', '믹스/시그니처 베이스': '🍹', '논알콜/목테일': '🍃' };
-            const categories = Array.from(new Set(allRecipes.map(r => r.category))).filter(Boolean);
-            gridEl.innerHTML = categories.map(cat => {
-                const cnt = allRecipes.filter(r => r.category === cat).length;
-                const ic = catIcons[cat] || '🍸';
-                const safeCat = cat.replace(/'/g, "\\'");
+            gridEl.innerHTML = CocktailDB.cocktailCategories.map(cat => {
+                const cnt = allRecipes.filter(r => r.category === cat.label).length;
+                if (cnt === 0) return '';
+                const safeCat = cat.label.replace(/'/g, "\\'");
                 return `
-                    <button class="home-cat-chip" onclick="openRecipesMenu({ category: '${safeCat}', mealPrepOnly: false })">
-                        <span>${ic} ${cat}</span>
+                    <button class="home-cat-chip" onclick="openRecipesMenu({ category: '${safeCat}' })">
+                        <span>${cat.icon} ${cat.label}</span>
                         <span class="home-cat-count">${cnt}</span>
                     </button>
                 `;
@@ -7707,12 +7560,13 @@
     function renderHomeDashboard() {
         updateGochujangPillsUI();
 
-        // Compute live My Bar readiness stats
+        // Compute live Home Bar readiness stats strictly from CocktailDB (alcoholic variants)
+        const homebarCnt = CocktailDB.getHomebarCount();
         const readyList = [];
         const almostList = [];
-        if (myBarItems.length > 0) {
+        if (homebarCnt > 0) {
             for (const r of allRecipes) {
-                const ev = evaluateRecipeAgainstMyBar(r);
+                const ev = evaluateRecipeAgainstMyBar(r, 'alcoholic');
                 if (!ev) continue;
                 if (ev.isReady) readyList.push({ recipe: r, ev });
                 else if (ev.isAlmost) almostList.push({ recipe: r, ev });
@@ -7720,13 +7574,15 @@
         }
 
         const statMyBar = document.getElementById('home-stat-mybar');
-        if (statMyBar) statMyBar.textContent = `${myBarItems.length}종`;
+        if (statMyBar) statMyBar.textContent = `${homebarCnt}종`;
         const statReady = document.getElementById('home-stat-ready');
         if (statReady) statReady.textContent = `${readyList.length}잔`;
         const statTotal = document.getElementById('home-stat-total');
         if (statTotal) statTotal.textContent = `${allRecipes.length}종`;
         const entryBadge = document.getElementById('home-mybar-entry-badge');
-        if (entryBadge) entryBadge.textContent = myBarItems.length > 0 ? `${myBarItems.length}종 보유` : '칩 선택';
+        if (entryBadge) entryBadge.textContent = homebarCnt > 0 ? `${homebarCnt}종 등록` : '재료 등록';
+        const finderBadge = document.getElementById('home-finder-entry-badge');
+        if (finderBadge) finderBadge.textContent = readyList.length > 0 ? `${readyList.length}잔 가능` : '홈바 전용';
 
         // Update Home Sort Tabs active state
         document.querySelectorAll('#home-sort-tabs .home-sort-tab[data-sort]').forEach(btn => {
@@ -7750,8 +7606,8 @@
                     const mediaHtml = recipe.heroImage
                         ? `<img src="${recipe.heroImage}" alt="${recipe.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleRecipeImgError(this, '${recipe.icon}')">`
                         : `${recipe.icon}`;
-                    const cleanMode = (ev.modeLabel && ev.modeLabel !== '기본 레시피')
-                        ? ev.modeLabel.replace(/^[^\w가-힣]+/, '').trim()
+                    const cleanMode = (ev.modeId && ev.modeId !== 'base')
+                        ? (ev.modeLabel || '').split('(')[0].trim()
                         : '';
                     const pillHtml = ev.isReady
                         ? `<span class="lounge-drink-pill">✅ 바로 가능</span>`
@@ -8188,22 +8044,43 @@
                 </div>
             </div>
 
-            <!-- CARD 4: SYNC & DATA -->
+            <!-- CARD 4: RELATIONAL DB TABLES & SYNC -->
             <div class="settings-card">
-                <div class="settings-card-title">☁️ 웹 동기화 & 데이터 관리</div>
+                <div class="settings-card-title">🗄️ 로컬 데이터베이스 (CocktailDB) 테이블 현황</div>
                 <p class="settings-card-desc">
-                    앱 기동 시 웹의 변경된 칵테일 레시피를 자동으로 가져오며, 오프라인일 때는 기기에 저장된 로컬 보관본을 표시합니다.
+                    재료와 칵테일 관계는 정규화된 4개 테이블로 저장·관리됩니다. (${CocktailDB.getStats().storageEngine})
                 </p>
+                <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.5rem; margin-bottom:0.85rem;">
+                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.65rem 0.75rem;">
+                        <div style="font-size:0.72rem; font-weight:700; color:#64748B;">master_ingredients</div>
+                        <div style="font-size:0.84rem; font-weight:800; color:#0F172A;">관리대상 재료 · ${CocktailDB.getStats().masterIngredients}건</div>
+                    </div>
+                    <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:10px; padding:0.65rem 0.75rem;">
+                        <div style="font-size:0.72rem; font-weight:700; color:#047857;">homebar_ingredients</div>
+                        <div style="font-size:0.84rem; font-weight:800; color:#065F46;">홈바 등록 재료 · ${CocktailDB.getStats().homebarIngredients}건</div>
+                    </div>
+                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.65rem 0.75rem;">
+                        <div style="font-size:0.72rem; font-weight:700; color:#64748B;">master_cocktails</div>
+                        <div style="font-size:0.84rem; font-weight:800; color:#0F172A;">관리대상 칵테일 · ${CocktailDB.getStats().masterCocktails}건</div>
+                    </div>
+                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.65rem 0.75rem;">
+                        <div style="font-size:0.72rem; font-weight:700; color:#64748B;">cocktail_ingredients</div>
+                        <div style="font-size:0.84rem; font-weight:800; color:#0F172A;">재료 관계 매핑 · ${CocktailDB.getStats().cocktailIngredients}건</div>
+                    </div>
+                </div>
 
                 <div class="settings-btn-row">
                     <button class="settings-action-btn primary" onclick="syncRecipesFromGitHub(true)">
-                        🔄 지금 웹 최신 레시피 동기화
+                        🔄 지금 웹 최신 데이터 동기화
+                    </button>
+                    <button class="settings-action-btn" onclick="exportCocktailDbSnapshot()">
+                        💾 DB 테이블 JSON 내보내기
                     </button>
                     <button class="settings-action-btn" onclick="addCommonPantryPreset()">
-                        🛒 마트·집 보편 재료 일괄 추가
+                        🛒 마트·집 보편 재료 추가
                     </button>
                     <button class="settings-action-btn" onclick="applyUserCurrentBarPreset()">
-                        🏠 내 홈바 보유 재료 ${USER_CURRENT_BAR_PRESET.length}종 기본 복원
+                        🏠 기본 홈바 (${CocktailDB.defaultHomebarIds.length}종) 복원
                     </button>
                     <button class="settings-action-btn" onclick="clearRecentViewHistory()">
                         🕘 조회 · 많이 본 기록 초기화
@@ -8217,7 +8094,7 @@
             <div class="settings-card">
                 <div class="settings-card-title">👨‍💻 앱 정보 & 업데이트</div>
                 <p class="settings-card-desc">
-                    <strong>개발자의칵테일 (&lt;/&gt; Developer's Cocktail)</strong> · 버전 <code>v1.0</code><br>
+                    <strong>개발자의칵테일 (&lt;/&gt; Developer's Cocktail)</strong> · 버전 <code>v1.2</code> · DB Hash <code>${CocktailDB.dbHash || 'local'}</code><br>
                     레시피 내용 및 일러스트 변경은 앱 재설치 없이 자동 동기화되며, 앱 기능 업데이트가 있을 때만 아래 APK를 덮어쓰기 설치하시면 됩니다.
                 </p>
                 <div class="settings-btn-row">
@@ -8230,17 +8107,12 @@
     }
 
     function setupFilterTabs() {
-        renderMyBarMatchers();
-        const categories = Array.from(new Set(allRecipes.map(r => r.category))).filter(Boolean);
-        let catHtml = `<button class="category-tab ${(!mealPrepOnlyFilter && currentCategory === 'all') ? 'active' : ''}" onclick="filterByCategory('all')">전체 기주 (${allRecipes.length})</button>`;
-        categories.forEach(cat => {
-            const count = allRecipes.filter(r => r.category === cat).length;
-            catHtml += `<button class="category-tab ${(!mealPrepOnlyFilter && currentCategory === cat) ? 'active' : ''}" onclick="filterByCategory('${cat}')">${cat} (${count})</button>`;
+        let catHtml = `<button class="category-tab ${currentCategory === 'all' ? 'active' : ''}" onclick="filterByCategory('all')">전체 (${allRecipes.length})</button>`;
+        CocktailDB.cocktailCategories.forEach(cat => {
+            const count = allRecipes.filter(r => r.category === cat.label).length;
+            if (count === 0) return;
+            catHtml += `<button class="category-tab ${currentCategory === cat.label ? 'active' : ''}" onclick="filterByCategory('${cat.label}')">${cat.icon} ${cat.label} (${count})</button>`;
         });
-        const mealPrepCount = allRecipes.filter(hasMealPrepMode).length;
-        if (mealPrepCount > 0) {
-            catHtml += `<button class="category-tab ${mealPrepOnlyFilter ? 'active' : ''}" onclick="toggleMealPrepFilter()">🍃 논알콜·이지믹스 (${mealPrepCount})</button>`;
-        }
         categoryTabsContainer.innerHTML = catHtml;
 
         const glassTabsContainer = document.getElementById('glass-tabs');
@@ -8262,23 +8134,15 @@
 
         if (sortTabsContainer) {
             sortTabsContainer.innerHTML = `
-                <button class="sort-tab ${currentSortMode === 'recent_viewed' ? 'active' : ''}" data-sort="recent_viewed" onclick="setSortMode('recent_viewed')">🕘 최근에 본 (30초+)</button>
+                <button class="sort-tab ${currentSortMode === 'recent_viewed' ? 'active' : ''}" data-sort="recent_viewed" onclick="setSortMode('recent_viewed')">🕘 최근에 본</button>
                 <button class="sort-tab ${currentSortMode === 'newly_added' ? 'active' : ''}" data-sort="newly_added" onclick="setSortMode('newly_added')">🆕 최근 추가된</button>
                 <button class="sort-tab ${currentSortMode === 'most_viewed' ? 'active' : ''}" data-sort="most_viewed" onclick="setSortMode('most_viewed')">🔥 많이 본</button>
+                <button class="sort-tab ${currentSortMode === 'name_asc' ? 'active' : ''}" data-sort="name_asc" onclick="setSortMode('name_asc')">🔤 가나다순</button>
             `;
         }
     }
 
-    function toggleMealPrepFilter() {
-        mealPrepOnlyFilter = !mealPrepOnlyFilter;
-        if (mealPrepOnlyFilter) currentCategory = 'all';
-        updateRecipesViewHeading();
-        setupFilterTabs();
-        applyFilter();
-    }
-
     function filterByCategory(cat) {
-        mealPrepOnlyFilter = false;
         currentCategory = cat;
         updateRecipesViewHeading();
         setupFilterTabs();
@@ -8298,37 +8162,19 @@
         const viewCounts = getViewCountsMap();
 
         const filtered = allRecipes.filter(r => {
-            const matchMealPrep = !mealPrepOnlyFilter || hasMealPrepMode(r);
             const matchCategory = currentCategory === 'all' || r.category === currentCategory;
             const matchGlass = currentGlassType === 'all' || r.glassType === currentGlassType;
-            let matchMyBar = true;
-            if (onlyMakeableFilter && myBarItems.length > 0) {
-                const ev = evaluateRecipeAgainstMyBar(r);
-                matchMyBar = Boolean(ev && (ev.isReady || ev.isAlmost));
-            }
             const matchSearch = !query ||
                 r.title.toLowerCase().includes(query) ||
                 r.description.toLowerCase().includes(query) ||
+                (r.category && r.category.toLowerCase().includes(query)) ||
                 (r.glassType && r.glassType.toLowerCase().includes(query)) ||
                 (r.comment && r.comment.toLowerCase().includes(query)) ||
-                r.ingredients.some(i => i.name.toLowerCase().includes(query)) ||
-                r.rawMarkdown.toLowerCase().includes(query);
-            return matchMealPrep && matchCategory && matchGlass && matchMyBar && matchSearch;
+                r.ingredients.some(i => i.name.toLowerCase().includes(query));
+            return matchCategory && matchGlass && matchSearch;
         });
 
-        let sorted = sortRecipeList(filtered, currentSortMode, recentViews, viewCounts);
-        // When user has selected My Bar ingredients, prioritize Ready -> Almost -> Partial
-        if (myBarItems.length > 0) {
-            sorted.sort((a, b) => {
-                const ea = evaluateRecipeAgainstMyBar(a);
-                const eb = evaluateRecipeAgainstMyBar(b);
-                const scoreA = ea ? (ea.isReady ? 2 : (ea.isAlmost ? 1 : 0)) : 0;
-                const scoreB = eb ? (eb.isReady ? 2 : (eb.isAlmost ? 1 : 0)) : 0;
-                if (scoreB !== scoreA) return scoreB - scoreA;
-                if (ea && eb && Math.abs(eb.ratio - ea.ratio) > 0.01) return eb.ratio - ea.ratio;
-                return 0;
-            });
-        }
+        const sorted = sortRecipeList(filtered, currentSortMode, recentViews, viewCounts);
         renderRecipes(sorted, recentViews, viewCounts);
     }
 
@@ -8338,7 +8184,7 @@
         if (items.length === 0) {
             grid.innerHTML = `
                 <div class="status-message" style="grid-column: 1 / -1;">
-                    <p>🔍 조건에 맞는 레시피가 없습니다.</p>
+                    <p>🔍 조건에 맞는 칵테일이 없습니다.</p>
                 </div>`;
             return;
         }
@@ -8358,19 +8204,9 @@
             if (recipe.glassType) {
                 pills.push(`<span class="card-mini-pill pill-glass">${getGlassIcon(recipe.glassType)} ${recipe.glassType}</span>`);
             }
-            const myBarMatch = evaluateRecipeAgainstMyBar(recipe);
-            let myBarCardBoxHtml = '';
-            if (myBarMatch) {
-                if (myBarMatch.isReady) {
-                    pills.unshift(`<span class="card-mini-pill pill-make-ready">✅ 바로 제조 가능! (${myBarMatch.matchedCount}/${myBarMatch.total})</span>`);
-                    myBarCardBoxHtml = `<div class="card-match-box ready">🍸 <strong>${myBarMatch.modeLabel}</strong> 모든 필수 재료 보유 (${myBarMatch.matchedNames.join(' · ')})</div>`;
-                } else if (myBarMatch.isAlmost) {
-                    pills.unshift(`<span class="card-mini-pill pill-make-almost">🤏 재료 1개 부족 (${myBarMatch.matchedCount}/${myBarMatch.total})</span>`);
-                    myBarCardBoxHtml = `<div class="card-match-box almost">💡 <strong>${myBarMatch.missingNames.join(', ')}</strong>만 더 있으면 <strong>${myBarMatch.modeLabel}</strong> 제조 가능!</div>`;
-                } else if (myBarMatch.matchedCount > 0) {
-                    pills.push(`<span class="card-mini-pill pill-make-partial">🧊 보유 ${myBarMatch.matchedCount}/${myBarMatch.total}</span>`);
-                    myBarCardBoxHtml = `<div class="card-match-box partial">부족한 재료: ${myBarMatch.missingNames.join(', ')}</div>`;
-                }
+            const alcMatch = evaluateRecipeAgainstMyBar(recipe, 'alcoholic');
+            if (alcMatch && alcMatch.isReady) {
+                pills.unshift(`<span class="card-mini-pill pill-make-ready">✅ 홈바 제조 가능</span>`);
             }
             if (currentSortMode === 'newly_added' || isRecentlyAdded) {
                 const addedLabel = formatAddedDateLabel(recipe.addedAtMs);
@@ -8386,7 +8222,6 @@
             }
 
             const miniPillsHtml = pills.length > 0 ? `<div class="card-meta-pills">${pills.join('')}</div>` : '';
-            const totalTimers = recipe.steps.reduce((acc, s) => acc + s.timers.length, 0);
 
             const cardMediaHtml = recipe.heroImage
                 ? `<img class="card-hero-img" src="${recipe.heroImage}" alt="${recipe.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleRecipeImgError(this, '${recipe.icon}')">`
@@ -8403,7 +8238,6 @@
                             ${miniPillsHtml}
                             <h3>${recipe.title}</h3>
                             <p>${recipe.description}</p>
-                            ${myBarCardBoxHtml}
                             ${commentHtml}
                         </div>
                         <div class="card-info">
@@ -9130,7 +8964,7 @@
                         <div class="step-guide-figure" onclick="openImageLightboxFromContainer(this, '${safeSrc}', '${safeAlt}', event)">
                             <img src="${img.src}" alt="${safeAlt}" loading="lazy" onerror="handleRecipeImgError(this, '')">
                             <div class="step-guide-caption">
-                                <span>🎨 조리 포인트 그림 · ${img.alt}</span>
+                                <span>🎨 제조 포인트 일러스트 · ${img.alt}</span>
                                 <span style="font-weight:500; opacity:0.75;">🔍 크게 보기</span>
                             </div>
                         </div>
@@ -9429,7 +9263,7 @@
             <div class="variation-selector-card">
                 <div class="variation-header">
                     <h4>🎛️ 베리에이션 & 칵테일 스타일 선택</h4>
-                    <span class="variation-subhint">선택에 맞춰 재료·준비 용기·조리 순서가 자동 반영됩니다</span>
+                    <span class="variation-subhint">선택에 맞춰 재료·준비 도구·제조 순서가 자동 반영됩니다</span>
                 </div>
                 ${hasModes ? `
                 <div class="variation-mode-tabs">
@@ -9660,7 +9494,7 @@
     function configureGitHubToken(currentRecipeId) {
         const current = getGitHubToken();
         const input = prompt(
-            'GitHub Personal Access Token을 입력하면 조리 메모 저장 시 GitHub의 마크다운(.md) 원본도 자동 업데이트됩니다.\n(비워두고 확인을 누르면 기기 저장 모드로 전환됩니다.)',
+            'GitHub Personal Access Token을 입력하면 바 메모 저장 시 GitHub의 마크다운(.md) 원본도 자동 업데이트됩니다.\n(비워두고 확인을 누르면 기기 저장 모드로 전환됩니다.)',
             current
         );
         if (input === null) return;
@@ -9725,7 +9559,7 @@
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    message: `docs(${recipe.title}): 조리 메모 업데이트`,
+                    message: `docs(${recipe.title}): 바 메모 업데이트`,
                     content: base64Content,
                     sha: fileData.sha,
                     branch: GITHUB_BRANCH
@@ -9755,7 +9589,7 @@
                 <div class="recipe-comment-box">
                     <span>📝</span>
                     <div>
-                        <strong>나만의 조리 메모:</strong><br>
+                        <strong>나만의 바 메모:</strong><br>
                         ${recipe.comment}
                     </div>
                 </div>` : '';
@@ -9765,9 +9599,9 @@
 
         if (getGitHubToken()) {
             const ok = await syncRecipeToGitHub(recipe);
-            if (ok) showToast('✅ 조리 메모가 GitHub 마크다운까지 저장되었습니다!');
+            if (ok) showToast('✅ 바 메모가 GitHub 마크다운까지 저장되었습니다!');
         } else {
-            showToast(recipe.comment ? '조리 메모가 저장되었습니다!' : '조리 메모가 삭제되었습니다.');
+            showToast(recipe.comment ? '바 메모가 저장되었습니다!' : '바 메모가 삭제되었습니다.');
         }
     }
 
