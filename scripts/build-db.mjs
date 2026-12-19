@@ -9,6 +9,19 @@ const dataDir = path.join(rootDir, 'data');
 const recipeDir = path.join(rootDir, 'recipe');
 const docsDir = path.join(rootDir, 'docs');
 
+const GLASS_TYPES = [
+  { code: 'highball', label: '하이볼 글라스', short_label: '하이볼', icon: '🥂', description: '하이볼 · 콜린스 · 피즈 · 뮬 등 롱드링크', sort_order: 1 },
+  { code: 'cocktail', label: '칵테일 글라스', short_label: '칵테일', icon: '🍸', description: '쿠페 · 마티니 · 마가리타 등 숏드링크', sort_order: 2 },
+  { code: 'rocks', label: '온더락 글라스', short_label: '온더락', icon: '🥃', description: '올드 패션드 · 사워 · 락 글라스', sort_order: 3 },
+  { code: 'hot_mug', label: '핫 글라스 · 머그', short_label: '핫 머그', icon: '☕', description: '따뜻하게 즐기는 내열 글라스 · 머그', sort_order: 4 }
+];
+
+const DRINK_TYPES = [
+  { code: 'all', label: '전체', icon: '🍸', sort_order: 1 },
+  { code: 'alcoholic', label: '알코올 칵테일', icon: '🥃', sort_order: 2 },
+  { code: 'mocktail', label: '목테일 (무알코올)', icon: '🍃', sort_order: 3 }
+];
+
 const BASE_CATEGORIES = [
   { code: 'whisky', label: '위스키 베이스', icon: '🥃', sort_order: 1 },
   { code: 'rum', label: '럼 베이스', icon: '🏴‍☠️', sort_order: 2 },
@@ -31,6 +44,15 @@ const BASE_CODE_BY_FOLDER = {
   mixed: 'mixed'
 };
 
+function resolveGlassType(rawGlass) {
+  const s = (rawGlass || '').trim();
+  if (/핫|머그|내열/i.test(s)) return GLASS_TYPES.find(g => g.code === 'hot_mug');
+  if (/온더락|올드\s*패션드|락/i.test(s)) return GLASS_TYPES.find(g => g.code === 'rocks');
+  if (/칵테일|쿠페|마티니|마가리타|플루트/i.test(s)) return GLASS_TYPES.find(g => g.code === 'cocktail');
+  if (/하이볼|콜린스|허리케인|롱|머그/i.test(s)) return GLASS_TYPES.find(g => g.code === 'highball');
+  return null;
+}
+
 function isEssentialIngredient(name, note = '') {
   if (!name) return false;
   if (/얼음|각얼음|크러쉬드\s*아이스|아이스볼/.test(name)) return false;
@@ -39,10 +61,6 @@ function isEssentialIngredient(name, note = '') {
   if (/생레몬\s*없을\s*때\s*선택/.test(note)) return false;
   if (/웨지/.test(name) && !/라임\s*\(웨지/.test(name)) return false;
   return true;
-}
-
-function isMocktailTitle(title) {
-  return /무알코올|무알콜|버진|논알콜|목테일|아놀드\s*파머|셜리\s*템플(?!.*더티)|로이\s*로저스|에스프레소\s*토닉|세이프\s*섹스/i.test(title || '');
 }
 
 function isAiVariantTitle(title) {
@@ -72,7 +90,6 @@ function extractIngredientsFromSection(sectionText) {
 }
 
 function resolveIngredientIds(rawName, masterMatchers) {
-  // Split primary vs alternative ("또는", "대신", "/")
   const altSplit = rawName.split(/\s*(?:또는|대신)\s*/);
   const primaryPart = altSplit[0] || rawName;
   const altPart = altSplit.slice(1).join(' ');
@@ -82,8 +99,6 @@ function resolveIngredientIds(rawName, masterMatchers) {
     if (m.re.test(primaryPart)) primaryIds.push(m.row.id);
   }
 
-  // If primaryPart had multiple matches (e.g. "진저에일/사이다" or "소금 & 후추"),
-  // prefer the most specific match order, keeping all matched IDs cleanly.
   const altIds = [];
   if (altPart) {
     for (const m of masterMatchers) {
@@ -94,15 +109,11 @@ function resolveIngredientIds(rawName, masterMatchers) {
   }
 
   if (primaryIds.length === 0) {
-    // Fallback against full rawName
     for (const m of masterMatchers) {
       if (m.re.test(rawName)) primaryIds.push(m.row.id);
     }
   }
 
-  // Disambiguate common overlapping tokens:
-  // e.g. "코인트로 (오렌지 리큐르)" shouldn't also match "orange_juice"
-  // e.g. "꿀시럽" shouldn't also match "sugar_syrup" unless explicitly mentioning 설탕/심플시럽
   const refine = (ids, text) => {
     let out = [...ids];
     if (out.includes('honey') && out.includes('sugar_syrup') && !/설탕|심플시럽/.test(text)) {
@@ -154,7 +165,9 @@ export function buildNormalizedDatabase() {
   const recipeFiles = walkRecipes(recipeDir);
   const masterCocktails = [];
   const cocktailIngredients = [];
+  const cocktailSpiritTags = [];
   const unmappedEssentials = [];
+  const invalidGlasses = [];
 
   for (const fullPath of recipeFiles) {
     const relPath = path.relative(rootDir, fullPath).split(path.sep).join('/');
@@ -169,9 +182,17 @@ export function buildNormalizedDatabase() {
     const baseCode = BASE_CODE_BY_FOLDER[folder] || 'mixed';
     const baseMeta = BASE_CATEGORIES.find(c => c.code === baseCode) || BASE_CATEGORIES[BASE_CATEGORIES.length - 1];
 
-    const glassType = ((content.match(/\*\*글라스:\*\*\s*([^\n]+)/) || [])[1] || '하이볼 글라스').trim();
-    const prepTime = ((content.match(/\*\*조리 시간:\*\*\s*([^\n]+)/) || [])[1] || '약 2분').trim();
-    const difficultyRaw = ((content.match(/\*\*난이도:\*\*\s*([^\n]+)/) || [])[1] || '쉬움').trim();
+    // Strict anchored glass metadata parsing (never matches body prose!)
+    const glassMetaMatch = content.match(/^[*-]\s*\*\*글라스:\*\*\s*([^\n]+)/m);
+    const rawGlass = glassMetaMatch ? glassMetaMatch[1].trim() : '';
+    const glassMeta = resolveGlassType(rawGlass);
+    if (!glassMeta) {
+      invalidGlasses.push(`${relPath}: "${rawGlass}"`);
+      continue;
+    }
+
+    const prepTime = ((content.match(/^[*-]\s*\*\*조리 시간:\*\*\s*([^\n]+)/m) || [])[1] || '약 2분').trim();
+    const difficultyRaw = ((content.match(/^[*-]\s*\*\*난이도:\*\*\s*([^\n]+)/m) || [])[1] || '쉬움').trim();
     const abvMatch = difficultyRaw.match(/약\s*\d+(?:\.\d+)?%\s*ABV/i);
     const abvLabel = abvMatch ? abvMatch[0] : '';
     const difficulty = difficultyRaw.split('(')[0].trim();
@@ -182,11 +203,9 @@ export function buildNormalizedDatabase() {
       ? path.basename(heroImage, '.svg').replace(/-hero$/, '')
       : path.basename(fullPath, '.md').toLowerCase().replace(/^recipe_/, '').replace(/_/g, '-');
 
-    // Parse base ingredients (between ## 🛒 재료 and ## 🍳 or ## 🔄)
     const baseIngSection = (content.match(/##\s*🛒?\s*재료[\s\S]*?(?=\n##\s|$)/) || [''])[0];
     const baseRawIngs = extractIngredientsFromSection(baseIngSection);
 
-    // Parse variation modes (### [모드] ...)
     const varSection = (content.match(/##\s*🔄\s*베리에이션[\s\S]*?(?=\n##\s|$)/) || [''])[0];
     const modeRegex = /###\s*\[모드\]\s*([^\n]+)\n([\s\S]*?)(?=\n###\s*\[(?:모드|추가)\]|\n---\s*\n##\s|$)/g;
     const variants = [];
@@ -199,7 +218,7 @@ export function buildNormalizedDatabase() {
       const rawTitle = m[1].trim();
       const body = m[2] || '';
       const modeIngs = extractIngredientsFromSection(body);
-      const vid = `mode-${modeIdx}`;
+      const vid = `mode_${modeIdx}`;
       if (modeIngs.length > 0) {
         variantIngGroups.push({
           variant_id: vid,
@@ -211,7 +230,10 @@ export function buildNormalizedDatabase() {
       modeIdx++;
     }
 
-    // Build normalized cocktail_ingredients FK rows and compute exact is_mocktail from ingredients
+    const baseSpiritTagSet = new Set();
+    const allSpiritTagSet = new Set();
+    const allIngredientIdSet = new Set();
+
     for (const group of variantIngGroups) {
       const seenIngIds = new Set();
       let hasEssentialAlcohol = false;
@@ -228,10 +250,16 @@ export function buildNormalizedDatabase() {
 
         if (seenIngIds.has(primaryId)) continue;
         seenIngIds.add(primaryId);
+        allIngredientIdSet.add(primaryId);
+        for (const a of altIds) allIngredientIdSet.add(a);
 
         const ingRow = masterIngMap.get(primaryId);
         const isAlc = Boolean(ingRow && ingRow.is_alcoholic);
-        if (essential && isAlc) hasEssentialAlcohol = true;
+        if (essential && isAlc) {
+          hasEssentialAlcohol = true;
+          allSpiritTagSet.add(primaryId);
+          if (group.variant_id === 'base') baseSpiritTagSet.add(primaryId);
+        }
 
         cocktailIngredients.push({
           id: `${slug}::${group.variant_id}::${primaryId}`,
@@ -254,45 +282,86 @@ export function buildNormalizedDatabase() {
       });
     }
 
+    // Order spirit tags by master_ingredients sort_order, with folder's spirit prioritized first if present
+    const sortSpiritIds = (ids) => [...ids].sort((a, b) => {
+      if (a === baseCode) return -1;
+      if (b === baseCode) return 1;
+      const ia = masterIngMap.get(a);
+      const ib = masterIngMap.get(b);
+      return (ia ? ia.sort_order : 999) - (ib ? ib.sort_order : 999);
+    });
+
+    const baseSpiritTags = sortSpiritIds(baseSpiritTagSet);
+    const allSpiritTags = sortSpiritIds(allSpiritTagSet);
+    const primarySpiritId = baseSpiritTags[0] || allSpiritTags[0] || null;
+
+    // Emit explicit relational spirit-tag rows (Table: cocktail_spirit_tags)
+    for (const spiritId of allSpiritTags) {
+      cocktailSpiritTags.push({
+        id: `${slug}::${spiritId}`,
+        cocktail_id: relPath,
+        spirit_id: spiritId,
+        is_primary: spiritId === primarySpiritId,
+        scope: baseSpiritTagSet.has(spiritId) ? 'base' : 'variant'
+      });
+    }
+
+    const hasAlcoholic = variants.some(v => !v.is_mocktail);
+    const hasMocktail = variants.some(v => v.is_mocktail);
+    const drinkType = (hasAlcoholic && hasMocktail) ? 'both' : (hasMocktail ? 'mocktail' : 'alcoholic');
+    const firstMocktail = variants.find(v => v.is_mocktail) || null;
+
     masterCocktails.push({
       id: relPath,
       slug,
       title,
       icon,
+      glass_code: glassMeta.code,
+      glass_label: glassMeta.label,
+      drink_type: drinkType,
+      has_alcoholic_variant: hasAlcoholic,
+      has_mocktail_variant: hasMocktail,
+      default_mocktail_variant_id: firstMocktail ? firstMocktail.variant_id : null,
+      primary_spirit_id: primarySpiritId,
+      base_spirit_tags: baseSpiritTags,
+      all_spirit_tags: allSpiritTags,
+      ingredient_ids: [...allIngredientIdSet],
       base_category_code: baseMeta.code,
       base_category_label: baseMeta.label,
-      glass_type: glassType,
       prep_time: prepTime,
       difficulty,
       abv_label: abvLabel,
       hero_image: heroImage,
       recipe_path: relPath,
-      has_mocktail_variant: variants.some(v => v.is_mocktail),
       variants
     });
   }
 
+  if (invalidGlasses.length > 0) {
+    throw new Error(`Invalid glass_code metadata found:\n  - ${invalidGlasses.join('\n  - ')}`);
+  }
   if (unmappedEssentials.length > 0) {
     throw new Error(`Referential integrity failed! Unmapped essential ingredients:\n  - ${unmappedEssentials.join('\n  - ')}`);
   }
 
-  // Sort cocktails consistently by base_category sort_order then Korean title
-  const baseOrderMap = new Map(BASE_CATEGORIES.map(c => [c.code, c.sort_order]));
+  // Sort cocktails consistently by glass_types sort_order -> primary spirit -> Korean title
+  const glassOrderMap = new Map(GLASS_TYPES.map(g => [g.code, g.sort_order]));
   masterCocktails.sort((a, b) => {
-    const oa = baseOrderMap.get(a.base_category_code) || 99;
-    const ob = baseOrderMap.get(b.base_category_code) || 99;
-    if (oa !== ob) return oa - ob;
+    const ga = glassOrderMap.get(a.glass_code) || 99;
+    const gb = glassOrderMap.get(b.glass_code) || 99;
+    if (ga !== gb) return ga - gb;
     return a.title.localeCompare(b.title, 'ko');
   });
 
-  // Strip build-time match_regex from runtime master_ingredients rows so client uses pure FK matching
   const runtimeIngredients = masterIngredients.map(({ match_regex, ...rest }) => rest);
 
-  // Compute deterministic dbHash first and reuse previous generated_at if table data is unchanged
   const tablesObj = {
+    glass_types: GLASS_TYPES,
+    drink_types: DRINK_TYPES,
     master_ingredients: runtimeIngredients,
     master_cocktails: masterCocktails,
-    cocktail_ingredients: cocktailIngredients
+    cocktail_ingredients: cocktailIngredients,
+    cocktail_spirit_tags: cocktailSpiritTags
   };
   const dbHash = crypto.createHash('sha1').update(JSON.stringify(tablesObj)).digest('hex').slice(0, 12);
 
@@ -307,32 +376,52 @@ export function buildNormalizedDatabase() {
     } catch (_) {}
   }
 
-  const cocktailsTable = {
-    schema_version: 1,
-    table: 'master_cocktails',
-    description: '관리대상 칵테일 마스터 테이블 (Primary Key: id)',
-    generated_at: generatedAt,
-    categories: BASE_CATEGORIES,
-    rows: masterCocktails
-  };
+  fs.writeFileSync(
+    path.join(dataDir, 'master_cocktails.json'),
+    JSON.stringify({
+      schema_version: 2,
+      table: 'master_cocktails',
+      description: '관리대상 칵테일 마스터 테이블 (PK: id, FK: glass_code -> glass_types.code, primary_spirit_id -> master_ingredients.id)',
+      generated_at: generatedAt,
+      glass_types: GLASS_TYPES,
+      drink_types: DRINK_TYPES,
+      rows: masterCocktails
+    }, null, 2) + '\n',
+    'utf8'
+  );
 
-  const mappingTable = {
-    schema_version: 1,
-    table: 'cocktail_ingredients',
-    description: '칵테일-재료 관계 매핑 테이블 (FK: cocktail_id -> master_cocktails.id, ingredient_id -> master_ingredients.id)',
-    generated_at: generatedAt,
-    rows: cocktailIngredients
-  };
+  fs.writeFileSync(
+    path.join(dataDir, 'cocktail_ingredients.json'),
+    JSON.stringify({
+      schema_version: 2,
+      table: 'cocktail_ingredients',
+      description: '칵테일-재료 관계 매핑 테이블 (FK: cocktail_id -> master_cocktails.id, ingredient_id -> master_ingredients.id)',
+      generated_at: generatedAt,
+      rows: cocktailIngredients
+    }, null, 2) + '\n',
+    'utf8'
+  );
 
-  fs.writeFileSync(path.join(dataDir, 'master_cocktails.json'), JSON.stringify(cocktailsTable, null, 2) + '\n', 'utf8');
-  fs.writeFileSync(path.join(dataDir, 'cocktail_ingredients.json'), JSON.stringify(mappingTable, null, 2) + '\n', 'utf8');
+  fs.writeFileSync(
+    path.join(dataDir, 'cocktail_spirit_tags.json'),
+    JSON.stringify({
+      schema_version: 2,
+      table: 'cocktail_spirit_tags',
+      description: '칵테일-기주 태그 매핑 테이블 (FK: cocktail_id -> master_cocktails.id, spirit_id -> master_ingredients.id)',
+      generated_at: generatedAt,
+      rows: cocktailSpiritTags
+    }, null, 2) + '\n',
+    'utf8'
+  );
 
   const dbPayload = {
-    schema_version: 1,
+    schema_version: 2,
     generated_at: generatedAt,
     db_hash: dbHash,
     ingredient_categories: masterIngJson.categories,
     cocktail_categories: BASE_CATEGORIES,
+    glass_types: GLASS_TYPES,
+    drink_types: DRINK_TYPES,
     tables: tablesObj
   };
 
@@ -347,13 +436,14 @@ export function buildNormalizedDatabase() {
     dbHash,
     ingredientCount: runtimeIngredients.length,
     cocktailCount: masterCocktails.length,
-    mappingCount: cocktailIngredients.length
+    mappingCount: cocktailIngredients.length,
+    spiritTagCount: cocktailSpiritTags.length
   };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const stats = buildNormalizedDatabase();
   console.log(
-    `Built CocktailDB tables: master_ingredients=${stats.ingredientCount}, master_cocktails=${stats.cocktailCount}, cocktail_ingredients=${stats.mappingCount} (hash=${stats.dbHash})`
+    `Built CocktailDB v2: glass_types=${GLASS_TYPES.length}, master_ingredients=${stats.ingredientCount}, master_cocktails=${stats.cocktailCount}, cocktail_ingredients=${stats.mappingCount}, cocktail_spirit_tags=${stats.spiritTagCount} (hash=${stats.dbHash})`
   );
 }

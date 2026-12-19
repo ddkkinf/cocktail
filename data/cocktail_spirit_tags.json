@@ -1,0 +1,799 @@
+{
+  "schema_version": 2,
+  "table": "cocktail_spirit_tags",
+  "description": "칵테일-기주 태그 매핑 테이블 (FK: cocktail_id -> master_cocktails.id, spirit_id -> master_ingredients.id)",
+  "generated_at": "2026-12-19T12:36:45.114Z",
+  "rows": [
+    {
+      "id": "calvados-cocktail::calvados",
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
+      "spirit_id": "calvados",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "calvados-cocktail::cointreau",
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
+      "spirit_id": "cointreau",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "calvados-collins::calvados",
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
+      "spirit_id": "calvados",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "calvados-mojito::calvados",
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
+      "spirit_id": "calvados",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "calvados-mule::calvados",
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
+      "spirit_id": "calvados",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "calvados-sidecar::calvados",
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
+      "spirit_id": "calvados",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "calvados-sidecar::cointreau",
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
+      "spirit_id": "cointreau",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "calvados-sidecar::amaretto",
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
+      "spirit_id": "amaretto",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "calvados-tonic::calvados",
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
+      "spirit_id": "calvados",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "calvados-tonic::gin",
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
+      "spirit_id": "gin",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "calvados-tonic::amaretto",
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
+      "spirit_id": "amaretto",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "honeymoon::calvados",
+      "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
+      "spirit_id": "calvados",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "honeymoon::cointreau",
+      "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
+      "spirit_id": "cointreau",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "honeymoon::amaretto",
+      "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
+      "spirit_id": "amaretto",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "honeymoon::benedictine",
+      "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
+      "spirit_id": "benedictine",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "bees-knees::gin",
+      "cocktail_id": "recipe/gin/RECIPE_BEES_KNEES.md",
+      "spirit_id": "gin",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "french-75::gin",
+      "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
+      "spirit_id": "gin",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "french-75::sparkling_wine",
+      "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
+      "spirit_id": "sparkling_wine",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "gin-basil-smash::gin",
+      "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
+      "spirit_id": "gin",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "gin-fizz::gin",
+      "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
+      "spirit_id": "gin",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "gin-tonic::gin",
+      "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
+      "spirit_id": "gin",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "negroni::gin",
+      "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
+      "spirit_id": "gin",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "negroni::whisky",
+      "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
+      "spirit_id": "whisky",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "negroni::campari",
+      "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
+      "spirit_id": "campari",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "negroni::sweet_vermouth",
+      "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
+      "spirit_id": "sweet_vermouth",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "pegu-club::gin",
+      "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
+      "spirit_id": "gin",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "pegu-club::cointreau",
+      "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
+      "spirit_id": "cointreau",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "southside::gin",
+      "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
+      "spirit_id": "gin",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "southside::cointreau",
+      "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
+      "spirit_id": "cointreau",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "white-lady::gin",
+      "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
+      "spirit_id": "gin",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "white-lady::cointreau",
+      "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
+      "spirit_id": "cointreau",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "amaretto-sour::amaretto",
+      "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
+      "spirit_id": "amaretto",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "amaretto-sour::kahlua",
+      "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
+      "spirit_id": "kahlua",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "amaretto-stone-sour::amaretto",
+      "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
+      "spirit_id": "amaretto",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "cointreau-fizz::cointreau",
+      "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
+      "spirit_id": "cointreau",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "cointreau-mule::cointreau",
+      "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
+      "spirit_id": "cointreau",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "disaronno-fizz::amaretto",
+      "cocktail_id": "recipe/liqueur/RECIPE_DISARONNO_FIZZ.md",
+      "spirit_id": "amaretto",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "french-connection::calvados",
+      "cocktail_id": "recipe/liqueur/RECIPE_FRENCH_CONNECTION.md",
+      "spirit_id": "calvados",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "french-connection::amaretto",
+      "cocktail_id": "recipe/liqueur/RECIPE_FRENCH_CONNECTION.md",
+      "spirit_id": "amaretto",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "fuzzy-navel::vodka",
+      "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
+      "spirit_id": "vodka",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "fuzzy-navel::peachtree",
+      "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
+      "spirit_id": "peachtree",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "kahlua-milk::kahlua",
+      "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_MILK.md",
+      "spirit_id": "kahlua",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "kahlua-sour::vodka",
+      "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
+      "spirit_id": "vodka",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "kahlua-sour::kahlua",
+      "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
+      "spirit_id": "kahlua",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "peach-crush::vodka",
+      "cocktail_id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
+      "spirit_id": "vodka",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "peach-crush::peachtree",
+      "cocktail_id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
+      "spirit_id": "peachtree",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "long-island-iced-tea::rum",
+      "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
+      "spirit_id": "rum",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "long-island-iced-tea::vodka",
+      "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
+      "spirit_id": "vodka",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "long-island-iced-tea::gin",
+      "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
+      "spirit_id": "gin",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "long-island-iced-tea::tequila",
+      "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
+      "spirit_id": "tequila",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "long-island-iced-tea::cointreau",
+      "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
+      "spirit_id": "cointreau",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "cable-car::rum",
+      "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
+      "spirit_id": "rum",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "cable-car::cointreau",
+      "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
+      "spirit_id": "cointreau",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "cuba-libre::rum",
+      "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
+      "spirit_id": "rum",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "daiquiri::rum",
+      "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
+      "spirit_id": "rum",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "mai-tai::rum",
+      "cocktail_id": "recipe/rum/RECIPE_MAI_TAI.md",
+      "spirit_id": "rum",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "mai-tai::cointreau",
+      "cocktail_id": "recipe/rum/RECIPE_MAI_TAI.md",
+      "spirit_id": "cointreau",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "mojito::rum",
+      "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
+      "spirit_id": "rum",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "pina-colada::rum",
+      "cocktail_id": "recipe/rum/RECIPE_PINA_COLADA.md",
+      "spirit_id": "rum",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "pineapple-daiquiri::rum",
+      "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
+      "spirit_id": "rum",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "rum-collins::rum",
+      "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
+      "spirit_id": "rum",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "rum-punch::rum",
+      "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
+      "spirit_id": "rum",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "xyz-between-the-sheets::rum",
+      "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
+      "spirit_id": "rum",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "xyz-between-the-sheets::calvados",
+      "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
+      "spirit_id": "calvados",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "xyz-between-the-sheets::cointreau",
+      "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
+      "spirit_id": "cointreau",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "xyz-between-the-sheets::amaretto",
+      "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
+      "spirit_id": "amaretto",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "cantarito::tequila",
+      "cocktail_id": "recipe/tequila/RECIPE_CANTARITO.md",
+      "spirit_id": "tequila",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "el-diablo::tequila",
+      "cocktail_id": "recipe/tequila/RECIPE_EL_DIABLO.md",
+      "spirit_id": "tequila",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "el-diablo::cassis",
+      "cocktail_id": "recipe/tequila/RECIPE_EL_DIABLO.md",
+      "spirit_id": "cassis",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "juan-collins::tequila",
+      "cocktail_id": "recipe/tequila/RECIPE_JUAN_COLLINS.md",
+      "spirit_id": "tequila",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "margarita::tequila",
+      "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
+      "spirit_id": "tequila",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "margarita::cointreau",
+      "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
+      "spirit_id": "cointreau",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "margarita::kahlua",
+      "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
+      "spirit_id": "kahlua",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "matador::tequila",
+      "cocktail_id": "recipe/tequila/RECIPE_MATADOR.md",
+      "spirit_id": "tequila",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "paloma::tequila",
+      "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
+      "spirit_id": "tequila",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "ranch-water::tequila",
+      "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
+      "spirit_id": "tequila",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "tequila-sour::tequila",
+      "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SOUR.md",
+      "spirit_id": "tequila",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "tequila-sunrise::tequila",
+      "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
+      "spirit_id": "tequila",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "balalaika::vodka",
+      "cocktail_id": "recipe/vodka/RECIPE_BALALAIKA.md",
+      "spirit_id": "vodka",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "balalaika::cointreau",
+      "cocktail_id": "recipe/vodka/RECIPE_BALALAIKA.md",
+      "spirit_id": "cointreau",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "bay-breeze::vodka",
+      "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
+      "spirit_id": "vodka",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "black-russian::vodka",
+      "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
+      "spirit_id": "vodka",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "black-russian::kahlua",
+      "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
+      "spirit_id": "kahlua",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "bloody-mary::vodka",
+      "cocktail_id": "recipe/vodka/RECIPE_BLOODY_MARY.md",
+      "spirit_id": "vodka",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "cosmopolitan::vodka",
+      "cocktail_id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
+      "spirit_id": "vodka",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "cosmopolitan::cointreau",
+      "cocktail_id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
+      "spirit_id": "cointreau",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "dirty-shirley::vodka",
+      "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
+      "spirit_id": "vodka",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "john-daly::vodka",
+      "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
+      "spirit_id": "vodka",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "moscow-mule::vodka",
+      "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
+      "spirit_id": "vodka",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "salty-dog::vodka",
+      "cocktail_id": "recipe/vodka/RECIPE_SALTY_DOG.md",
+      "spirit_id": "vodka",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "sea-breeze::vodka",
+      "cocktail_id": "recipe/vodka/RECIPE_SEA_BREEZE.md",
+      "spirit_id": "vodka",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "sex-on-the-beach::vodka",
+      "cocktail_id": "recipe/vodka/RECIPE_SEX_ON_THE_BEACH.md",
+      "spirit_id": "vodka",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "sex-on-the-beach::peachtree",
+      "cocktail_id": "recipe/vodka/RECIPE_SEX_ON_THE_BEACH.md",
+      "spirit_id": "peachtree",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "vodka-collins::vodka",
+      "cocktail_id": "recipe/vodka/RECIPE_VODKA_COLLINS.md",
+      "spirit_id": "vodka",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "vodka-sour::vodka",
+      "cocktail_id": "recipe/vodka/RECIPE_VODKA_SOUR.md",
+      "spirit_id": "vodka",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "vodka-tonic::vodka",
+      "cocktail_id": "recipe/vodka/RECIPE_VODKA_TONIC.md",
+      "spirit_id": "vodka",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "godfather::whisky",
+      "cocktail_id": "recipe/whisky/RECIPE_GODFATHER.md",
+      "spirit_id": "whisky",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "godfather::vodka",
+      "cocktail_id": "recipe/whisky/RECIPE_GODFATHER.md",
+      "spirit_id": "vodka",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "godfather::amaretto",
+      "cocktail_id": "recipe/whisky/RECIPE_GODFATHER.md",
+      "spirit_id": "amaretto",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "gold-rush::whisky",
+      "cocktail_id": "recipe/whisky/RECIPE_GOLD_RUSH.md",
+      "spirit_id": "whisky",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "highball::whisky",
+      "cocktail_id": "recipe/whisky/RECIPE_HIGHBALL.md",
+      "spirit_id": "whisky",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "hot-toddy::whisky",
+      "cocktail_id": "recipe/whisky/RECIPE_HOT_TODDY.md",
+      "spirit_id": "whisky",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "irish-coffee::whisky",
+      "cocktail_id": "recipe/whisky/RECIPE_IRISH_COFFEE.md",
+      "spirit_id": "whisky",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "lynchburg-lemonade::whisky",
+      "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
+      "spirit_id": "whisky",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "lynchburg-lemonade::cointreau",
+      "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
+      "spirit_id": "cointreau",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "manhattan::whisky",
+      "cocktail_id": "recipe/whisky/RECIPE_MANHATTAN.md",
+      "spirit_id": "whisky",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "manhattan::sweet_vermouth",
+      "cocktail_id": "recipe/whisky/RECIPE_MANHATTAN.md",
+      "spirit_id": "sweet_vermouth",
+      "is_primary": false,
+      "scope": "base"
+    },
+    {
+      "id": "mint-julep::whisky",
+      "cocktail_id": "recipe/whisky/RECIPE_MINT_JULEP.md",
+      "spirit_id": "whisky",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "old-fashioned::whisky",
+      "cocktail_id": "recipe/whisky/RECIPE_OLD_FASHIONED.md",
+      "spirit_id": "whisky",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "old-fashioned::calvados",
+      "cocktail_id": "recipe/whisky/RECIPE_OLD_FASHIONED.md",
+      "spirit_id": "calvados",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "whiskey-sour::whisky",
+      "cocktail_id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
+      "spirit_id": "whisky",
+      "is_primary": true,
+      "scope": "base"
+    },
+    {
+      "id": "whiskey-sour::amaretto",
+      "cocktail_id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
+      "spirit_id": "amaretto",
+      "is_primary": false,
+      "scope": "variant"
+    },
+    {
+      "id": "whisky-apple::whisky",
+      "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
+      "spirit_id": "whisky",
+      "is_primary": true,
+      "scope": "base"
+    }
+  ]
+}

@@ -19,8 +19,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Offline-bundled Marked.js & Bundled Recipes -->
     <script src="./vendor/marked.min.js"></script>
-    <script src="./bundled-db.js?v=mxu8vfo3"></script>
-    <script src="./bundled-recipes.js?v=mxu8vfo3"></script>
+    <script src="./bundled-db.js?v=mxuelst6"></script>
+    <script src="./bundled-recipes.js?v=mxuelst6"></script>
     <style>
         :root {
             --primary: #B45309;
@@ -4216,7 +4216,7 @@
                     <div class="home-stat-value" id="home-stat-ready">0잔</div>
                     <div class="home-stat-label">바로 제조 가능</div>
                 </button>
-                <button class="home-stat-tile" onclick="openRecipesMenu({ category: 'all', glassType: 'all' })">
+                <button class="home-stat-tile" onclick="openRecipesMenu({ drinkType: 'all', glassCode: 'all', spiritTag: 'all' })">
                     <div class="home-stat-value sky" id="home-stat-total">0종</div>
                     <div class="home-stat-label">전체 칵테일</div>
                 </button>
@@ -4268,12 +4268,13 @@
         <div class="home-section-block">
             <div class="home-section-header">
                 <h2>🥃 바 캐비닛 탐색</h2>
-                <button class="home-more-link" onclick="openRecipesMenu({ category: 'all', glassType: 'all' })">전체 메뉴 →</button>
+                <button class="home-more-link" onclick="openRecipesMenu({ drinkType: 'all', glassCode: 'all', spiritTag: 'all' })">전체 메뉴 →</button>
             </div>
             <div class="bar-cabinet-card">
                 <div class="cabinet-seg-tabs" id="home-cabinet-tabs">
-                    <button class="cabinet-seg-btn active" data-cabinet="base" onclick="setHomeCabinetTab('base')">🍸 베이스 기주별</button>
-                    <button class="cabinet-seg-btn" data-cabinet="glass" onclick="setHomeCabinetTab('glass')">🥃 글라스별</button>
+                    <button class="cabinet-seg-btn active" data-cabinet="glass" onclick="setHomeCabinetTab('glass')">🥂 글라스별</button>
+                    <button class="cabinet-seg-btn" data-cabinet="spirit" onclick="setHomeCabinetTab('spirit')">🏷️ 기주 태그별</button>
+                    <button class="cabinet-seg-btn" data-cabinet="mocktail" onclick="openRecipesMenu({ drinkType: 'mocktail' })">🍃 목테일</button>
                 </div>
                 <div id="home-cabinet-grid" class="home-cat-grid"></div>
             </div>
@@ -4283,7 +4284,7 @@
         <div class="home-section-block">
             <div class="home-section-header">
                 <h2 id="home-recent-heading">🕘 최근에 본 칵테일</h2>
-                <button class="home-more-link" onclick="openRecipesMenu({ category: 'all', sortMode: currentSortMode })">전체 목록 →</button>
+                <button class="home-more-link" onclick="openRecipesMenu({ drinkType: 'all', glassCode: 'all', spiritTag: 'all', sortMode: currentSortMode })">전체 목록 →</button>
             </div>
             <div class="home-sort-tabs" id="home-sort-tabs">
                 <button class="home-sort-tab active" data-sort="recent_viewed" onclick="setSortMode('recent_viewed')">🕘 최근에 본 (30초+)</button>
@@ -4349,13 +4350,16 @@
             </button>
         </div>
 
-        <!-- Filter & Sort Controls -->
+        <!-- Filter & Sort Controls (DB-Driven: 알코올/목테일 · 글라스 · 기주 태그 · 정렬) -->
         <div class="filter-controls">
-            <div class="category-tabs" id="category-tabs">
-                <button class="category-tab active" onclick="filterByCategory('all')">전체 보기</button>
+            <div class="category-tabs" id="drink-type-tabs">
+                <button class="category-tab active" onclick="filterByMenuDrinkType('all')">전체</button>
             </div>
             <div class="glass-tabs" id="glass-tabs">
-                <button class="glass-tab active" onclick="filterByGlassType('all')">전체 글라스</button>
+                <button class="glass-tab active" onclick="filterByGlassCode('all')">전체 글라스</button>
+            </div>
+            <div class="category-tabs" id="spirit-tag-tabs">
+                <button class="category-tab active" onclick="filterBySpiritTag('all')">🏷️ 전체 기주</button>
             </div>
             <div class="sort-tabs" id="sort-tabs">
                 <button class="sort-tab active" data-sort="recent_viewed" onclick="setSortMode('recent_viewed')">🕘 최근에 본</button>
@@ -4368,7 +4372,7 @@
         <div class="search-container">
             <div class="search-wrapper">
                 <span class="search-icon">🔍</span>
-                <input type="text" id="search-input" placeholder="칵테일 이름, 베이스 기주, 재료 이름으로 검색해보세요...">
+                <input type="text" id="search-input" placeholder="칵테일 이름, 기주 태그(#위스키·코인트로), 재료(자몽·사과주스·꿀)로 검색...">
             </div>
         </div>
 
@@ -4509,19 +4513,22 @@
     let currentTab = 'home';        // 'home' | 'mybar' | 'finder' | 'recipes' | 'settings'
 
     let allRecipes = [];
-    let currentCategory = 'all';
-    let currentGlassType = 'all';   // 'all' | '하이볼 글라스' | '칵테일 글라스' | '온더락 글라스'
+    let currentMenuDrinkType = 'all'; // 'all' | 'alcoholic' | 'mocktail'
+    let currentGlassCode = 'all';     // 'all' | 'highball' | 'cocktail' | 'rocks' | 'hot_mug'
+    let currentSpiritTag = 'all';     // 'all' | master_ingredients.id (e.g. 'whisky', 'vodka', 'cointreau')
 
     // =========================================================================
-    // NORMALIZED RELATIONAL DATABASE LAYER (CocktailDB · IndexedDB v1)
+    // NORMALIZED RELATIONAL DATABASE LAYER (CocktailDB · IndexedDB v2)
     // Tables:
-    //   1. master_ingredients  (PK: id)                - 관리대상 재료
-    //   2. homebar_ingredients (PK/FK: ingredient_id)  - 홈바 등록 재료
-    //   3. master_cocktails    (PK: id)                - 관리대상 칵테일
-    //   4. cocktail_ingredients(PK: id, FKs: cocktail_id, ingredient_id)
+    //   1. glass_types          (PK: code)                 - 글라스 분류
+    //   2. master_ingredients   (PK: id)                   - 관리대상 재료
+    //   3. homebar_ingredients  (PK/FK: ingredient_id)     - 홈바 등록 재료
+    //   4. master_cocktails     (PK: id, FK: glass_code)   - 관리대상 칵테일
+    //   5. cocktail_ingredients (FK: cocktail_id, ing_id)  - 칵테일-재료 매핑
+    //   6. cocktail_spirit_tags (FK: cocktail_id, spirit)  - 칵테일-기주 태그
     // =========================================================================
     const COCKTAIL_IDB_NAME = 'CocktailDB';
-    const COCKTAIL_IDB_VERSION = 1;
+    const COCKTAIL_IDB_VERSION = 2;
     const HOMEBAR_DB_MIRROR_KEY = 'cocktail_db_homebar_v1';
     const LEGACY_MY_BAR_KEY = 'cocktail_my_bar_items_v1';
     const FINDER_STORAGE_KEY = 'cocktail_finder_selected_v2';
@@ -4529,17 +4536,31 @@
     const CocktailDB = (() => {
         const bundled = (window.BUNDLED_DB && window.BUNDLED_DB.tables)
             ? window.BUNDLED_DB
-            : { schema_version: 1, db_hash: '', ingredient_categories: [], cocktail_categories: [], tables: { master_ingredients: [], master_cocktails: [], cocktail_ingredients: [] } };
+            : { schema_version: 2, db_hash: '', ingredient_categories: [], cocktail_categories: [], glass_types: [], drink_types: [], tables: { glass_types: [], master_ingredients: [], master_cocktails: [], cocktail_ingredients: [], cocktail_spirit_tags: [] } };
 
         const ingredientCategories = [...(bundled.ingredient_categories || [])].sort((a, b) => a.sort_order - b.sort_order);
         const cocktailCategories = [...(bundled.cocktail_categories || [])].sort((a, b) => a.sort_order - b.sort_order);
+        const glassTypes = [...(bundled.glass_types || bundled.tables.glass_types || [])].sort((a, b) => a.sort_order - b.sort_order);
+        const drinkTypes = [...(bundled.drink_types || bundled.tables.drink_types || [])].sort((a, b) => a.sort_order - b.sort_order);
 
         const masterIngredients = [...(bundled.tables.master_ingredients || [])].sort((a, b) => a.sort_order - b.sort_order);
         const masterCocktails = [...(bundled.tables.master_cocktails || [])];
         const cocktailIngredients = [...(bundled.tables.cocktail_ingredients || [])];
+        const cocktailSpiritTags = [...(bundled.tables.cocktail_spirit_tags || [])];
 
+        const glassByCode = new Map(glassTypes.map(g => [g.code, g]));
         const ingredientById = new Map(masterIngredients.map(r => [r.id, r]));
         const cocktailById = new Map(masterCocktails.map(r => [r.id, r]));
+
+        // Index: spirit_id -> Set<cocktail_id>
+        const cocktailIdsBySpirit = new Map();
+        const spiritTagsByCocktail = new Map();
+        for (const row of cocktailSpiritTags) {
+            if (!cocktailIdsBySpirit.has(row.spirit_id)) cocktailIdsBySpirit.set(row.spirit_id, new Set());
+            cocktailIdsBySpirit.get(row.spirit_id).add(row.cocktail_id);
+            if (!spiritTagsByCocktail.has(row.cocktail_id)) spiritTagsByCocktail.set(row.cocktail_id, []);
+            spiritTagsByCocktail.get(row.cocktail_id).push(row);
+        }
 
         // Index: cocktail_id -> Map<variant_id, cocktail_ingredients[]>
         const ingRowsByCocktail = new Map();
@@ -4623,6 +4644,9 @@
                     const req = indexedDB.open(COCKTAIL_IDB_NAME, COCKTAIL_IDB_VERSION);
                     req.onupgradeneeded = (e) => {
                         const db = e.target.result;
+                        if (!db.objectStoreNames.contains('glass_types')) {
+                            db.createObjectStore('glass_types', { keyPath: 'code' });
+                        }
                         if (!db.objectStoreNames.contains('master_ingredients')) {
                             const st = db.createObjectStore('master_ingredients', { keyPath: 'id' });
                             st.createIndex('by_category', 'category_code', { unique: false });
@@ -4632,12 +4656,18 @@
                         }
                         if (!db.objectStoreNames.contains('master_cocktails')) {
                             const st = db.createObjectStore('master_cocktails', { keyPath: 'id' });
-                            st.createIndex('by_base', 'base_category_code', { unique: false });
+                            st.createIndex('by_glass', 'glass_code', { unique: false });
+                            st.createIndex('by_drink_type', 'drink_type', { unique: false });
                         }
                         if (!db.objectStoreNames.contains('cocktail_ingredients')) {
                             const st = db.createObjectStore('cocktail_ingredients', { keyPath: 'id' });
                             st.createIndex('by_cocktail', 'cocktail_id', { unique: false });
                             st.createIndex('by_ingredient', 'ingredient_id', { unique: false });
+                        }
+                        if (!db.objectStoreNames.contains('cocktail_spirit_tags')) {
+                            const st = db.createObjectStore('cocktail_spirit_tags', { keyPath: 'id' });
+                            st.createIndex('by_cocktail', 'cocktail_id', { unique: false });
+                            st.createIndex('by_spirit', 'spirit_id', { unique: false });
                         }
                     };
                     req.onsuccess = (e) => {
@@ -4691,9 +4721,11 @@
         async function initIndexedDB() {
             const db = await openIndexedDB();
             if (!db) return;
+            await replaceStoreRows(db, 'glass_types', glassTypes);
             await replaceStoreRows(db, 'master_ingredients', masterIngredients);
             await replaceStoreRows(db, 'master_cocktails', masterCocktails);
             await replaceStoreRows(db, 'cocktail_ingredients', cocktailIngredients);
+            await replaceStoreRows(db, 'cocktail_spirit_tags', cocktailSpiritTags);
 
             const idbHomebar = await readAllStoreRows(db, 'homebar_ingredients');
             const hasMirror = !!localStorage.getItem(HOMEBAR_DB_MIRROR_KEY);
@@ -4806,18 +4838,60 @@
         }
 
         return {
-            schemaVersion: bundled.schema_version || 1,
+            schemaVersion: bundled.schema_version || 2,
             dbHash: bundled.db_hash || '',
             ingredientCategories,
             cocktailCategories,
+            glassTypes,
+            drinkTypes,
             masterIngredients,
             masterCocktails,
             cocktailIngredients,
+            cocktailSpiritTags,
             defaultHomebarIds,
             commonPantryIds,
 
+            getGlass(code) { return glassByCode.get(code) || null; },
             getIngredient(id) { return ingredientById.get(id) || null; },
             getCocktail(id) { return cocktailById.get(id) || null; },
+            getCocktailSpiritTags(cocktailId) {
+                const rows = spiritTagsByCocktail.get(cocktailId) || [];
+                return rows.map(r => ({ ...r, ingredient: ingredientById.get(r.spirit_id) })).filter(r => r.ingredient);
+            },
+            hasSpiritTag(cocktailId, spiritId) {
+                const s = cocktailIdsBySpirit.get(spiritId);
+                return Boolean(s && s.has(cocktailId));
+            },
+            getSpiritTagSummary() {
+                const list = [];
+                for (const [spiritId, idSet] of cocktailIdsBySpirit.entries()) {
+                    const ing = ingredientById.get(spiritId);
+                    if (!ing) continue;
+                    list.push({ spirit_id: spiritId, ingredient: ing, count: idSet.size });
+                }
+                return list.sort((a, b) => b.count - a.count || a.ingredient.sort_order - b.ingredient.sort_order);
+            },
+            cocktailMatchesQuery(cocktailId, queryLower) {
+                if (!queryLower) return true;
+                const c = cocktailById.get(cocktailId);
+                if (!c) return false;
+                if (c.glass_label.toLowerCase().includes(queryLower)) return true;
+                for (const sid of (c.all_spirit_tags || [])) {
+                    const ing = ingredientById.get(sid);
+                    if (!ing) continue;
+                    if (ing.name.toLowerCase().includes(queryLower) || ing.short_name.toLowerCase().includes(queryLower) || (ing.aliases || []).some(a => a.toLowerCase().includes(queryLower))) {
+                        return true;
+                    }
+                }
+                for (const iid of (c.ingredient_ids || [])) {
+                    const ing = ingredientById.get(iid);
+                    if (!ing) continue;
+                    if (ing.name.toLowerCase().includes(queryLower) || ing.short_name.toLowerCase().includes(queryLower) || (ing.aliases || []).some(a => a.toLowerCase().includes(queryLower))) {
+                        return true;
+                    }
+                }
+                return false;
+            },
             getHomebarRows() {
                 return homebarRows.map(r => ({ ...r, ingredient: ingredientById.get(r.ingredient_id) })).filter(r => r.ingredient);
             },
@@ -4876,11 +4950,13 @@
             },
             getStats() {
                 return {
-                    storageEngine: idbReady ? 'IndexedDB (CocktailDB v1)' : 'LocalStorage Mirror',
+                    storageEngine: idbReady ? 'IndexedDB (CocktailDB v2)' : 'LocalStorage Mirror',
+                    glassTypes: glassTypes.length,
                     masterIngredients: masterIngredients.length,
                     homebarIngredients: homebarRows.length,
                     masterCocktails: masterCocktails.length,
                     cocktailIngredients: cocktailIngredients.length,
+                    cocktailSpiritTags: cocktailSpiritTags.length,
                     dbHash: bundled.db_hash || ''
                 };
             },
@@ -4890,10 +4966,12 @@
                     schema_version: COCKTAIL_IDB_VERSION,
                     exported_at: new Date().toISOString(),
                     tables: {
+                        glass_types: glassTypes,
                         master_ingredients: masterIngredients,
                         homebar_ingredients: homebarRows,
                         master_cocktails: masterCocktails,
-                        cocktail_ingredients: cocktailIngredients
+                        cocktail_ingredients: cocktailIngredients,
+                        cocktail_spirit_tags: cocktailSpiritTags
                     }
                 }, null, 2);
             }
@@ -4901,6 +4979,7 @@
     })();
 
     function getGlassIcon(glassType) {
+        if (/핫|머그/.test(glassType || '')) return '☕';
         if (/온더락/.test(glassType || '')) return '🥃';
         if (/칵테일/.test(glassType || '')) return '🍸';
         return '🥂';
@@ -4940,7 +5019,7 @@
     let finderTableSortDir = 'asc';    // 'asc' | 'desc'
     let finderHighlightIndex = -1;
     let homebarSearchQuery = '';
-    let homeCabinetTab = 'base';       // 'base' | 'glass'
+    let homeCabinetTab = 'glass';      // 'glass' | 'spirit'
 
     function saveFinderSelectedKeys() {
         // Strict referential integrity: keep only ingredients currently registered in homebar_ingredients
@@ -4967,7 +5046,6 @@
 
     const grid = document.getElementById('recipe-grid');
     const searchInput = document.getElementById('search-input');
-    const categoryTabsContainer = document.getElementById('category-tabs');
     const sortTabsContainer = document.getElementById('sort-tabs');
     const modal = document.getElementById('recipe-modal');
     const modalBody = document.getElementById('modal-body');
@@ -6149,7 +6227,11 @@
         const time = extractMeta(/(?:조리\s*시간|소요\s*시간)[^*:\n]*[:*]+\s*([^\n*]+)/i, '15분');
         const difficulty = extractMeta(/난이도[^*:\n]*[:*]+\s*([^\n*]+)/i, '쉬움');
         const category = extractMeta(/^[*-]\s*\*\*(?:분류|카테고리)[^:\n]*:\*\*\s*([^\n*]+)/im, folderCategory);
-        let glassType = extractMeta(/(?:글라스|잔\s*종류|추천\s*글라스)[^*:\n]*[:*]+\s*([^\n*]+)/i, '');
+        const dbCocktailRow = CocktailDB.getCocktail(filePath);
+        let glassCode = dbCocktailRow ? dbCocktailRow.glass_code : '';
+        let glassType = dbCocktailRow
+            ? dbCocktailRow.glass_label
+            : extractMeta(/^[*-]\s*\*\*(?:글라스|잔\s*종류|추천\s*글라스)[^:\n]*:\*\*\s*([^\n*]+)/im, '');
         const addedAtMs = addedAt ? (Date.parse(addedAt) || 0) : 0;
 
         const commentMatch = mdContent.match(/^[*-]?\s*\*\*?(?:코멘트|메모|피드백|노트|comment)[^*:\n\r]*[:*]+[ \t]*([^\r\n]+)/im);
@@ -6299,13 +6381,25 @@
 
         if (!glassType) {
             const firstContainer = (containers[0] && containers[0].name) ? containers[0].name : '';
-            if (/온더락|올드\s*패션드|락\s*글라스/i.test(firstContainer)) {
+            if (/핫|머그|내열/i.test(firstContainer)) {
+                glassType = '핫 글라스 · 머그';
+                glassCode = 'hot_mug';
+            } else if (/온더락|올드\s*패션드|락\s*글라스/i.test(firstContainer)) {
                 glassType = '온더락 글라스';
-            } else if (/칵테일|마티니|쿠페|허리케인|고블렛/i.test(firstContainer)) {
+                glassCode = 'rocks';
+            } else if (/칵테일|마티니|쿠페/i.test(firstContainer)) {
                 glassType = '칵테일 글라스';
+                glassCode = 'cocktail';
             } else {
                 glassType = '하이볼 글라스';
+                glassCode = 'highball';
             }
+        }
+        if (!glassCode) {
+            if (/핫|머그/.test(glassType)) glassCode = 'hot_mug';
+            else if (/온더락/.test(glassType)) glassCode = 'rocks';
+            else if (/칵테일/.test(glassType)) glassCode = 'cocktail';
+            else glassCode = 'highball';
         }
 
         // Parse ## 🔗 출처 및 레퍼런스 (Sources) section for clickable links & AI version tags
@@ -6349,6 +6443,7 @@
             baseServings,
             difficulty,
             category,
+            glassCode,
             glassType,
             ingredients,
             auxVariables,
@@ -6791,7 +6886,7 @@
         renderHomeDashboard();
     }
 
-    function openRecipesMenu({ category = 'all', glassType = 'all', sortMode = null, focusMyBar = false } = {}) {
+    function openRecipesMenu({ drinkType = 'all', glassCode = 'all', spiritTag = 'all', sortMode = null, focusMyBar = false } = {}) {
         if (focusMyBar) {
             navigateToTab('mybar');
             setTimeout(() => {
@@ -6800,8 +6895,9 @@
             }, 80);
             return;
         }
-        currentCategory = category;
-        currentGlassType = glassType;
+        currentMenuDrinkType = ['all', 'alcoholic', 'mocktail'].includes(drinkType) ? drinkType : 'all';
+        currentGlassCode = glassCode || 'all';
+        currentSpiritTag = spiritTag || 'all';
         if (sortMode && ['recent_viewed', 'newly_added', 'most_viewed', 'name_asc'].includes(sortMode)) {
             currentSortMode = sortMode;
             try { localStorage.setItem(SORT_MODE_KEY, sortMode); } catch (_) {}
@@ -6814,15 +6910,19 @@
     function updateRecipesViewHeading() {
         const titleEl = document.getElementById('recipes-view-title');
         if (!titleEl) return;
-        if (currentCategory !== 'all' && currentGlassType !== 'all') {
-            titleEl.textContent = `🍸 ${currentCategory} · ${currentGlassType}`;
-        } else if (currentGlassType !== 'all') {
-            titleEl.textContent = `${getGlassIcon(currentGlassType)} ${currentGlassType} 칵테일`;
-        } else if (currentCategory !== 'all') {
-            titleEl.textContent = `📖 ${currentCategory} 메뉴`;
-        } else {
-            titleEl.textContent = '📖 전체 칵테일 메뉴';
+        const parts = [];
+        if (currentMenuDrinkType === 'mocktail') parts.push('🍃 목테일');
+        else if (currentMenuDrinkType === 'alcoholic') parts.push('🥃 알코올');
+
+        if (currentGlassCode !== 'all') {
+            const g = CocktailDB.getGlass(currentGlassCode);
+            if (g) parts.push(`${g.icon} ${g.short_label}`);
         }
+        if (currentSpiritTag !== 'all') {
+            const sp = CocktailDB.getIngredient(currentSpiritTag);
+            if (sp) parts.push(`#${sp.short_name}`);
+        }
+        titleEl.textContent = parts.length > 0 ? `📖 ${parts.join(' · ')} 메뉴` : '📖 전체 칵테일 메뉴';
     }
 
     // =========================================================================
@@ -7513,7 +7613,7 @@
     // REDESIGNED COCKTAIL LOUNGE HOME DASHBOARD
     // =========================================================================
     function setHomeCabinetTab(tab) {
-        homeCabinetTab = tab === 'glass' ? 'glass' : 'base';
+        homeCabinetTab = tab === 'spirit' ? 'spirit' : 'glass';
         document.querySelectorAll('#home-cabinet-tabs .cabinet-seg-btn[data-cabinet]').forEach(btn => {
             btn.classList.toggle('active', btn.getAttribute('data-cabinet') === homeCabinetTab);
         });
@@ -7524,32 +7624,21 @@
         const gridEl = document.getElementById('home-cabinet-grid');
         if (!gridEl) return;
 
-        if (homeCabinetTab === 'glass') {
-            const glassOrder = ['하이볼 글라스', '칵테일 글라스', '온더락 글라스'];
-            const existingGlasses = Array.from(new Set(allRecipes.map(r => r.glassType))).filter(Boolean);
-            const orderedGlasses = [
-                ...glassOrder.filter(g => existingGlasses.includes(g)),
-                ...existingGlasses.filter(g => !glassOrder.includes(g))
-            ];
-            gridEl.innerHTML = orderedGlasses.map(gl => {
-                const cnt = allRecipes.filter(r => r.glassType === gl).length;
-                const ic = getGlassIcon(gl);
-                const safeGl = gl.replace(/'/g, "\\'");
-                return `
-                    <button class="home-cat-chip" onclick="openRecipesMenu({ category: 'all', glassType: '${safeGl}' })">
-                        <span>${ic} ${gl}</span>
-                        <span class="home-cat-count">${cnt}</span>
-                    </button>
-                `;
-            }).join('');
+        if (homeCabinetTab === 'spirit') {
+            const tagSummary = CocktailDB.getSpiritTagSummary();
+            gridEl.innerHTML = tagSummary.map(item => `
+                <button class="home-cat-chip" onclick="openRecipesMenu({ spiritTag: '${item.spirit_id}' })">
+                    <span>${item.ingredient.icon} #${item.ingredient.short_name}</span>
+                    <span class="home-cat-count">${item.count}</span>
+                </button>
+            `).join('');
         } else {
-            gridEl.innerHTML = CocktailDB.cocktailCategories.map(cat => {
-                const cnt = allRecipes.filter(r => r.category === cat.label).length;
+            gridEl.innerHTML = CocktailDB.glassTypes.map(gl => {
+                const cnt = CocktailDB.masterCocktails.filter(c => c.glass_code === gl.code).length;
                 if (cnt === 0) return '';
-                const safeCat = cat.label.replace(/'/g, "\\'");
                 return `
-                    <button class="home-cat-chip" onclick="openRecipesMenu({ category: '${safeCat}' })">
-                        <span>${cat.icon} ${cat.label}</span>
+                    <button class="home-cat-chip" onclick="openRecipesMenu({ glassCode: '${gl.code}' })">
+                        <span>${gl.icon} ${gl.label}</span>
                         <span class="home-cat-count">${cnt}</span>
                     </button>
                 `;
@@ -8046,9 +8135,9 @@
 
             <!-- CARD 4: RELATIONAL DB TABLES & SYNC -->
             <div class="settings-card">
-                <div class="settings-card-title">🗄️ 로컬 데이터베이스 (CocktailDB) 테이블 현황</div>
+                <div class="settings-card-title">🗄️ 로컬 데이터베이스 (CocktailDB v2) 테이블 현황</div>
                 <p class="settings-card-desc">
-                    재료와 칵테일 관계는 정규화된 4개 테이블로 저장·관리됩니다. (${CocktailDB.getStats().storageEngine})
+                    재료·글라스·기주 태그·칵테일 관계는 정규화된 6개 DB 테이블로 관리됩니다. (${CocktailDB.getStats().storageEngine})
                 </p>
                 <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.5rem; margin-bottom:0.85rem;">
                     <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.65rem 0.75rem;">
@@ -8062,6 +8151,14 @@
                     <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.65rem 0.75rem;">
                         <div style="font-size:0.72rem; font-weight:700; color:#64748B;">master_cocktails</div>
                         <div style="font-size:0.84rem; font-weight:800; color:#0F172A;">관리대상 칵테일 · ${CocktailDB.getStats().masterCocktails}건</div>
+                    </div>
+                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.65rem 0.75rem;">
+                        <div style="font-size:0.72rem; font-weight:700; color:#64748B;">glass_types</div>
+                        <div style="font-size:0.84rem; font-weight:800; color:#0F172A;">글라스 분류 · ${CocktailDB.getStats().glassTypes}종</div>
+                    </div>
+                    <div style="background:#FEF3C7; border:1px solid #FDE68A; border-radius:10px; padding:0.65rem 0.75rem;">
+                        <div style="font-size:0.72rem; font-weight:700; color:#92400E;">cocktail_spirit_tags</div>
+                        <div style="font-size:0.84rem; font-weight:800; color:#78350F;">기주 태그 매핑 · ${CocktailDB.getStats().cocktailSpiritTags}건</div>
                     </div>
                     <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.65rem 0.75rem;">
                         <div style="font-size:0.72rem; font-weight:700; color:#64748B;">cocktail_ingredients</div>
@@ -8107,31 +8204,48 @@
     }
 
     function setupFilterTabs() {
-        let catHtml = `<button class="category-tab ${currentCategory === 'all' ? 'active' : ''}" onclick="filterByCategory('all')">전체 (${allRecipes.length})</button>`;
-        CocktailDB.cocktailCategories.forEach(cat => {
-            const count = allRecipes.filter(r => r.category === cat.label).length;
-            if (count === 0) return;
-            catHtml += `<button class="category-tab ${currentCategory === cat.label ? 'active' : ''}" onclick="filterByCategory('${cat.label}')">${cat.icon} ${cat.label} (${count})</button>`;
-        });
-        categoryTabsContainer.innerHTML = catHtml;
+        // Row 1: 알코올 / 목테일 분류 (DB: master_cocktails.has_alcoholic_variant / has_mocktail_variant)
+        const drinkTabsEl = document.getElementById('drink-type-tabs');
+        if (drinkTabsEl) {
+            const alcCnt = allRecipes.filter(r => {
+                const c = CocktailDB.getCocktail(r.id);
+                return !c || c.has_alcoholic_variant;
+            }).length;
+            const mockCnt = allRecipes.filter(r => {
+                const c = CocktailDB.getCocktail(r.id);
+                return Boolean(c && c.has_mocktail_variant);
+            }).length;
+            drinkTabsEl.innerHTML = `
+                <button class="category-tab ${currentMenuDrinkType === 'all' ? 'active' : ''}" onclick="filterByMenuDrinkType('all')">🍸 전체 (${allRecipes.length})</button>
+                <button class="category-tab ${currentMenuDrinkType === 'alcoholic' ? 'active' : ''}" onclick="filterByMenuDrinkType('alcoholic')">🥃 알코올 칵테일 (${alcCnt})</button>
+                <button class="category-tab ${currentMenuDrinkType === 'mocktail' ? 'active' : ''}" onclick="filterByMenuDrinkType('mocktail')">🍃 목테일 · 무알코올 (${mockCnt})</button>
+            `;
+        }
 
+        // Row 2: 글라스 분류 (DB: glass_types — strict 4-glass enum!)
         const glassTabsContainer = document.getElementById('glass-tabs');
         if (glassTabsContainer) {
-            const glassOrder = ['하이볼 글라스', '칵테일 글라스', '온더락 글라스'];
-            const existingGlasses = Array.from(new Set(allRecipes.map(r => r.glassType))).filter(Boolean);
-            const orderedGlasses = [
-                ...glassOrder.filter(g => existingGlasses.includes(g)),
-                ...existingGlasses.filter(g => !glassOrder.includes(g))
-            ];
-            let glassHtml = `<button class="glass-tab ${currentGlassType === 'all' ? 'active' : ''}" onclick="filterByGlassType('all')">🥂 전체 글라스 (${allRecipes.length})</button>`;
-            orderedGlasses.forEach(gl => {
-                const cnt = allRecipes.filter(r => r.glassType === gl).length;
-                const ic = getGlassIcon(gl);
-                glassHtml += `<button class="glass-tab ${currentGlassType === gl ? 'active' : ''}" onclick="filterByGlassType('${gl}')">${ic} ${gl} (${cnt})</button>`;
+            let glassHtml = `<button class="glass-tab ${currentGlassCode === 'all' ? 'active' : ''}" onclick="filterByGlassCode('all')">🥂 전체 글라스 (${allRecipes.length})</button>`;
+            CocktailDB.glassTypes.forEach(gl => {
+                const cnt = allRecipes.filter(r => r.glassCode === gl.code).length;
+                if (cnt === 0) return;
+                glassHtml += `<button class="glass-tab ${currentGlassCode === gl.code ? 'active' : ''}" onclick="filterByGlassCode('${gl.code}')">${gl.icon} ${gl.label} (${cnt})</button>`;
             });
             glassTabsContainer.innerHTML = glassHtml;
         }
 
+        // Row 3: 기주 태그 필터 (DB: cocktail_spirit_tags — N:M explicit tagging!)
+        const spiritTabsEl = document.getElementById('spirit-tag-tabs');
+        if (spiritTabsEl) {
+            const tagSummary = CocktailDB.getSpiritTagSummary();
+            let spiritHtml = `<button class="category-tab ${currentSpiritTag === 'all' ? 'active' : ''}" onclick="filterBySpiritTag('all')">🏷️ 전체 기주</button>`;
+            tagSummary.forEach(item => {
+                spiritHtml += `<button class="category-tab ${currentSpiritTag === item.spirit_id ? 'active' : ''}" onclick="filterBySpiritTag('${item.spirit_id}')">${item.ingredient.icon} #${item.ingredient.short_name} (${item.count})</button>`;
+            });
+            spiritTabsEl.innerHTML = spiritHtml;
+        }
+
+        // Row 4: 정렬
         if (sortTabsContainer) {
             sortTabsContainer.innerHTML = `
                 <button class="sort-tab ${currentSortMode === 'recent_viewed' ? 'active' : ''}" data-sort="recent_viewed" onclick="setSortMode('recent_viewed')">🕘 최근에 본</button>
@@ -8142,15 +8256,23 @@
         }
     }
 
-    function filterByCategory(cat) {
-        currentCategory = cat;
+    function filterByMenuDrinkType(type) {
+        currentMenuDrinkType = ['all', 'alcoholic', 'mocktail'].includes(type) ? type : 'all';
         updateRecipesViewHeading();
         setupFilterTabs();
         applyFilter();
     }
 
-    function filterByGlassType(glass) {
-        currentGlassType = glass;
+    function filterByGlassCode(code) {
+        currentGlassCode = code || 'all';
+        updateRecipesViewHeading();
+        setupFilterTabs();
+        applyFilter();
+    }
+
+    function filterBySpiritTag(spiritId, event) {
+        if (event) event.stopPropagation();
+        currentSpiritTag = (currentSpiritTag === spiritId && spiritId !== 'all') ? 'all' : (spiritId || 'all');
         updateRecipesViewHeading();
         setupFilterTabs();
         applyFilter();
@@ -8162,16 +8284,27 @@
         const viewCounts = getViewCountsMap();
 
         const filtered = allRecipes.filter(r => {
-            const matchCategory = currentCategory === 'all' || r.category === currentCategory;
-            const matchGlass = currentGlassType === 'all' || r.glassType === currentGlassType;
+            const dbRow = CocktailDB.getCocktail(r.id);
+
+            let matchDrinkType = true;
+            if (currentMenuDrinkType === 'mocktail') {
+                matchDrinkType = Boolean(dbRow && dbRow.has_mocktail_variant);
+            } else if (currentMenuDrinkType === 'alcoholic') {
+                matchDrinkType = !dbRow || dbRow.has_alcoholic_variant;
+            }
+
+            const matchGlass = currentGlassCode === 'all' || r.glassCode === currentGlassCode;
+            const matchSpiritTag = currentSpiritTag === 'all' || CocktailDB.hasSpiritTag(r.id, currentSpiritTag);
+
             const matchSearch = !query ||
                 r.title.toLowerCase().includes(query) ||
                 r.description.toLowerCase().includes(query) ||
-                (r.category && r.category.toLowerCase().includes(query)) ||
                 (r.glassType && r.glassType.toLowerCase().includes(query)) ||
                 (r.comment && r.comment.toLowerCase().includes(query)) ||
+                CocktailDB.cocktailMatchesQuery(r.id, query) ||
                 r.ingredients.some(i => i.name.toLowerCase().includes(query));
-            return matchCategory && matchGlass && matchSearch;
+
+            return matchDrinkType && matchGlass && matchSpiritTag && matchSearch;
         });
 
         const sorted = sortRecipeList(filtered, currentSortMode, recentViews, viewCounts);
@@ -8191,22 +8324,23 @@
 
         const nowMs = Date.now();
         grid.innerHTML = items.map(recipe => {
+            const dbRow = CocktailDB.getCocktail(recipe.id);
             const commentHtml = recipe.comment
                 ? `<div class="card-comment-snippet">💬 ${recipe.comment}</div>`
                 : '';
 
-            const variationCount = (recipe.modes ? recipe.modes.length : 0) + (recipe.addons ? recipe.addons.length : 0);
             const isRecent = !!recentViews[recipe.id];
             const viewCount = getEffectiveViewCount(recipe.id, recentViews, viewCounts);
             const isRecentlyAdded = recipe.addedAtMs && (nowMs - recipe.addedAtMs) <= 7 * 86400000;
 
             const pills = [];
-            if (recipe.glassType) {
-                pills.push(`<span class="card-mini-pill pill-glass">${getGlassIcon(recipe.glassType)} ${recipe.glassType}</span>`);
+            const evalDrinkType = currentMenuDrinkType === 'mocktail' ? 'mocktail' : 'alcoholic';
+            const matchEv = evaluateRecipeAgainstMyBar(recipe, evalDrinkType);
+            if (matchEv && matchEv.isReady) {
+                pills.push(`<span class="card-mini-pill pill-make-ready">✅ 홈바 제조 가능</span>`);
             }
-            const alcMatch = evaluateRecipeAgainstMyBar(recipe, 'alcoholic');
-            if (alcMatch && alcMatch.isReady) {
-                pills.unshift(`<span class="card-mini-pill pill-make-ready">✅ 홈바 제조 가능</span>`);
+            if (dbRow && dbRow.has_mocktail_variant) {
+                pills.push(`<span class="card-mini-pill pill-variation">🍃 목테일 지원</span>`);
             }
             if (currentSortMode === 'newly_added' || isRecentlyAdded) {
                 const addedLabel = formatAddedDateLabel(recipe.addedAtMs);
@@ -8217,9 +8351,15 @@
             } else if (isRecent) {
                 pills.push(`<span class="card-mini-pill pill-recent">🕘 ${formatRelativeTimeLabel(recentViews[recipe.id])}${viewCount >= 2 ? ` · ${viewCount}회` : ''}</span>`);
             }
-            if (variationCount > 0) {
-                pills.push(`<span class="card-mini-pill pill-variation">🎛️ 베리에이션 ${variationCount}종</span>`);
-            }
+
+            // Explicit spirit tags from DB table cocktail_spirit_tags (clickable to filter!)
+            const spiritTagRows = CocktailDB.getCocktailSpiritTags(recipe.id).filter(t => t.scope === 'base');
+            const spiritTagsHtml = spiritTagRows.length > 0
+                ? `<div class="card-meta-pills" style="margin-top:0.35rem;">${spiritTagRows.map(t => {
+                    const active = currentSpiritTag === t.spirit_id;
+                    return `<button type="button" class="card-mini-pill" style="cursor:pointer; border:1px solid ${active ? '#0F172A' : '#E2E8F0'}; background:${active ? '#0F172A' : '#F8FAFC'}; color:${active ? '#FDE68A' : '#334155'};" onclick="filterBySpiritTag('${t.spirit_id}', event)">${t.ingredient.icon} #${t.ingredient.short_name}</button>`;
+                }).join('')}</div>`
+                : '';
 
             const miniPillsHtml = pills.length > 0 ? `<div class="card-meta-pills">${pills.join('')}</div>` : '';
 
@@ -8227,22 +8367,30 @@
                 ? `<img class="card-hero-img" src="${recipe.heroImage}" alt="${recipe.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleRecipeImgError(this, '${recipe.icon}')">`
                 : `${recipe.icon}`;
 
+            const glassLabel = (dbRow && dbRow.glass_label) || recipe.glassType || '하이볼 글라스';
+            const glassIcon = getGlassIcon(glassLabel);
+            const openMode = (currentMenuDrinkType === 'mocktail' && dbRow && dbRow.default_mocktail_variant_id)
+                ? dbRow.default_mocktail_variant_id
+                : 'base';
+            const safeId = recipe.id.replace(/'/g, "\\'");
+
             return `
-                <div class="recipe-card" onclick="openRecipe('${recipe.id.replace(/'/g, "\\'")}')">
+                <div class="recipe-card" onclick="openRecipe('${safeId}', true, '${openMode}')">
                     <div class="card-image">
                         ${cardMediaHtml}
-                        <span class="card-badge">${recipe.category}</span>
+                        <span class="card-badge">${glassIcon} ${glassLabel}</span>
                     </div>
                     <div class="card-content">
                         <div>
                             ${miniPillsHtml}
                             <h3>${recipe.title}</h3>
                             <p>${recipe.description}</p>
+                            ${spiritTagsHtml}
                             ${commentHtml}
                         </div>
                         <div class="card-info">
-                            <span>${getGlassIcon(recipe.glassType)} ${recipe.glassType || '하이볼 글라스'}</span>
-                            <span>🍸 기본 ${recipe.baseServings}잔</span>
+                            <span>${glassIcon} ${glassLabel}</span>
+                            <span>${dbRow && dbRow.abv_label ? `🥃 ${dbRow.abv_label}` : `🍸 기본 ${recipe.baseServings}잔`}</span>
                             <span>🕒 ${recipe.time}</span>
                         </div>
                     </div>

@@ -1,8 +1,8 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "table": "cocktail_ingredients",
   "description": "칵테일-재료 관계 매핑 테이블 (FK: cocktail_id -> master_cocktails.id, ingredient_id -> master_ingredients.id)",
-  "generated_at": "2026-12-19T09:57:30.009Z",
+  "generated_at": "2026-12-19T12:36:45.114Z",
   "rows": [
     {
       "id": "calvados-cocktail::base::calvados",
@@ -49,9 +49,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-cocktail::mode-0::apple_juice",
+      "id": "calvados-cocktail::mode_0::apple_juice",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 사과 주스",
@@ -60,9 +60,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-cocktail::mode-0::orange_juice",
+      "id": "calvados-cocktail::mode_0::orange_juice",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -71,9 +71,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-cocktail::mode-0::lemon",
+      "id": "calvados-cocktail::mode_0::lemon",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -126,9 +126,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-collins::mode-0::apple_juice",
+      "id": "calvados-collins::mode_0::apple_juice",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 사과 주스",
@@ -137,9 +137,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-collins::mode-0::lemon",
+      "id": "calvados-collins::mode_0::lemon",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -148,9 +148,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-collins::mode-0::sugar_syrup",
+      "id": "calvados-collins::mode_0::sugar_syrup",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -159,9 +159,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-collins::mode-0::soda",
+      "id": "calvados-collins::mode_0::soda",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -227,9 +227,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-mojito::mode-0::apple_juice",
+      "id": "calvados-mojito::mode_0::apple_juice",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 사과 주스",
@@ -238,9 +238,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-mojito::mode-0::lime",
+      "id": "calvados-mojito::mode_0::lime",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -249,9 +249,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-mojito::mode-0::sugar_syrup",
+      "id": "calvados-mojito::mode_0::sugar_syrup",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -260,9 +260,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-mojito::mode-0::mint",
+      "id": "calvados-mojito::mode_0::mint",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "mint",
       "alt_ingredient_ids": [],
       "raw_label": "생민트 잎",
@@ -271,9 +271,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-mojito::mode-0::soda",
+      "id": "calvados-mojito::mode_0::soda",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -317,9 +317,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-mule::mode-0::apple_juice",
+      "id": "calvados-mule::mode_0::apple_juice",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 사과 주스",
@@ -328,9 +328,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-mule::mode-0::lemon",
+      "id": "calvados-mule::mode_0::lemon",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -339,9 +339,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-mule::mode-0::ginger_ale",
+      "id": "calvados-mule::mode_0::ginger_ale",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 진저에일",
@@ -394,9 +394,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-sidecar::mode-0::calvados",
+      "id": "calvados-sidecar::mode_0::calvados",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "calvados",
       "alt_ingredient_ids": [],
       "raw_label": "깔바도스 (사과 브랜디)",
@@ -405,9 +405,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "calvados-sidecar::mode-0::amaretto",
+      "id": "calvados-sidecar::mode_0::amaretto",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "amaretto",
       "alt_ingredient_ids": [],
       "raw_label": "디사론노 (아마레또 리큐르)",
@@ -416,9 +416,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "calvados-sidecar::mode-1::calvados",
+      "id": "calvados-sidecar::mode_1::calvados",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "calvados",
       "alt_ingredient_ids": [],
       "raw_label": "깔바도스 (사과 브랜디)",
@@ -427,9 +427,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "calvados-sidecar::mode-1::lemon",
+      "id": "calvados-sidecar::mode_1::lemon",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [
         "lime"
@@ -440,9 +440,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-sidecar::mode-1::ginger_ale",
+      "id": "calvados-sidecar::mode_1::ginger_ale",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [
         "tonic",
@@ -454,9 +454,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-sidecar::mode-2::apple_juice",
+      "id": "calvados-sidecar::mode_2::apple_juice",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 사과 주스",
@@ -465,9 +465,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-sidecar::mode-2::orange_juice",
+      "id": "calvados-sidecar::mode_2::orange_juice",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -476,9 +476,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-sidecar::mode-2::lemon",
+      "id": "calvados-sidecar::mode_2::lemon",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -487,9 +487,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-sidecar::mode-2::sugar_syrup",
+      "id": "calvados-sidecar::mode_2::sugar_syrup",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (선택)",
@@ -533,9 +533,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-tonic::mode-0::gin",
+      "id": "calvados-tonic::mode_0::gin",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "gin",
       "alt_ingredient_ids": [],
       "raw_label": "드라이 진",
@@ -544,9 +544,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "calvados-tonic::mode-0::calvados",
+      "id": "calvados-tonic::mode_0::calvados",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "calvados",
       "alt_ingredient_ids": [],
       "raw_label": "깔바도스 (사과 브랜디)",
@@ -555,9 +555,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "calvados-tonic::mode-0::amaretto",
+      "id": "calvados-tonic::mode_0::amaretto",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "amaretto",
       "alt_ingredient_ids": [],
       "raw_label": "디사론노 (아마레또 · 살구씨 리큐르)",
@@ -566,9 +566,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "calvados-tonic::mode-1::calvados",
+      "id": "calvados-tonic::mode_1::calvados",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "calvados",
       "alt_ingredient_ids": [],
       "raw_label": "깔바도스 (사과 브랜디)",
@@ -577,9 +577,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "calvados-tonic::mode-1::lemon",
+      "id": "calvados-tonic::mode_1::lemon",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -588,9 +588,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-tonic::mode-1::sugar_syrup",
+      "id": "calvados-tonic::mode_1::sugar_syrup",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (설탕시럽)",
@@ -599,9 +599,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-tonic::mode-2::apple_juice",
+      "id": "calvados-tonic::mode_2::apple_juice",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 사과 주스",
@@ -610,9 +610,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-tonic::mode-2::tonic",
+      "id": "calvados-tonic::mode_2::tonic",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "tonic",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 토닉워터",
@@ -621,9 +621,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "calvados-tonic::mode-2::lemon",
+      "id": "calvados-tonic::mode_2::lemon",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -676,9 +676,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "honeymoon::mode-0::calvados",
+      "id": "honeymoon::mode_0::calvados",
       "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "calvados",
       "alt_ingredient_ids": [],
       "raw_label": "깔바도스 (사과 브랜디)",
@@ -687,9 +687,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "honeymoon::mode-0::cointreau",
+      "id": "honeymoon::mode_0::cointreau",
       "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cointreau",
       "alt_ingredient_ids": [],
       "raw_label": "코인트로 (오렌지 리큐르)",
@@ -698,9 +698,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "honeymoon::mode-0::amaretto",
+      "id": "honeymoon::mode_0::amaretto",
       "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "amaretto",
       "alt_ingredient_ids": [],
       "raw_label": "디사론노 (아마레또)",
@@ -709,9 +709,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "honeymoon::mode-0::honey",
+      "id": "honeymoon::mode_0::honey",
       "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "honey",
       "alt_ingredient_ids": [],
       "raw_label": "꿀시럽 (꿀 1 : 따뜻한 물 1)",
@@ -720,9 +720,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "honeymoon::mode-0::lemon",
+      "id": "honeymoon::mode_0::lemon",
       "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -775,9 +775,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "bees-knees::mode-0::lemon",
+      "id": "bees-knees::mode_0::lemon",
       "cocktail_id": "recipe/gin/RECIPE_BEES_KNEES.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -786,9 +786,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "bees-knees::mode-0::honey",
+      "id": "bees-knees::mode_0::honey",
       "cocktail_id": "recipe/gin/RECIPE_BEES_KNEES.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "honey",
       "alt_ingredient_ids": [],
       "raw_label": "꿀시럽 (꿀 2 : 물 1)",
@@ -797,9 +797,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "bees-knees::mode-0::soda",
+      "id": "bees-knees::mode_0::soda",
       "cocktail_id": "recipe/gin/RECIPE_BEES_KNEES.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -852,9 +852,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "french-75::mode-0::lemon",
+      "id": "french-75::mode_0::lemon",
       "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -863,9 +863,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "french-75::mode-0::sugar_syrup",
+      "id": "french-75::mode_0::sugar_syrup",
       "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -874,9 +874,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "french-75::mode-0::ginger_ale",
+      "id": "french-75::mode_0::ginger_ale",
       "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 진저에일",
@@ -885,9 +885,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "french-75::mode-0::soda",
+      "id": "french-75::mode_0::soda",
       "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -942,9 +942,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-basil-smash::mode-0::gin",
+      "id": "gin-basil-smash::mode_0::gin",
       "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "gin",
       "alt_ingredient_ids": [],
       "raw_label": "드라이 진",
@@ -953,9 +953,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "gin-basil-smash::mode-0::lemon",
+      "id": "gin-basil-smash::mode_0::lemon",
       "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -964,9 +964,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-basil-smash::mode-0::sugar_syrup",
+      "id": "gin-basil-smash::mode_0::sugar_syrup",
       "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -975,9 +975,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-basil-smash::mode-0::mint",
+      "id": "gin-basil-smash::mode_0::mint",
       "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "mint",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 생민트 잎",
@@ -986,9 +986,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-basil-smash::mode-1::mint",
+      "id": "gin-basil-smash::mode_1::mint",
       "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "mint",
       "alt_ingredient_ids": [
         "basil"
@@ -999,9 +999,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-basil-smash::mode-1::lemon",
+      "id": "gin-basil-smash::mode_1::lemon",
       "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -1010,9 +1010,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-basil-smash::mode-1::sugar_syrup",
+      "id": "gin-basil-smash::mode_1::sugar_syrup",
       "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -1021,9 +1021,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-basil-smash::mode-1::soda",
+      "id": "gin-basil-smash::mode_1::soda",
       "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -1076,9 +1076,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-fizz::mode-0::gin",
+      "id": "gin-fizz::mode_0::gin",
       "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "gin",
       "alt_ingredient_ids": [],
       "raw_label": "드라이 진",
@@ -1087,9 +1087,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "gin-fizz::mode-0::lemon",
+      "id": "gin-fizz::mode_0::lemon",
       "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "레몬즙 (생레몬)",
@@ -1098,9 +1098,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-fizz::mode-0::sugar_syrup",
+      "id": "gin-fizz::mode_0::sugar_syrup",
       "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -1109,9 +1109,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-fizz::mode-0::egg_white",
+      "id": "gin-fizz::mode_0::egg_white",
       "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "egg_white",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 계란 흰자",
@@ -1120,9 +1120,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-fizz::mode-0::soda",
+      "id": "gin-fizz::mode_0::soda",
       "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 탄산수",
@@ -1131,9 +1131,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-fizz::mode-1::lemon",
+      "id": "gin-fizz::mode_1::lemon",
       "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "레몬즙 (생레몬)",
@@ -1142,9 +1142,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-fizz::mode-1::sugar_syrup",
+      "id": "gin-fizz::mode_1::sugar_syrup",
       "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [
         "honey"
@@ -1155,9 +1155,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-fizz::mode-1::soda",
+      "id": "gin-fizz::mode_1::soda",
       "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 탄산수",
@@ -1201,9 +1201,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-tonic::mode-0::gin",
+      "id": "gin-tonic::mode_0::gin",
       "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "gin",
       "alt_ingredient_ids": [],
       "raw_label": "드라이 진",
@@ -1212,9 +1212,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "gin-tonic::mode-0::lime",
+      "id": "gin-tonic::mode_0::lime",
       "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "생라임즙 (또는 시판 라임주스)",
@@ -1223,9 +1223,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-tonic::mode-0::soda",
+      "id": "gin-tonic::mode_0::soda",
       "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차갑게 칠링한 플레인 탄산수",
@@ -1234,9 +1234,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-tonic::mode-1::gin",
+      "id": "gin-tonic::mode_1::gin",
       "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "gin",
       "alt_ingredient_ids": [],
       "raw_label": "드라이 진",
@@ -1245,9 +1245,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "gin-tonic::mode-1::lemon",
+      "id": "gin-tonic::mode_1::lemon",
       "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [
         "lime"
@@ -1258,9 +1258,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-tonic::mode-1::ginger_ale",
+      "id": "gin-tonic::mode_1::ginger_ale",
       "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 진저에일",
@@ -1269,9 +1269,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-tonic::mode-2::tonic",
+      "id": "gin-tonic::mode_2::tonic",
       "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "tonic",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 토닉워터",
@@ -1280,9 +1280,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-tonic::mode-2::lime",
+      "id": "gin-tonic::mode_2::lime",
       "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -1291,9 +1291,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gin-tonic::mode-2::mint",
+      "id": "gin-tonic::mode_2::mint",
       "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "mint",
       "alt_ingredient_ids": [],
       "raw_label": "생민트 잎 (또는 오이·로즈마리 · 선택)",
@@ -1335,9 +1335,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "negroni::mode-0::whisky",
+      "id": "negroni::mode_0::whisky",
       "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "whisky",
       "alt_ingredient_ids": [],
       "raw_label": "버번 (또는 라이) 위스키",
@@ -1346,9 +1346,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "negroni::mode-0::campari",
+      "id": "negroni::mode_0::campari",
       "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "campari",
       "alt_ingredient_ids": [],
       "raw_label": "캄파리",
@@ -1357,9 +1357,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "negroni::mode-0::sweet_vermouth",
+      "id": "negroni::mode_0::sweet_vermouth",
       "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sweet_vermouth",
       "alt_ingredient_ids": [],
       "raw_label": "스위트 레드 베르무트",
@@ -1368,9 +1368,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "negroni::mode-1::cranberry_juice",
+      "id": "negroni::mode_1::cranberry_juice",
       "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 크랜베리 주스",
@@ -1379,9 +1379,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "negroni::mode-1::orange_juice",
+      "id": "negroni::mode_1::orange_juice",
       "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -1390,9 +1390,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "negroni::mode-1::tonic",
+      "id": "negroni::mode_1::tonic",
       "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "tonic",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 토닉워터",
@@ -1445,9 +1445,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pegu-club::mode-0::orange_juice",
+      "id": "pegu-club::mode_0::orange_juice",
       "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -1456,9 +1456,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pegu-club::mode-0::lime",
+      "id": "pegu-club::mode_0::lime",
       "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -1467,9 +1467,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pegu-club::mode-0::sugar_syrup",
+      "id": "pegu-club::mode_0::sugar_syrup",
       "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -1478,9 +1478,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pegu-club::mode-0::tonic",
+      "id": "pegu-club::mode_0::tonic",
       "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "tonic",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 토닉워터",
@@ -1535,9 +1535,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "southside::mode-0::gin",
+      "id": "southside::mode_0::gin",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "gin",
       "alt_ingredient_ids": [],
       "raw_label": "드라이 진",
@@ -1546,9 +1546,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "southside::mode-0::lime",
+      "id": "southside::mode_0::lime",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [
         "lemon"
@@ -1559,9 +1559,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "southside::mode-0::sugar_syrup",
+      "id": "southside::mode_0::sugar_syrup",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -1570,9 +1570,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "southside::mode-0::mint",
+      "id": "southside::mode_0::mint",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "mint",
       "alt_ingredient_ids": [],
       "raw_label": "생민트 잎",
@@ -1581,9 +1581,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "southside::mode-0::soda",
+      "id": "southside::mode_0::soda",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 탄산수 (클럽소다)",
@@ -1592,9 +1592,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "southside::mode-1::gin",
+      "id": "southside::mode_1::gin",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "gin",
       "alt_ingredient_ids": [],
       "raw_label": "드라이 진",
@@ -1603,9 +1603,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "southside::mode-1::lime",
+      "id": "southside::mode_1::lime",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "생라임즙",
@@ -1614,9 +1614,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "southside::mode-1::sugar_syrup",
+      "id": "southside::mode_1::sugar_syrup",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -1625,9 +1625,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "southside::mode-1::mint",
+      "id": "southside::mode_1::mint",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "mint",
       "alt_ingredient_ids": [],
       "raw_label": "생민트 잎",
@@ -1636,9 +1636,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "southside::mode-1::ginger_ale",
+      "id": "southside::mode_1::ginger_ale",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 진저에일 (또는 진저비어)",
@@ -1647,9 +1647,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "southside::mode-2::gin",
+      "id": "southside::mode_2::gin",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "gin",
       "alt_ingredient_ids": [],
       "raw_label": "드라이 진",
@@ -1658,9 +1658,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "southside::mode-2::orange_juice",
+      "id": "southside::mode_2::orange_juice",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -1669,9 +1669,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "southside::mode-2::cointreau",
+      "id": "southside::mode_2::cointreau",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "cointreau",
       "alt_ingredient_ids": [],
       "raw_label": "코인트로 (오렌지 리큐르 · 선택)",
@@ -1680,9 +1680,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "southside::mode-3::lime",
+      "id": "southside::mode_3::lime",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -1691,9 +1691,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "southside::mode-3::sugar_syrup",
+      "id": "southside::mode_3::sugar_syrup",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -1702,9 +1702,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "southside::mode-3::mint",
+      "id": "southside::mode_3::mint",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "mint",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 생민트 잎",
@@ -1713,9 +1713,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "southside::mode-3::soda",
+      "id": "southside::mode_3::soda",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -1768,9 +1768,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "white-lady::mode-0::gin",
+      "id": "white-lady::mode_0::gin",
       "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "gin",
       "alt_ingredient_ids": [],
       "raw_label": "드라이 진",
@@ -1779,9 +1779,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "white-lady::mode-0::lime",
+      "id": "white-lady::mode_0::lime",
       "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "라임즙 (생라임 또는 시판 라임주스)",
@@ -1790,9 +1790,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "white-lady::mode-0::sugar_syrup",
+      "id": "white-lady::mode_0::sugar_syrup",
       "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (설탕시럽 · 설탕:물=1:1)",
@@ -1801,9 +1801,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "white-lady::mode-1::gin",
+      "id": "white-lady::mode_1::gin",
       "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "gin",
       "alt_ingredient_ids": [],
       "raw_label": "드라이 진",
@@ -1812,9 +1812,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "white-lady::mode-1::lemon",
+      "id": "white-lady::mode_1::lemon",
       "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "레몬즙",
@@ -1823,9 +1823,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "white-lady::mode-1::sugar_syrup",
+      "id": "white-lady::mode_1::sugar_syrup",
       "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (또는 설탕 1큰술)",
@@ -1834,9 +1834,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "white-lady::mode-1::soda",
+      "id": "white-lady::mode_1::soda",
       "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 탄산수 (플레인)",
@@ -1845,9 +1845,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "white-lady::mode-2::lemon",
+      "id": "white-lady::mode_2::lemon",
       "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -1856,9 +1856,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "white-lady::mode-2::orange_juice",
+      "id": "white-lady::mode_2::orange_juice",
       "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -1867,9 +1867,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "white-lady::mode-2::sugar_syrup",
+      "id": "white-lady::mode_2::sugar_syrup",
       "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -1878,9 +1878,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "white-lady::mode-2::soda",
+      "id": "white-lady::mode_2::soda",
       "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -1933,9 +1933,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "amaretto-sour::mode-0::amaretto",
+      "id": "amaretto-sour::mode_0::amaretto",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "amaretto",
       "alt_ingredient_ids": [],
       "raw_label": "디사론노 (아마레또)",
@@ -1944,9 +1944,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "amaretto-sour::mode-0::lemon",
+      "id": "amaretto-sour::mode_0::lemon",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "레몬즙",
@@ -1955,9 +1955,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "amaretto-sour::mode-0::orange_juice",
+      "id": "amaretto-sour::mode_0::orange_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [
         "soda",
@@ -1970,9 +1970,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "amaretto-sour::mode-1::amaretto",
+      "id": "amaretto-sour::mode_1::amaretto",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "amaretto",
       "alt_ingredient_ids": [],
       "raw_label": "디사론노 (아마레또)",
@@ -1981,9 +1981,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "amaretto-sour::mode-1::kahlua",
+      "id": "amaretto-sour::mode_1::kahlua",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "kahlua",
       "alt_ingredient_ids": [],
       "raw_label": "깔루아 (커피 리큐르)",
@@ -1992,9 +1992,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "amaretto-sour::mode-1::milk_cream",
+      "id": "amaretto-sour::mode_1::milk_cream",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "milk_cream",
       "alt_ingredient_ids": [],
       "raw_label": "우유 또는 생크림 (선택)",
@@ -2003,9 +2003,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "amaretto-sour::mode-2::amaretto",
+      "id": "amaretto-sour::mode_2::amaretto",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "amaretto",
       "alt_ingredient_ids": [],
       "raw_label": "디사론노 (아마레또 리큐르)",
@@ -2014,9 +2014,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "amaretto-sour::mode-2::cola",
+      "id": "amaretto-sour::mode_2::cola",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "cola",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 콜라 (코카콜라·펩시)",
@@ -2025,9 +2025,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "amaretto-sour::mode-2::lime",
+      "id": "amaretto-sour::mode_2::lime",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [
         "lemon"
@@ -2038,9 +2038,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "amaretto-sour::mode-3::lemon",
+      "id": "amaretto-sour::mode_3::lemon",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -2049,9 +2049,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "amaretto-sour::mode-3::orange_juice",
+      "id": "amaretto-sour::mode_3::orange_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -2060,9 +2060,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "amaretto-sour::mode-3::cranberry_juice",
+      "id": "amaretto-sour::mode_3::cranberry_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "크랜베리 주스",
@@ -2071,9 +2071,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "amaretto-sour::mode-3::sugar_syrup",
+      "id": "amaretto-sour::mode_3::sugar_syrup",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (또는 아몬드 시럽)",
@@ -2126,9 +2126,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "amaretto-stone-sour::mode-0::orange_juice",
+      "id": "amaretto-stone-sour::mode_0::orange_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -2137,9 +2137,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "amaretto-stone-sour::mode-0::lemon",
+      "id": "amaretto-stone-sour::mode_0::lemon",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -2148,9 +2148,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "amaretto-stone-sour::mode-0::sugar_syrup",
+      "id": "amaretto-stone-sour::mode_0::sugar_syrup",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -2192,9 +2192,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cointreau-fizz::mode-0::cointreau",
+      "id": "cointreau-fizz::mode_0::cointreau",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cointreau",
       "alt_ingredient_ids": [],
       "raw_label": "코인트로 (오렌지 리큐르)",
@@ -2203,9 +2203,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "cointreau-fizz::mode-0::tonic",
+      "id": "cointreau-fizz::mode_0::tonic",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "tonic",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 토닉워터",
@@ -2214,9 +2214,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cointreau-fizz::mode-0::lemon",
+      "id": "cointreau-fizz::mode_0::lemon",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [
         "lime"
@@ -2227,9 +2227,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cointreau-fizz::mode-1::cointreau",
+      "id": "cointreau-fizz::mode_1::cointreau",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cointreau",
       "alt_ingredient_ids": [],
       "raw_label": "코인트로 (오렌지 리큐르)",
@@ -2238,9 +2238,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "cointreau-fizz::mode-1::cranberry_juice",
+      "id": "cointreau-fizz::mode_1::cranberry_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 크랜베리 주스",
@@ -2249,9 +2249,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cointreau-fizz::mode-1::lime",
+      "id": "cointreau-fizz::mode_1::lime",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "라임즙",
@@ -2260,9 +2260,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cointreau-fizz::mode-1::soda",
+      "id": "cointreau-fizz::mode_1::soda",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [
         "cider"
@@ -2273,9 +2273,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cointreau-fizz::mode-2::orange_juice",
+      "id": "cointreau-fizz::mode_2::orange_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -2284,9 +2284,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cointreau-fizz::mode-2::lime",
+      "id": "cointreau-fizz::mode_2::lime",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -2295,9 +2295,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cointreau-fizz::mode-2::sugar_syrup",
+      "id": "cointreau-fizz::mode_2::sugar_syrup",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -2306,9 +2306,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cointreau-fizz::mode-2::soda",
+      "id": "cointreau-fizz::mode_2::soda",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -2350,9 +2350,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cointreau-mule::mode-0::orange_juice",
+      "id": "cointreau-mule::mode_0::orange_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -2361,9 +2361,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cointreau-mule::mode-0::lime",
+      "id": "cointreau-mule::mode_0::lime",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -2372,9 +2372,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cointreau-mule::mode-0::ginger_ale",
+      "id": "cointreau-mule::mode_0::ginger_ale",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 진저에일",
@@ -2416,9 +2416,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "disaronno-fizz::mode-0::lemon",
+      "id": "disaronno-fizz::mode_0::lemon",
       "cocktail_id": "recipe/liqueur/RECIPE_DISARONNO_FIZZ.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -2427,9 +2427,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "disaronno-fizz::mode-0::sugar_syrup",
+      "id": "disaronno-fizz::mode_0::sugar_syrup",
       "cocktail_id": "recipe/liqueur/RECIPE_DISARONNO_FIZZ.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (또는 아몬드/바닐라 시럽)",
@@ -2438,9 +2438,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "disaronno-fizz::mode-0::cranberry_juice",
+      "id": "disaronno-fizz::mode_0::cranberry_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_DISARONNO_FIZZ.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "크랜베리 주스",
@@ -2449,9 +2449,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "disaronno-fizz::mode-0::soda",
+      "id": "disaronno-fizz::mode_0::soda",
       "cocktail_id": "recipe/liqueur/RECIPE_DISARONNO_FIZZ.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -2482,9 +2482,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "french-connection::mode-0::calvados",
+      "id": "french-connection::mode_0::calvados",
       "cocktail_id": "recipe/liqueur/RECIPE_FRENCH_CONNECTION.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "calvados",
       "alt_ingredient_ids": [],
       "raw_label": "깔바도스 (또는 코냑)",
@@ -2493,9 +2493,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "french-connection::mode-0::amaretto",
+      "id": "french-connection::mode_0::amaretto",
       "cocktail_id": "recipe/liqueur/RECIPE_FRENCH_CONNECTION.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "amaretto",
       "alt_ingredient_ids": [],
       "raw_label": "디사론노 (아마레또)",
@@ -2526,9 +2526,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "fuzzy-navel::mode-0::vodka",
+      "id": "fuzzy-navel::mode_0::vodka",
       "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -2537,9 +2537,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "fuzzy-navel::mode-0::peachtree",
+      "id": "fuzzy-navel::mode_0::peachtree",
       "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "peachtree",
       "alt_ingredient_ids": [],
       "raw_label": "피치트리 (복숭아 리큐르)",
@@ -2548,9 +2548,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "fuzzy-navel::mode-0::orange_juice",
+      "id": "fuzzy-navel::mode_0::orange_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -2559,9 +2559,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "fuzzy-navel::mode-1::peach_juice",
+      "id": "fuzzy-navel::mode_1::peach_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "peach_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 복숭아 주스 (넥타)",
@@ -2570,9 +2570,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "fuzzy-navel::mode-1::orange_juice",
+      "id": "fuzzy-navel::mode_1::orange_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -2581,9 +2581,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "fuzzy-navel::mode-1::soda",
+      "id": "fuzzy-navel::mode_1::soda",
       "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [
         "cider"
@@ -2616,9 +2616,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "kahlua-milk::mode-0::kahlua",
+      "id": "kahlua-milk::mode_0::kahlua",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_MILK.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "kahlua",
       "alt_ingredient_ids": [],
       "raw_label": "깔루아 (커피 리큐르)",
@@ -2627,9 +2627,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "kahlua-milk::mode-0::tonic",
+      "id": "kahlua-milk::mode_0::tonic",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_MILK.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "tonic",
       "alt_ingredient_ids": [
         "soda"
@@ -2640,9 +2640,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "kahlua-milk::mode-0::lemon",
+      "id": "kahlua-milk::mode_0::lemon",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_MILK.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [
         "orange_juice"
@@ -2653,9 +2653,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "kahlua-milk::mode-1::kahlua",
+      "id": "kahlua-milk::mode_1::kahlua",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_MILK.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "kahlua",
       "alt_ingredient_ids": [],
       "raw_label": "깔루아 (커피 리큐르)",
@@ -2664,9 +2664,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "kahlua-milk::mode-1::cola",
+      "id": "kahlua-milk::mode_1::cola",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_MILK.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cola",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 콜라 (코카콜라·펩시)",
@@ -2675,9 +2675,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "kahlua-milk::mode-1::lime",
+      "id": "kahlua-milk::mode_1::lime",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_MILK.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [
         "lemon"
@@ -2688,9 +2688,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "kahlua-milk::mode-2::espresso",
+      "id": "kahlua-milk::mode_2::espresso",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_MILK.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "espresso",
       "alt_ingredient_ids": [],
       "raw_label": "에스프레소 (또는 콜드브루 원액)",
@@ -2699,9 +2699,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "kahlua-milk::mode-2::sugar_syrup",
+      "id": "kahlua-milk::mode_2::sugar_syrup",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_MILK.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (또는 바닐라 시럽)",
@@ -2710,9 +2710,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "kahlua-milk::mode-2::milk_cream",
+      "id": "kahlua-milk::mode_2::milk_cream",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_MILK.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "milk_cream",
       "alt_ingredient_ids": [
         "tonic"
@@ -2767,9 +2767,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "kahlua-sour::mode-0::kahlua",
+      "id": "kahlua-sour::mode_0::kahlua",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "kahlua",
       "alt_ingredient_ids": [],
       "raw_label": "깔루아 (커피 리큐르)",
@@ -2778,9 +2778,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "kahlua-sour::mode-0::vodka",
+      "id": "kahlua-sour::mode_0::vodka",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -2789,9 +2789,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "kahlua-sour::mode-0::milk_cream",
+      "id": "kahlua-sour::mode_0::milk_cream",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "milk_cream",
       "alt_ingredient_ids": [],
       "raw_label": "아이리시 크림 (베일리스) 또는 생크림·우유",
@@ -2800,9 +2800,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "kahlua-sour::mode-1::espresso",
+      "id": "kahlua-sour::mode_1::espresso",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "espresso",
       "alt_ingredient_ids": [],
       "raw_label": "에스프레소 (또는 진한 콜드브루)",
@@ -2811,9 +2811,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "kahlua-sour::mode-1::lemon",
+      "id": "kahlua-sour::mode_1::lemon",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -2822,9 +2822,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "kahlua-sour::mode-1::sugar_syrup",
+      "id": "kahlua-sour::mode_1::sugar_syrup",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -2877,9 +2877,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "peach-crush::mode-0::peachtree",
+      "id": "peach-crush::mode_0::peachtree",
       "cocktail_id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "peachtree",
       "alt_ingredient_ids": [],
       "raw_label": "피치트리 (복숭아 리큐르)",
@@ -2888,9 +2888,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "peach-crush::mode-0::orange_juice",
+      "id": "peach-crush::mode_0::orange_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차갑게 칠링한 오렌지 주스 (100% 주스 권장)",
@@ -2899,9 +2899,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "peach-crush::mode-0::lemon",
+      "id": "peach-crush::mode_0::lemon",
       "cocktail_id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "오렌지 또는 레몬 웨지 (선택)",
@@ -2910,9 +2910,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "peach-crush::mode-1::vodka",
+      "id": "peach-crush::mode_1::vodka",
       "cocktail_id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카 (앱솔루트·스미노프)",
@@ -2921,9 +2921,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "peach-crush::mode-1::peachtree",
+      "id": "peach-crush::mode_1::peachtree",
       "cocktail_id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "peachtree",
       "alt_ingredient_ids": [],
       "raw_label": "피치트리 (복숭아 리큐르)",
@@ -2932,9 +2932,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "peach-crush::mode-1::cranberry_juice",
+      "id": "peach-crush::mode_1::cranberry_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "크랜베리 주스",
@@ -2943,9 +2943,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "peach-crush::mode-1::lime",
+      "id": "peach-crush::mode_1::lime",
       "cocktail_id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [
         "lemon"
@@ -2956,9 +2956,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "peach-crush::mode-2::peach_juice",
+      "id": "peach-crush::mode_2::peach_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "peach_juice",
       "alt_ingredient_ids": [
         "earl_grey",
@@ -2970,9 +2970,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "peach-crush::mode-2::cranberry_juice",
+      "id": "peach-crush::mode_2::cranberry_juice",
       "cocktail_id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 크랜베리 주스",
@@ -2981,9 +2981,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "peach-crush::mode-2::lemon",
+      "id": "peach-crush::mode_2::lemon",
       "cocktail_id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -2992,9 +2992,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "peach-crush::mode-2::cider",
+      "id": "peach-crush::mode_2::cider",
       "cocktail_id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "cider",
       "alt_ingredient_ids": [
         "soda"
@@ -3093,9 +3093,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "long-island-iced-tea::mode-0::vodka",
+      "id": "long-island-iced-tea::mode_0::vodka",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -3104,9 +3104,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "long-island-iced-tea::mode-0::rum",
+      "id": "long-island-iced-tea::mode_0::rum",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "rum",
       "alt_ingredient_ids": [],
       "raw_label": "화이트 럼",
@@ -3115,9 +3115,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "long-island-iced-tea::mode-0::gin",
+      "id": "long-island-iced-tea::mode_0::gin",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "gin",
       "alt_ingredient_ids": [],
       "raw_label": "드라이 진",
@@ -3126,9 +3126,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "long-island-iced-tea::mode-0::tequila",
+      "id": "long-island-iced-tea::mode_0::tequila",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "tequila",
       "alt_ingredient_ids": [],
       "raw_label": "데킬라",
@@ -3137,9 +3137,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "long-island-iced-tea::mode-0::cointreau",
+      "id": "long-island-iced-tea::mode_0::cointreau",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cointreau",
       "alt_ingredient_ids": [],
       "raw_label": "코인트로",
@@ -3148,9 +3148,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "long-island-iced-tea::mode-0::lemon",
+      "id": "long-island-iced-tea::mode_0::lemon",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [
         "lime"
@@ -3161,9 +3161,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "long-island-iced-tea::mode-0::sugar_syrup",
+      "id": "long-island-iced-tea::mode_0::sugar_syrup",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (설탕시럽)",
@@ -3172,9 +3172,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "long-island-iced-tea::mode-0::cranberry_juice",
+      "id": "long-island-iced-tea::mode_0::cranberry_juice",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 크랜베리 주스",
@@ -3183,9 +3183,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "long-island-iced-tea::mode-1::lemon",
+      "id": "long-island-iced-tea::mode_1::lemon",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -3194,9 +3194,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "long-island-iced-tea::mode-1::orange_juice",
+      "id": "long-island-iced-tea::mode_1::orange_juice",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -3205,9 +3205,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "long-island-iced-tea::mode-1::sugar_syrup",
+      "id": "long-island-iced-tea::mode_1::sugar_syrup",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (선택)",
@@ -3216,9 +3216,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "long-island-iced-tea::mode-1::cola",
+      "id": "long-island-iced-tea::mode_1::cola",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cola",
       "alt_ingredient_ids": [
         "earl_grey"
@@ -3273,9 +3273,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cable-car::mode-0::orange_juice",
+      "id": "cable-car::mode_0::orange_juice",
       "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -3284,9 +3284,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cable-car::mode-0::lemon",
+      "id": "cable-car::mode_0::lemon",
       "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -3295,9 +3295,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cable-car::mode-0::sugar_syrup",
+      "id": "cable-car::mode_0::sugar_syrup",
       "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -3339,9 +3339,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cuba-libre::mode-0::rum",
+      "id": "cuba-libre::mode_0::rum",
       "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "rum",
       "alt_ingredient_ids": [],
       "raw_label": "스파이시드 럼 (캡틴모간) 또는 다크/골드 럼",
@@ -3350,9 +3350,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "cuba-libre::mode-0::lime",
+      "id": "cuba-libre::mode_0::lime",
       "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [
         "lemon"
@@ -3363,9 +3363,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cuba-libre::mode-0::cola",
+      "id": "cuba-libre::mode_0::cola",
       "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cola",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 콜라",
@@ -3374,9 +3374,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cuba-libre::mode-1::cola",
+      "id": "cuba-libre::mode_1::cola",
       "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cola",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 콜라",
@@ -3385,9 +3385,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cuba-libre::mode-1::lime",
+      "id": "cuba-libre::mode_1::lime",
       "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -3396,9 +3396,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cuba-libre::mode-1::grenadine",
+      "id": "cuba-libre::mode_1::grenadine",
       "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "grenadine",
       "alt_ingredient_ids": [
         "cranberry_juice"
@@ -3442,9 +3442,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "daiquiri::mode-0::rum",
+      "id": "daiquiri::mode_0::rum",
       "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "rum",
       "alt_ingredient_ids": [],
       "raw_label": "럼 (다크 럼 또는 화이트 럼)",
@@ -3453,9 +3453,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "daiquiri::mode-0::lime",
+      "id": "daiquiri::mode_0::lime",
       "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "라임즙",
@@ -3464,9 +3464,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "daiquiri::mode-0::ginger_ale",
+      "id": "daiquiri::mode_0::ginger_ale",
       "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 진저에일",
@@ -3475,9 +3475,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "daiquiri::mode-1::lime",
+      "id": "daiquiri::mode_1::lime",
       "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -3486,9 +3486,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "daiquiri::mode-1::sugar_syrup",
+      "id": "daiquiri::mode_1::sugar_syrup",
       "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -3497,9 +3497,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "daiquiri::mode-1::soda",
+      "id": "daiquiri::mode_1::soda",
       "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [
         "cider"
@@ -3556,9 +3556,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "mai-tai::mode-0::orange_juice",
+      "id": "mai-tai::mode_0::orange_juice",
       "cocktail_id": "recipe/rum/RECIPE_MAI_TAI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -3567,9 +3567,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "mai-tai::mode-0::lime",
+      "id": "mai-tai::mode_0::lime",
       "cocktail_id": "recipe/rum/RECIPE_MAI_TAI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -3578,9 +3578,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "mai-tai::mode-0::sugar_syrup",
+      "id": "mai-tai::mode_0::sugar_syrup",
       "cocktail_id": "recipe/rum/RECIPE_MAI_TAI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (또는 아몬드 시럽)",
@@ -3589,9 +3589,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "mai-tai::mode-0::cranberry_juice",
+      "id": "mai-tai::mode_0::cranberry_juice",
       "cocktail_id": "recipe/rum/RECIPE_MAI_TAI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [
         "grenadine"
@@ -3657,9 +3657,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "mojito::mode-0::rum",
+      "id": "mojito::mode_0::rum",
       "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "rum",
       "alt_ingredient_ids": [],
       "raw_label": "화이트 럼 (바카디·하바나클럽)",
@@ -3668,9 +3668,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "mojito::mode-0::mint",
+      "id": "mojito::mode_0::mint",
       "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "mint",
       "alt_ingredient_ids": [],
       "raw_label": "생민트 잎 (줄기 제거)",
@@ -3679,9 +3679,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "mojito::mode-0::lime",
+      "id": "mojito::mode_0::lime",
       "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [
         "lemon"
@@ -3692,9 +3692,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "mojito::mode-0::cider",
+      "id": "mojito::mode_0::cider",
       "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cider",
       "alt_ingredient_ids": [],
       "raw_label": "차갑게 칠링한 사이다 (스프라이트/칠성사이다)",
@@ -3703,9 +3703,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "mojito::mode-1::mint",
+      "id": "mojito::mode_1::mint",
       "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "mint",
       "alt_ingredient_ids": [],
       "raw_label": "생민트 잎 (줄기 제거)",
@@ -3714,9 +3714,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "mojito::mode-1::lime",
+      "id": "mojito::mode_1::lime",
       "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "생라임 웨지 (또는 라임즙)",
@@ -3725,9 +3725,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "mojito::mode-1::cider",
+      "id": "mojito::mode_1::cider",
       "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cider",
       "alt_ingredient_ids": [
         "soda",
@@ -3785,9 +3785,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pina-colada::mode-0::apple_juice",
+      "id": "pina-colada::mode_0::apple_juice",
       "cocktail_id": "recipe/rum/RECIPE_PINA_COLADA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [
         "pineapple_juice"
@@ -3798,9 +3798,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pina-colada::mode-0::coconut_milk",
+      "id": "pina-colada::mode_0::coconut_milk",
       "cocktail_id": "recipe/rum/RECIPE_PINA_COLADA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "coconut_milk",
       "alt_ingredient_ids": [],
       "raw_label": "코코넛 크림 (또는 코코넛 밀크)",
@@ -3809,9 +3809,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pina-colada::mode-0::lime",
+      "id": "pina-colada::mode_0::lime",
       "cocktail_id": "recipe/rum/RECIPE_PINA_COLADA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙 (선택)",
@@ -3866,9 +3866,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pineapple-daiquiri::mode-0::rum",
+      "id": "pineapple-daiquiri::mode_0::rum",
       "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "rum",
       "alt_ingredient_ids": [],
       "raw_label": "화이트 럼",
@@ -3877,9 +3877,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "pineapple-daiquiri::mode-0::apple_juice",
+      "id": "pineapple-daiquiri::mode_0::apple_juice",
       "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [
         "pineapple_juice"
@@ -3890,9 +3890,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pineapple-daiquiri::mode-0::coconut_milk",
+      "id": "pineapple-daiquiri::mode_0::coconut_milk",
       "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "coconut_milk",
       "alt_ingredient_ids": [],
       "raw_label": "코코넛 크림 (또는 코코넛 밀크)",
@@ -3901,9 +3901,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pineapple-daiquiri::mode-0::lime",
+      "id": "pineapple-daiquiri::mode_0::lime",
       "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "라임즙",
@@ -3912,9 +3912,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pineapple-daiquiri::mode-0::soda",
+      "id": "pineapple-daiquiri::mode_0::soda",
       "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 탄산수",
@@ -3923,9 +3923,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pineapple-daiquiri::mode-1::apple_juice",
+      "id": "pineapple-daiquiri::mode_1::apple_juice",
       "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [
         "pineapple_juice"
@@ -3936,9 +3936,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pineapple-daiquiri::mode-1::lime",
+      "id": "pineapple-daiquiri::mode_1::lime",
       "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "라임즙 (생라임)",
@@ -3947,9 +3947,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pineapple-daiquiri::mode-1::sugar_syrup",
+      "id": "pineapple-daiquiri::mode_1::sugar_syrup",
       "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -3958,9 +3958,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "pineapple-daiquiri::mode-1::soda",
+      "id": "pineapple-daiquiri::mode_1::soda",
       "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 탄산수",
@@ -4015,9 +4015,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "rum-collins::mode-0::lemon",
+      "id": "rum-collins::mode_0::lemon",
       "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -4026,9 +4026,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "rum-collins::mode-0::lime",
+      "id": "rum-collins::mode_0::lime",
       "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -4037,9 +4037,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "rum-collins::mode-0::sugar_syrup",
+      "id": "rum-collins::mode_0::sugar_syrup",
       "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -4048,9 +4048,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "rum-collins::mode-0::soda",
+      "id": "rum-collins::mode_0::soda",
       "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -4116,9 +4116,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "rum-punch::mode-0::orange_juice",
+      "id": "rum-punch::mode_0::orange_juice",
       "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -4127,9 +4127,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "rum-punch::mode-0::cranberry_juice",
+      "id": "rum-punch::mode_0::cranberry_juice",
       "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 크랜베리 주스",
@@ -4138,9 +4138,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "rum-punch::mode-0::lime",
+      "id": "rum-punch::mode_0::lime",
       "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -4149,9 +4149,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "rum-punch::mode-0::cider",
+      "id": "rum-punch::mode_0::cider",
       "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cider",
       "alt_ingredient_ids": [
         "soda"
@@ -4195,9 +4195,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "xyz-between-the-sheets::mode-0::calvados",
+      "id": "xyz-between-the-sheets::mode_0::calvados",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "calvados",
       "alt_ingredient_ids": [],
       "raw_label": "깔바도스 (사과 브랜디)",
@@ -4206,9 +4206,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "xyz-between-the-sheets::mode-0::rum",
+      "id": "xyz-between-the-sheets::mode_0::rum",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "rum",
       "alt_ingredient_ids": [],
       "raw_label": "화이트 럼",
@@ -4217,9 +4217,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "xyz-between-the-sheets::mode-0::cointreau",
+      "id": "xyz-between-the-sheets::mode_0::cointreau",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cointreau",
       "alt_ingredient_ids": [],
       "raw_label": "코인트로 (오렌지 리큐르)",
@@ -4228,9 +4228,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "xyz-between-the-sheets::mode-0::lemon",
+      "id": "xyz-between-the-sheets::mode_0::lemon",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -4239,9 +4239,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "xyz-between-the-sheets::mode-1::rum",
+      "id": "xyz-between-the-sheets::mode_1::rum",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "rum",
       "alt_ingredient_ids": [],
       "raw_label": "럼 (화이트·다크 럼)",
@@ -4250,9 +4250,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "xyz-between-the-sheets::mode-1::cointreau",
+      "id": "xyz-between-the-sheets::mode_1::cointreau",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cointreau",
       "alt_ingredient_ids": [],
       "raw_label": "코인트로 (오렌지 리큐르)",
@@ -4261,9 +4261,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "xyz-between-the-sheets::mode-1::amaretto",
+      "id": "xyz-between-the-sheets::mode_1::amaretto",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "amaretto",
       "alt_ingredient_ids": [],
       "raw_label": "디사론노 (아마레또 리큐르)",
@@ -4272,9 +4272,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "xyz-between-the-sheets::mode-1::lime",
+      "id": "xyz-between-the-sheets::mode_1::lime",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -4283,9 +4283,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "xyz-between-the-sheets::mode-1::sugar_syrup",
+      "id": "xyz-between-the-sheets::mode_1::sugar_syrup",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (설탕시럽)",
@@ -4294,9 +4294,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "xyz-between-the-sheets::mode-2::rum",
+      "id": "xyz-between-the-sheets::mode_2::rum",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "rum",
       "alt_ingredient_ids": [],
       "raw_label": "화이트 럼",
@@ -4305,9 +4305,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "xyz-between-the-sheets::mode-2::tonic",
+      "id": "xyz-between-the-sheets::mode_2::tonic",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "tonic",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 토닉워터",
@@ -4316,9 +4316,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "xyz-between-the-sheets::mode-2::lime",
+      "id": "xyz-between-the-sheets::mode_2::lime",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "라임즙 (생라임 또는 라임주스)",
@@ -4327,9 +4327,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "xyz-between-the-sheets::mode-3::orange_juice",
+      "id": "xyz-between-the-sheets::mode_3::orange_juice",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -4338,9 +4338,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "xyz-between-the-sheets::mode-3::lemon",
+      "id": "xyz-between-the-sheets::mode_3::lemon",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -4349,9 +4349,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "xyz-between-the-sheets::mode-3::sugar_syrup",
+      "id": "xyz-between-the-sheets::mode_3::sugar_syrup",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -4360,9 +4360,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "xyz-between-the-sheets::mode-3::soda",
+      "id": "xyz-between-the-sheets::mode_3::soda",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 탄산수",
@@ -4440,9 +4440,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cantarito::mode-0::orange_juice",
+      "id": "cantarito::mode_0::orange_juice",
       "cocktail_id": "recipe/tequila/RECIPE_CANTARITO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -4451,9 +4451,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cantarito::mode-0::lime",
+      "id": "cantarito::mode_0::lime",
       "cocktail_id": "recipe/tequila/RECIPE_CANTARITO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -4462,9 +4462,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cantarito::mode-0::lemon",
+      "id": "cantarito::mode_0::lemon",
       "cocktail_id": "recipe/tequila/RECIPE_CANTARITO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -4473,9 +4473,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cantarito::mode-0::salt",
+      "id": "cantarito::mode_0::salt",
       "cocktail_id": "recipe/tequila/RECIPE_CANTARITO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "salt",
       "alt_ingredient_ids": [],
       "raw_label": "고운 소금",
@@ -4484,9 +4484,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cantarito::mode-0::cider",
+      "id": "cantarito::mode_0::cider",
       "cocktail_id": "recipe/tequila/RECIPE_CANTARITO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cider",
       "alt_ingredient_ids": [
         "soda"
@@ -4541,9 +4541,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "el-diablo::mode-0::tequila",
+      "id": "el-diablo::mode_0::tequila",
       "cocktail_id": "recipe/tequila/RECIPE_EL_DIABLO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "tequila",
       "alt_ingredient_ids": [],
       "raw_label": "데킬라",
@@ -4552,9 +4552,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "el-diablo::mode-0::cranberry_juice",
+      "id": "el-diablo::mode_0::cranberry_juice",
       "cocktail_id": "recipe/tequila/RECIPE_EL_DIABLO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 크랜베리 주스",
@@ -4563,9 +4563,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "el-diablo::mode-0::lime",
+      "id": "el-diablo::mode_0::lime",
       "cocktail_id": "recipe/tequila/RECIPE_EL_DIABLO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -4574,9 +4574,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "el-diablo::mode-0::sugar_syrup",
+      "id": "el-diablo::mode_0::sugar_syrup",
       "cocktail_id": "recipe/tequila/RECIPE_EL_DIABLO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -4585,9 +4585,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "el-diablo::mode-0::ginger_ale",
+      "id": "el-diablo::mode_0::ginger_ale",
       "cocktail_id": "recipe/tequila/RECIPE_EL_DIABLO.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 진저에일",
@@ -4596,9 +4596,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "el-diablo::mode-1::cranberry_juice",
+      "id": "el-diablo::mode_1::cranberry_juice",
       "cocktail_id": "recipe/tequila/RECIPE_EL_DIABLO.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 크랜베리 주스",
@@ -4607,9 +4607,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "el-diablo::mode-1::lime",
+      "id": "el-diablo::mode_1::lime",
       "cocktail_id": "recipe/tequila/RECIPE_EL_DIABLO.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -4618,9 +4618,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "el-diablo::mode-1::ginger_ale",
+      "id": "el-diablo::mode_1::ginger_ale",
       "cocktail_id": "recipe/tequila/RECIPE_EL_DIABLO.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 진저에일",
@@ -4673,9 +4673,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "juan-collins::mode-0::lemon",
+      "id": "juan-collins::mode_0::lemon",
       "cocktail_id": "recipe/tequila/RECIPE_JUAN_COLLINS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -4684,9 +4684,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "juan-collins::mode-0::sugar_syrup",
+      "id": "juan-collins::mode_0::sugar_syrup",
       "cocktail_id": "recipe/tequila/RECIPE_JUAN_COLLINS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -4695,9 +4695,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "juan-collins::mode-0::soda",
+      "id": "juan-collins::mode_0::soda",
       "cocktail_id": "recipe/tequila/RECIPE_JUAN_COLLINS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -4761,9 +4761,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "margarita::mode-0::tequila",
+      "id": "margarita::mode_0::tequila",
       "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "tequila",
       "alt_ingredient_ids": [],
       "raw_label": "데킬라",
@@ -4772,9 +4772,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "margarita::mode-0::lime",
+      "id": "margarita::mode_0::lime",
       "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "생라임즙 (또는 시판 라임주스)",
@@ -4783,9 +4783,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "margarita::mode-0::sugar_syrup",
+      "id": "margarita::mode_0::sugar_syrup",
       "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "아가베 시럽 (또는 설탕 심플시럽)",
@@ -4794,9 +4794,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "margarita::mode-1::tequila",
+      "id": "margarita::mode_1::tequila",
       "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "tequila",
       "alt_ingredient_ids": [],
       "raw_label": "데킬라",
@@ -4805,9 +4805,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "margarita::mode-1::kahlua",
+      "id": "margarita::mode_1::kahlua",
       "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "kahlua",
       "alt_ingredient_ids": [],
       "raw_label": "깔루아 (Kahlúa · 커피 리큐르)",
@@ -4816,9 +4816,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "margarita::mode-1::lemon",
+      "id": "margarita::mode_1::lemon",
       "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "레몬 필 (껍질 · 선택)",
@@ -4827,9 +4827,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "margarita::mode-2::lime",
+      "id": "margarita::mode_2::lime",
       "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -4838,9 +4838,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "margarita::mode-2::orange_juice",
+      "id": "margarita::mode_2::orange_juice",
       "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -4849,9 +4849,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "margarita::mode-2::sugar_syrup",
+      "id": "margarita::mode_2::sugar_syrup",
       "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (또는 아가베 시럽)",
@@ -4860,9 +4860,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "margarita::mode-2::soda",
+      "id": "margarita::mode_2::soda",
       "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -4871,9 +4871,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "margarita::mode-2::salt",
+      "id": "margarita::mode_2::salt",
       "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "salt",
       "alt_ingredient_ids": [],
       "raw_label": "고운 소금 (리밍용)",
@@ -4917,9 +4917,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "matador::mode-0::tequila",
+      "id": "matador::mode_0::tequila",
       "cocktail_id": "recipe/tequila/RECIPE_MATADOR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "tequila",
       "alt_ingredient_ids": [],
       "raw_label": "데킬라",
@@ -4928,9 +4928,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "matador::mode-0::apple_juice",
+      "id": "matador::mode_0::apple_juice",
       "cocktail_id": "recipe/tequila/RECIPE_MATADOR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [
         "pineapple_juice"
@@ -4941,9 +4941,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "matador::mode-0::lime",
+      "id": "matador::mode_0::lime",
       "cocktail_id": "recipe/tequila/RECIPE_MATADOR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "라임즙",
@@ -4952,9 +4952,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "matador::mode-0::soda",
+      "id": "matador::mode_0::soda",
       "cocktail_id": "recipe/tequila/RECIPE_MATADOR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 탄산수",
@@ -4963,9 +4963,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "matador::mode-1::apple_juice",
+      "id": "matador::mode_1::apple_juice",
       "cocktail_id": "recipe/tequila/RECIPE_MATADOR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [
         "pineapple_juice"
@@ -4976,9 +4976,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "matador::mode-1::lime",
+      "id": "matador::mode_1::lime",
       "cocktail_id": "recipe/tequila/RECIPE_MATADOR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "라임즙 (생라임)",
@@ -4987,9 +4987,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "matador::mode-1::soda",
+      "id": "matador::mode_1::soda",
       "cocktail_id": "recipe/tequila/RECIPE_MATADOR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [
         "cider"
@@ -5046,9 +5046,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "paloma::mode-0::tequila",
+      "id": "paloma::mode_0::tequila",
       "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "tequila",
       "alt_ingredient_ids": [],
       "raw_label": "데킬라",
@@ -5057,9 +5057,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "paloma::mode-0::orange_juice",
+      "id": "paloma::mode_0::orange_juice",
       "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -5068,9 +5068,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "paloma::mode-0::cranberry_juice",
+      "id": "paloma::mode_0::cranberry_juice",
       "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 크랜베리 주스",
@@ -5079,9 +5079,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "paloma::mode-0::lime",
+      "id": "paloma::mode_0::lime",
       "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -5090,9 +5090,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "paloma::mode-0::soda",
+      "id": "paloma::mode_0::soda",
       "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -5101,9 +5101,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "paloma::mode-0::salt",
+      "id": "paloma::mode_0::salt",
       "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "salt",
       "alt_ingredient_ids": [],
       "raw_label": "고운 소금",
@@ -5112,9 +5112,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "paloma::mode-1::grapefruit_juice",
+      "id": "paloma::mode_1::grapefruit_juice",
       "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "grapefruit_juice",
       "alt_ingredient_ids": [
         "soda"
@@ -5125,9 +5125,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "paloma::mode-1::lime",
+      "id": "paloma::mode_1::lime",
       "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -5136,9 +5136,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "paloma::mode-1::salt",
+      "id": "paloma::mode_1::salt",
       "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "salt",
       "alt_ingredient_ids": [],
       "raw_label": "고운 소금",
@@ -5180,9 +5180,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "ranch-water::mode-0::tequila",
+      "id": "ranch-water::mode_0::tequila",
       "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "tequila",
       "alt_ingredient_ids": [],
       "raw_label": "데킬라",
@@ -5191,9 +5191,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "ranch-water::mode-0::tonic",
+      "id": "ranch-water::mode_0::tonic",
       "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "tonic",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 토닉워터",
@@ -5202,9 +5202,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "ranch-water::mode-0::lime",
+      "id": "ranch-water::mode_0::lime",
       "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "라임즙",
@@ -5213,9 +5213,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "ranch-water::mode-1::tequila",
+      "id": "ranch-water::mode_1::tequila",
       "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "tequila",
       "alt_ingredient_ids": [],
       "raw_label": "데킬라",
@@ -5224,9 +5224,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "ranch-water::mode-1::lime",
+      "id": "ranch-water::mode_1::lime",
       "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "생라임즙 (또는 라임주스)",
@@ -5235,9 +5235,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "ranch-water::mode-1::cola",
+      "id": "ranch-water::mode_1::cola",
       "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cola",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 콜라 (코카콜라·펩시)",
@@ -5246,9 +5246,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "ranch-water::mode-1::salt",
+      "id": "ranch-water::mode_1::salt",
       "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "salt",
       "alt_ingredient_ids": [],
       "raw_label": "소금 (잔 테두리 리밍용)",
@@ -5257,9 +5257,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "ranch-water::mode-2::lime",
+      "id": "ranch-water::mode_2::lime",
       "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -5268,9 +5268,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "ranch-water::mode-2::soda",
+      "id": "ranch-water::mode_2::soda",
       "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -5279,9 +5279,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "ranch-water::mode-2::salt",
+      "id": "ranch-water::mode_2::salt",
       "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "salt",
       "alt_ingredient_ids": [],
       "raw_label": "고운 소금",
@@ -5336,9 +5336,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "tequila-sour::mode-0::lime",
+      "id": "tequila-sour::mode_0::lime",
       "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -5347,9 +5347,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "tequila-sour::mode-0::lemon",
+      "id": "tequila-sour::mode_0::lemon",
       "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -5358,9 +5358,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "tequila-sour::mode-0::sugar_syrup",
+      "id": "tequila-sour::mode_0::sugar_syrup",
       "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -5369,9 +5369,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "tequila-sour::mode-0::soda",
+      "id": "tequila-sour::mode_0::soda",
       "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -5426,9 +5426,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "tequila-sunrise::mode-0::tequila",
+      "id": "tequila-sunrise::mode_0::tequila",
       "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "tequila",
       "alt_ingredient_ids": [],
       "raw_label": "데킬라",
@@ -5437,9 +5437,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "tequila-sunrise::mode-0::lime",
+      "id": "tequila-sunrise::mode_0::lime",
       "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "라임즙 (생라임 또는 라임주스)",
@@ -5448,9 +5448,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "tequila-sunrise::mode-0::ginger_ale",
+      "id": "tequila-sunrise::mode_0::ginger_ale",
       "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 진저에일",
@@ -5459,9 +5459,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "tequila-sunrise::mode-1::tequila",
+      "id": "tequila-sunrise::mode_1::tequila",
       "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "tequila",
       "alt_ingredient_ids": [],
       "raw_label": "데킬라",
@@ -5470,9 +5470,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "tequila-sunrise::mode-1::lime",
+      "id": "tequila-sunrise::mode_1::lime",
       "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [
         "lemon"
@@ -5483,9 +5483,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "tequila-sunrise::mode-1::cider",
+      "id": "tequila-sunrise::mode_1::cider",
       "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cider",
       "alt_ingredient_ids": [
         "tonic"
@@ -5496,9 +5496,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "tequila-sunrise::mode-2::orange_juice",
+      "id": "tequila-sunrise::mode_2::orange_juice",
       "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -5507,9 +5507,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "tequila-sunrise::mode-2::cider",
+      "id": "tequila-sunrise::mode_2::cider",
       "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "cider",
       "alt_ingredient_ids": [
         "ginger_ale"
@@ -5520,9 +5520,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "tequila-sunrise::mode-2::grenadine",
+      "id": "tequila-sunrise::mode_2::grenadine",
       "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "grenadine",
       "alt_ingredient_ids": [
         "cranberry_juice"
@@ -5566,9 +5566,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "balalaika::mode-0::orange_juice",
+      "id": "balalaika::mode_0::orange_juice",
       "cocktail_id": "recipe/vodka/RECIPE_BALALAIKA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -5577,9 +5577,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "balalaika::mode-0::lemon",
+      "id": "balalaika::mode_0::lemon",
       "cocktail_id": "recipe/vodka/RECIPE_BALALAIKA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -5588,9 +5588,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "balalaika::mode-0::sugar_syrup",
+      "id": "balalaika::mode_0::sugar_syrup",
       "cocktail_id": "recipe/vodka/RECIPE_BALALAIKA.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -5645,9 +5645,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "bay-breeze::mode-0::vodka",
+      "id": "bay-breeze::mode_0::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -5656,9 +5656,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "bay-breeze::mode-0::apple_juice",
+      "id": "bay-breeze::mode_0::apple_juice",
       "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [
         "pineapple_juice"
@@ -5669,9 +5669,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "bay-breeze::mode-0::coconut_milk",
+      "id": "bay-breeze::mode_0::coconut_milk",
       "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "coconut_milk",
       "alt_ingredient_ids": [],
       "raw_label": "코코넛 크림 (또는 코코넛 밀크)",
@@ -5680,9 +5680,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "bay-breeze::mode-1::cranberry_juice",
+      "id": "bay-breeze::mode_1::cranberry_juice",
       "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 크랜베리 주스",
@@ -5691,9 +5691,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "bay-breeze::mode-1::apple_juice",
+      "id": "bay-breeze::mode_1::apple_juice",
       "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [
         "pineapple_juice"
@@ -5704,9 +5704,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "bay-breeze::mode-1::soda",
+      "id": "bay-breeze::mode_1::soda",
       "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [
         "cider"
@@ -5739,9 +5739,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "black-russian::mode-0::vodka",
+      "id": "black-russian::mode_0::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -5750,9 +5750,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "black-russian::mode-0::kahlua",
+      "id": "black-russian::mode_0::kahlua",
       "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "kahlua",
       "alt_ingredient_ids": [],
       "raw_label": "깔루아 (커피 리큐르)",
@@ -5761,9 +5761,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "black-russian::mode-0::milk_cream",
+      "id": "black-russian::mode_0::milk_cream",
       "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "milk_cream",
       "alt_ingredient_ids": [],
       "raw_label": "우유 또는 생크림 (또는 우유+생크림 반반)",
@@ -5772,9 +5772,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "black-russian::mode-1::vodka",
+      "id": "black-russian::mode_1::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -5783,9 +5783,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "black-russian::mode-1::kahlua",
+      "id": "black-russian::mode_1::kahlua",
       "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "kahlua",
       "alt_ingredient_ids": [],
       "raw_label": "깔루아 (커피 리큐르)",
@@ -5794,9 +5794,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "black-russian::mode-1::espresso",
+      "id": "black-russian::mode_1::espresso",
       "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "espresso",
       "alt_ingredient_ids": [],
       "raw_label": "진한 에스프레소 또는 블랙커피 (식힌 것)",
@@ -5805,9 +5805,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "black-russian::mode-1::sugar_syrup",
+      "id": "black-russian::mode_1::sugar_syrup",
       "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (설탕시럽 · 선택)",
@@ -5816,9 +5816,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "black-russian::mode-2::vodka",
+      "id": "black-russian::mode_2::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -5827,9 +5827,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "black-russian::mode-2::kahlua",
+      "id": "black-russian::mode_2::kahlua",
       "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "kahlua",
       "alt_ingredient_ids": [],
       "raw_label": "깔루아",
@@ -5838,9 +5838,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "black-russian::mode-2::soda",
+      "id": "black-russian::mode_2::soda",
       "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [
         "cola"
@@ -5851,9 +5851,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "black-russian::mode-3::espresso",
+      "id": "black-russian::mode_3::espresso",
       "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "espresso",
       "alt_ingredient_ids": [],
       "raw_label": "진한 콜드브루 (또는 에스프레소)",
@@ -5862,9 +5862,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "black-russian::mode-3::sugar_syrup",
+      "id": "black-russian::mode_3::sugar_syrup",
       "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (또는 바닐라 시럽)",
@@ -5873,9 +5873,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "black-russian::mode-3::milk_cream",
+      "id": "black-russian::mode_3::milk_cream",
       "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
-      "variant_id": "mode-3",
+      "variant_id": "mode_3",
       "ingredient_id": "milk_cream",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 우유 또는 생크림",
@@ -5939,9 +5939,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "bloody-mary::mode-0::tomato_juice",
+      "id": "bloody-mary::mode_0::tomato_juice",
       "cocktail_id": "recipe/vodka/RECIPE_BLOODY_MARY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "tomato_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 토마토 주스",
@@ -5950,9 +5950,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "bloody-mary::mode-0::lemon",
+      "id": "bloody-mary::mode_0::lemon",
       "cocktail_id": "recipe/vodka/RECIPE_BLOODY_MARY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -5961,9 +5961,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "bloody-mary::mode-0::worcestershire",
+      "id": "bloody-mary::mode_0::worcestershire",
       "cocktail_id": "recipe/vodka/RECIPE_BLOODY_MARY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "worcestershire",
       "alt_ingredient_ids": [],
       "raw_label": "우스터소스",
@@ -5972,9 +5972,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "bloody-mary::mode-0::salt",
+      "id": "bloody-mary::mode_0::salt",
       "cocktail_id": "recipe/vodka/RECIPE_BLOODY_MARY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "salt",
       "alt_ingredient_ids": [
         "worcestershire"
@@ -6029,9 +6029,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cosmopolitan::mode-0::vodka",
+      "id": "cosmopolitan::mode_0::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -6040,9 +6040,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "cosmopolitan::mode-0::cointreau",
+      "id": "cosmopolitan::mode_0::cointreau",
       "cocktail_id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cointreau",
       "alt_ingredient_ids": [],
       "raw_label": "코인트로",
@@ -6051,9 +6051,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "cosmopolitan::mode-0::lime",
+      "id": "cosmopolitan::mode_0::lime",
       "cocktail_id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "라임즙",
@@ -6062,9 +6062,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cosmopolitan::mode-1::vodka",
+      "id": "cosmopolitan::mode_1::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -6073,9 +6073,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "cosmopolitan::mode-1::cointreau",
+      "id": "cosmopolitan::mode_1::cointreau",
       "cocktail_id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cointreau",
       "alt_ingredient_ids": [],
       "raw_label": "코인트로",
@@ -6084,9 +6084,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "cosmopolitan::mode-1::lemon",
+      "id": "cosmopolitan::mode_1::lemon",
       "cocktail_id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "레몬즙",
@@ -6095,9 +6095,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cosmopolitan::mode-1::sugar_syrup",
+      "id": "cosmopolitan::mode_1::sugar_syrup",
       "cocktail_id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (설탕시럽)",
@@ -6106,9 +6106,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cosmopolitan::mode-2::cranberry_juice",
+      "id": "cosmopolitan::mode_2::cranberry_juice",
       "cocktail_id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 크랜베리 주스",
@@ -6117,9 +6117,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cosmopolitan::mode-2::orange_juice",
+      "id": "cosmopolitan::mode_2::orange_juice",
       "cocktail_id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -6128,9 +6128,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cosmopolitan::mode-2::lime",
+      "id": "cosmopolitan::mode_2::lime",
       "cocktail_id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -6139,9 +6139,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "cosmopolitan::mode-2::soda",
+      "id": "cosmopolitan::mode_2::soda",
       "cocktail_id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 탄산수 (선택)",
@@ -6198,9 +6198,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "dirty-shirley::mode-0::ginger_ale",
+      "id": "dirty-shirley::mode_0::ginger_ale",
       "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [
         "cider"
@@ -6211,9 +6211,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "dirty-shirley::mode-0::grenadine",
+      "id": "dirty-shirley::mode_0::grenadine",
       "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "grenadine",
       "alt_ingredient_ids": [],
       "raw_label": "그레나딘 시럽",
@@ -6222,9 +6222,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "dirty-shirley::mode-0::lime",
+      "id": "dirty-shirley::mode_0::lime",
       "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [
         "lemon"
@@ -6235,9 +6235,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "dirty-shirley::mode-1::cola",
+      "id": "dirty-shirley::mode_1::cola",
       "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cola",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 콜라",
@@ -6246,9 +6246,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "dirty-shirley::mode-1::grenadine",
+      "id": "dirty-shirley::mode_1::grenadine",
       "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "grenadine",
       "alt_ingredient_ids": [],
       "raw_label": "그레나딘 시럽",
@@ -6303,9 +6303,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "john-daly::mode-0::vodka",
+      "id": "john-daly::mode_0::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -6314,9 +6314,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "john-daly::mode-0::earl_grey",
+      "id": "john-daly::mode_0::earl_grey",
       "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "earl_grey",
       "alt_ingredient_ids": [],
       "raw_label": "진하게 우린 차가운 얼그레이 홍차",
@@ -6325,9 +6325,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "john-daly::mode-0::peach_juice",
+      "id": "john-daly::mode_0::peach_juice",
       "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "peach_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 복숭아 주스",
@@ -6336,9 +6336,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "john-daly::mode-0::lemon",
+      "id": "john-daly::mode_0::lemon",
       "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "레몬즙",
@@ -6347,9 +6347,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "john-daly::mode-1::earl_grey",
+      "id": "john-daly::mode_1::earl_grey",
       "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "earl_grey",
       "alt_ingredient_ids": [],
       "raw_label": "진하게 우린 차가운 얼그레이 홍차",
@@ -6358,9 +6358,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "john-daly::mode-1::lemon",
+      "id": "john-daly::mode_1::lemon",
       "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "레몬즙 (생레몬)",
@@ -6369,9 +6369,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "john-daly::mode-1::sugar_syrup",
+      "id": "john-daly::mode_1::sugar_syrup",
       "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [
         "honey"
@@ -6382,9 +6382,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "john-daly::mode-1::soda",
+      "id": "john-daly::mode_1::soda",
       "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 물 (또는 탄산수)",
@@ -6428,9 +6428,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "moscow-mule::mode-0::vodka",
+      "id": "moscow-mule::mode_0::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -6439,9 +6439,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "moscow-mule::mode-0::orange_juice",
+      "id": "moscow-mule::mode_0::orange_juice",
       "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차갑게 칠링한 오렌지 주스",
@@ -6450,9 +6450,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "moscow-mule::mode-1::vodka",
+      "id": "moscow-mule::mode_1::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -6461,9 +6461,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "moscow-mule::mode-1::cranberry_juice",
+      "id": "moscow-mule::mode_1::cranberry_juice",
       "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 크랜베리 주스",
@@ -6472,9 +6472,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "moscow-mule::mode-1::orange_juice",
+      "id": "moscow-mule::mode_1::orange_juice",
       "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "오렌지 주스 (선택 · 마드라스 모드용)",
@@ -6483,9 +6483,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "moscow-mule::mode-1::lime",
+      "id": "moscow-mule::mode_1::lime",
       "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [
         "lemon"
@@ -6496,9 +6496,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "moscow-mule::mode-2::lime",
+      "id": "moscow-mule::mode_2::lime",
       "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -6507,9 +6507,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "moscow-mule::mode-2::ginger_ale",
+      "id": "moscow-mule::mode_2::ginger_ale",
       "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 진저에일 (또는 진저비어)",
@@ -6518,9 +6518,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "moscow-mule::mode-2::soda",
+      "id": "moscow-mule::mode_2::soda",
       "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -6529,9 +6529,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "moscow-mule::mode-2::mint",
+      "id": "moscow-mule::mode_2::mint",
       "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "mint",
       "alt_ingredient_ids": [],
       "raw_label": "생민트 잎 (선택)",
@@ -6588,9 +6588,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "salty-dog::mode-0::vodka",
+      "id": "salty-dog::mode_0::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_SALTY_DOG.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -6599,9 +6599,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "salty-dog::mode-0::grapefruit_juice",
+      "id": "salty-dog::mode_0::grapefruit_juice",
       "cocktail_id": "recipe/vodka/RECIPE_SALTY_DOG.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "grapefruit_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 자몽 주스",
@@ -6610,9 +6610,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "salty-dog::mode-1::grapefruit_juice",
+      "id": "salty-dog::mode_1::grapefruit_juice",
       "cocktail_id": "recipe/vodka/RECIPE_SALTY_DOG.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "grapefruit_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 자몽 주스",
@@ -6621,9 +6621,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "salty-dog::mode-1::soda",
+      "id": "salty-dog::mode_1::soda",
       "cocktail_id": "recipe/vodka/RECIPE_SALTY_DOG.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [
         "tonic"
@@ -6634,9 +6634,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "salty-dog::mode-1::salt",
+      "id": "salty-dog::mode_1::salt",
       "cocktail_id": "recipe/vodka/RECIPE_SALTY_DOG.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "salt",
       "alt_ingredient_ids": [],
       "raw_label": "고운 소금 (솔트 리밍용)",
@@ -6689,9 +6689,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "sea-breeze::mode-0::cranberry_juice",
+      "id": "sea-breeze::mode_0::cranberry_juice",
       "cocktail_id": "recipe/vodka/RECIPE_SEA_BREEZE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 크랜베리 주스",
@@ -6700,9 +6700,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "sea-breeze::mode-0::grapefruit_juice",
+      "id": "sea-breeze::mode_0::grapefruit_juice",
       "cocktail_id": "recipe/vodka/RECIPE_SEA_BREEZE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "grapefruit_juice",
       "alt_ingredient_ids": [
         "orange_juice"
@@ -6713,9 +6713,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "sea-breeze::mode-0::soda",
+      "id": "sea-breeze::mode_0::soda",
       "cocktail_id": "recipe/vodka/RECIPE_SEA_BREEZE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 탄산수",
@@ -6768,9 +6768,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "sex-on-the-beach::mode-0::peach_juice",
+      "id": "sex-on-the-beach::mode_0::peach_juice",
       "cocktail_id": "recipe/vodka/RECIPE_SEX_ON_THE_BEACH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "peach_juice",
       "alt_ingredient_ids": [],
       "raw_label": "복숭아 주스 (또는 복숭아 시럽 25ml)",
@@ -6779,9 +6779,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "sex-on-the-beach::mode-0::orange_juice",
+      "id": "sex-on-the-beach::mode_0::orange_juice",
       "cocktail_id": "recipe/vodka/RECIPE_SEX_ON_THE_BEACH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "오렌지 주스",
@@ -6790,9 +6790,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "sex-on-the-beach::mode-0::cranberry_juice",
+      "id": "sex-on-the-beach::mode_0::cranberry_juice",
       "cocktail_id": "recipe/vodka/RECIPE_SEX_ON_THE_BEACH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cranberry_juice",
       "alt_ingredient_ids": [],
       "raw_label": "크랜베리 주스",
@@ -6801,9 +6801,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "sex-on-the-beach::mode-0::lemon",
+      "id": "sex-on-the-beach::mode_0::lemon",
       "cocktail_id": "recipe/vodka/RECIPE_SEX_ON_THE_BEACH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "레몬즙 (선택)",
@@ -6856,9 +6856,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "vodka-collins::mode-0::lemon",
+      "id": "vodka-collins::mode_0::lemon",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_COLLINS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -6867,9 +6867,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "vodka-collins::mode-0::sugar_syrup",
+      "id": "vodka-collins::mode_0::sugar_syrup",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_COLLINS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -6878,9 +6878,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "vodka-collins::mode-0::soda",
+      "id": "vodka-collins::mode_0::soda",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_COLLINS.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수",
@@ -6933,9 +6933,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "vodka-sour::mode-0::lemon",
+      "id": "vodka-sour::mode_0::lemon",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -6944,9 +6944,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "vodka-sour::mode-0::sugar_syrup",
+      "id": "vodka-sour::mode_0::sugar_syrup",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -6955,9 +6955,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "vodka-sour::mode-0::orange_juice",
+      "id": "vodka-sour::mode_0::orange_juice",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -6966,9 +6966,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "vodka-sour::mode-0::soda",
+      "id": "vodka-sour::mode_0::soda",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 탄산수",
@@ -7010,9 +7010,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "vodka-tonic::mode-0::vodka",
+      "id": "vodka-tonic::mode_0::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_TONIC.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -7021,9 +7021,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "vodka-tonic::mode-0::soda",
+      "id": "vodka-tonic::mode_0::soda",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_TONIC.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수 (클럽소다·씨그램·트레비)",
@@ -7032,9 +7032,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "vodka-tonic::mode-0::lime",
+      "id": "vodka-tonic::mode_0::lime",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_TONIC.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [
         "lemon"
@@ -7045,9 +7045,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "vodka-tonic::mode-1::vodka",
+      "id": "vodka-tonic::mode_1::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_TONIC.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카",
@@ -7056,9 +7056,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "vodka-tonic::mode-1::lime",
+      "id": "vodka-tonic::mode_1::lime",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_TONIC.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -7067,9 +7067,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "vodka-tonic::mode-1::sugar_syrup",
+      "id": "vodka-tonic::mode_1::sugar_syrup",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_TONIC.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (설탕시럽)",
@@ -7078,9 +7078,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "vodka-tonic::mode-2::tonic",
+      "id": "vodka-tonic::mode_2::tonic",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_TONIC.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "tonic",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 토닉워터",
@@ -7089,9 +7089,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "vodka-tonic::mode-2::lime",
+      "id": "vodka-tonic::mode_2::lime",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_TONIC.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lime",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 라임즙",
@@ -7100,9 +7100,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "vodka-tonic::mode-2::lemon",
+      "id": "vodka-tonic::mode_2::lemon",
       "cocktail_id": "recipe/vodka/RECIPE_VODKA_TONIC.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -7144,9 +7144,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "godfather::mode-0::whisky",
+      "id": "godfather::mode_0::whisky",
       "cocktail_id": "recipe/whisky/RECIPE_GODFATHER.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "whisky",
       "alt_ingredient_ids": [],
       "raw_label": "버번 또는 스카치 위스키",
@@ -7155,9 +7155,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "godfather::mode-0::amaretto",
+      "id": "godfather::mode_0::amaretto",
       "cocktail_id": "recipe/whisky/RECIPE_GODFATHER.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "amaretto",
       "alt_ingredient_ids": [],
       "raw_label": "아마레또 (디사론노)",
@@ -7166,9 +7166,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "godfather::mode-1::vodka",
+      "id": "godfather::mode_1::vodka",
       "cocktail_id": "recipe/whisky/RECIPE_GODFATHER.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "vodka",
       "alt_ingredient_ids": [],
       "raw_label": "보드카 (앱솔루트·스미노프·그레이구스)",
@@ -7177,9 +7177,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "godfather::mode-1::amaretto",
+      "id": "godfather::mode_1::amaretto",
       "cocktail_id": "recipe/whisky/RECIPE_GODFATHER.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "amaretto",
       "alt_ingredient_ids": [],
       "raw_label": "아마레또 (디사론노)",
@@ -7221,9 +7221,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gold-rush::mode-0::lemon",
+      "id": "gold-rush::mode_0::lemon",
       "cocktail_id": "recipe/whisky/RECIPE_GOLD_RUSH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -7232,9 +7232,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gold-rush::mode-0::honey",
+      "id": "gold-rush::mode_0::honey",
       "cocktail_id": "recipe/whisky/RECIPE_GOLD_RUSH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "honey",
       "alt_ingredient_ids": [],
       "raw_label": "꿀시럽 (꿀 2 : 물 1)",
@@ -7243,9 +7243,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "gold-rush::mode-0::ginger_ale",
+      "id": "gold-rush::mode_0::ginger_ale",
       "cocktail_id": "recipe/whisky/RECIPE_GOLD_RUSH.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 진저에일",
@@ -7287,9 +7287,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "highball::mode-0::whisky",
+      "id": "highball::mode_0::whisky",
       "cocktail_id": "recipe/whisky/RECIPE_HIGHBALL.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "whisky",
       "alt_ingredient_ids": [],
       "raw_label": "위스키 (짐빔·제임슨·가쿠빈)",
@@ -7298,9 +7298,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "highball::mode-0::ginger_ale",
+      "id": "highball::mode_0::ginger_ale",
       "cocktail_id": "recipe/whisky/RECIPE_HIGHBALL.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [
         "tonic"
@@ -7311,9 +7311,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "highball::mode-0::lemon",
+      "id": "highball::mode_0::lemon",
       "cocktail_id": "recipe/whisky/RECIPE_HIGHBALL.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [
         "lime"
@@ -7324,9 +7324,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "highball::mode-1::whisky",
+      "id": "highball::mode_1::whisky",
       "cocktail_id": "recipe/whisky/RECIPE_HIGHBALL.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "whisky",
       "alt_ingredient_ids": [],
       "raw_label": "위스키 (가쿠빈·제임슨·에반윌리엄스)",
@@ -7335,9 +7335,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "highball::mode-1::earl_grey",
+      "id": "highball::mode_1::earl_grey",
       "cocktail_id": "recipe/whisky/RECIPE_HIGHBALL.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "earl_grey",
       "alt_ingredient_ids": [],
       "raw_label": "얼그레이 시럽 (또는 홍차 베이스)",
@@ -7346,9 +7346,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "highball::mode-1::lemon",
+      "id": "highball::mode_1::lemon",
       "cocktail_id": "recipe/whisky/RECIPE_HIGHBALL.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "레몬즙",
@@ -7357,9 +7357,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "highball::mode-1::soda",
+      "id": "highball::mode_1::soda",
       "cocktail_id": "recipe/whisky/RECIPE_HIGHBALL.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "탄산수 (플레인)",
@@ -7368,9 +7368,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "highball::mode-2::earl_grey",
+      "id": "highball::mode_2::earl_grey",
       "cocktail_id": "recipe/whisky/RECIPE_HIGHBALL.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "earl_grey",
       "alt_ingredient_ids": [],
       "raw_label": "진하게 우린 차가운 얼그레이 홍차",
@@ -7379,9 +7379,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "highball::mode-2::lemon",
+      "id": "highball::mode_2::lemon",
       "cocktail_id": "recipe/whisky/RECIPE_HIGHBALL.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -7390,9 +7390,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "highball::mode-2::sugar_syrup",
+      "id": "highball::mode_2::sugar_syrup",
       "cocktail_id": "recipe/whisky/RECIPE_HIGHBALL.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (선택)",
@@ -7401,9 +7401,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "highball::mode-2::soda",
+      "id": "highball::mode_2::soda",
       "cocktail_id": "recipe/whisky/RECIPE_HIGHBALL.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [
         "ginger_ale"
@@ -7458,9 +7458,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "hot-toddy::mode-0::whisky",
+      "id": "hot-toddy::mode_0::whisky",
       "cocktail_id": "recipe/whisky/RECIPE_HOT_TODDY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "whisky",
       "alt_ingredient_ids": [],
       "raw_label": "위스키 (버번·스카치)",
@@ -7469,9 +7469,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "hot-toddy::mode-0::earl_grey",
+      "id": "hot-toddy::mode_0::earl_grey",
       "cocktail_id": "recipe/whisky/RECIPE_HOT_TODDY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "earl_grey",
       "alt_ingredient_ids": [],
       "raw_label": "따뜻하게 우린 얼그레이 홍차",
@@ -7480,9 +7480,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "hot-toddy::mode-0::honey",
+      "id": "hot-toddy::mode_0::honey",
       "cocktail_id": "recipe/whisky/RECIPE_HOT_TODDY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "honey",
       "alt_ingredient_ids": [],
       "raw_label": "꿀",
@@ -7491,9 +7491,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "hot-toddy::mode-0::lemon",
+      "id": "hot-toddy::mode_0::lemon",
       "cocktail_id": "recipe/whisky/RECIPE_HOT_TODDY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "레몬즙",
@@ -7502,9 +7502,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "hot-toddy::mode-0::cinnamon",
+      "id": "hot-toddy::mode_0::cinnamon",
       "cocktail_id": "recipe/whisky/RECIPE_HOT_TODDY.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cinnamon",
       "alt_ingredient_ids": [],
       "raw_label": "시나몬 스틱 (선택)",
@@ -7513,9 +7513,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "hot-toddy::mode-1::earl_grey",
+      "id": "hot-toddy::mode_1::earl_grey",
       "cocktail_id": "recipe/whisky/RECIPE_HOT_TODDY.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "earl_grey",
       "alt_ingredient_ids": [],
       "raw_label": "따뜻한 얼그레이 홍차 (또는 뜨거운 물)",
@@ -7524,9 +7524,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "hot-toddy::mode-1::honey",
+      "id": "hot-toddy::mode_1::honey",
       "cocktail_id": "recipe/whisky/RECIPE_HOT_TODDY.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "honey",
       "alt_ingredient_ids": [],
       "raw_label": "꿀",
@@ -7535,9 +7535,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "hot-toddy::mode-1::lemon",
+      "id": "hot-toddy::mode_1::lemon",
       "cocktail_id": "recipe/whisky/RECIPE_HOT_TODDY.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "레몬즙 (생레몬)",
@@ -7546,9 +7546,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "hot-toddy::mode-1::cinnamon",
+      "id": "hot-toddy::mode_1::cinnamon",
       "cocktail_id": "recipe/whisky/RECIPE_HOT_TODDY.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "cinnamon",
       "alt_ingredient_ids": [],
       "raw_label": "시나몬 스틱 (선택)",
@@ -7601,9 +7601,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "irish-coffee::mode-0::whisky",
+      "id": "irish-coffee::mode_0::whisky",
       "cocktail_id": "recipe/whisky/RECIPE_IRISH_COFFEE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "whisky",
       "alt_ingredient_ids": [],
       "raw_label": "위스키 (버번·아이리시)",
@@ -7612,9 +7612,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "irish-coffee::mode-0::espresso",
+      "id": "irish-coffee::mode_0::espresso",
       "cocktail_id": "recipe/whisky/RECIPE_IRISH_COFFEE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "espresso",
       "alt_ingredient_ids": [],
       "raw_label": "진한 에스프레소 또는 콜드브루",
@@ -7623,9 +7623,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "irish-coffee::mode-0::tonic",
+      "id": "irish-coffee::mode_0::tonic",
       "cocktail_id": "recipe/whisky/RECIPE_IRISH_COFFEE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "tonic",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 토닉워터",
@@ -7634,9 +7634,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "irish-coffee::mode-1::espresso",
+      "id": "irish-coffee::mode_1::espresso",
       "cocktail_id": "recipe/whisky/RECIPE_IRISH_COFFEE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "espresso",
       "alt_ingredient_ids": [],
       "raw_label": "에스프레소 (또는 진한 콜드브루)",
@@ -7645,9 +7645,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "irish-coffee::mode-1::tonic",
+      "id": "irish-coffee::mode_1::tonic",
       "cocktail_id": "recipe/whisky/RECIPE_IRISH_COFFEE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "tonic",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 토닉워터",
@@ -7656,9 +7656,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "irish-coffee::mode-1::lemon",
+      "id": "irish-coffee::mode_1::lemon",
       "cocktail_id": "recipe/whisky/RECIPE_IRISH_COFFEE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "레몬즙 (또는 오렌지 슬라이스 · 선택)",
@@ -7711,9 +7711,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "lynchburg-lemonade::mode-0::orange_juice",
+      "id": "lynchburg-lemonade::mode_0::orange_juice",
       "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "orange_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 오렌지 주스",
@@ -7722,9 +7722,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "lynchburg-lemonade::mode-0::lemon",
+      "id": "lynchburg-lemonade::mode_0::lemon",
       "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -7733,9 +7733,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "lynchburg-lemonade::mode-0::cider",
+      "id": "lynchburg-lemonade::mode_0::cider",
       "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "cider",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 사이다 (스프라이트)",
@@ -7777,9 +7777,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "manhattan::mode-0::whisky",
+      "id": "manhattan::mode_0::whisky",
       "cocktail_id": "recipe/whisky/RECIPE_MANHATTAN.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "whisky",
       "alt_ingredient_ids": [],
       "raw_label": "스카치 위스키",
@@ -7788,9 +7788,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "manhattan::mode-0::sweet_vermouth",
+      "id": "manhattan::mode_0::sweet_vermouth",
       "cocktail_id": "recipe/whisky/RECIPE_MANHATTAN.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sweet_vermouth",
       "alt_ingredient_ids": [],
       "raw_label": "스위트 레드 베르무트",
@@ -7799,9 +7799,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "manhattan::mode-0::bitters",
+      "id": "manhattan::mode_0::bitters",
       "cocktail_id": "recipe/whisky/RECIPE_MANHATTAN.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "bitters",
       "alt_ingredient_ids": [],
       "raw_label": "앙고스투라 비터스",
@@ -7843,9 +7843,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "mint-julep::mode-0::mint",
+      "id": "mint-julep::mode_0::mint",
       "cocktail_id": "recipe/whisky/RECIPE_MINT_JULEP.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "mint",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 생민트 잎",
@@ -7854,9 +7854,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "mint-julep::mode-0::sugar_syrup",
+      "id": "mint-julep::mode_0::sugar_syrup",
       "cocktail_id": "recipe/whisky/RECIPE_MINT_JULEP.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -7865,9 +7865,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "mint-julep::mode-0::lemon",
+      "id": "mint-julep::mode_0::lemon",
       "cocktail_id": "recipe/whisky/RECIPE_MINT_JULEP.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -7876,9 +7876,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "mint-julep::mode-0::ginger_ale",
+      "id": "mint-julep::mode_0::ginger_ale",
       "cocktail_id": "recipe/whisky/RECIPE_MINT_JULEP.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 진저에일",
@@ -7920,9 +7920,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "old-fashioned::mode-0::calvados",
+      "id": "old-fashioned::mode_0::calvados",
       "cocktail_id": "recipe/whisky/RECIPE_OLD_FASHIONED.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "calvados",
       "alt_ingredient_ids": [],
       "raw_label": "깔바도스 (사과 브랜디)",
@@ -7931,9 +7931,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "old-fashioned::mode-0::sugar_syrup",
+      "id": "old-fashioned::mode_0::sugar_syrup",
       "cocktail_id": "recipe/whisky/RECIPE_OLD_FASHIONED.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [
         "honey"
@@ -7944,9 +7944,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "old-fashioned::mode-0::bitters",
+      "id": "old-fashioned::mode_0::bitters",
       "cocktail_id": "recipe/whisky/RECIPE_OLD_FASHIONED.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "bitters",
       "alt_ingredient_ids": [],
       "raw_label": "앙고스투라 비터스",
@@ -7988,9 +7988,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "whiskey-sour::mode-0::whisky",
+      "id": "whiskey-sour::mode_0::whisky",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "whisky",
       "alt_ingredient_ids": [],
       "raw_label": "위스키 (버번 또는 스카치)",
@@ -7999,9 +7999,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "whiskey-sour::mode-0::lemon",
+      "id": "whiskey-sour::mode_0::lemon",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -8010,9 +8010,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "whiskey-sour::mode-0::sugar_syrup",
+      "id": "whiskey-sour::mode_0::sugar_syrup",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (설탕시럽)",
@@ -8021,9 +8021,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "whiskey-sour::mode-0::soda",
+      "id": "whiskey-sour::mode_0::soda",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "soda",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 강탄산수 (클럽소다)",
@@ -8032,9 +8032,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "whiskey-sour::mode-1::whisky",
+      "id": "whiskey-sour::mode_1::whisky",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "whisky",
       "alt_ingredient_ids": [],
       "raw_label": "위스키 (버번·스카치)",
@@ -8043,9 +8043,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "whiskey-sour::mode-1::amaretto",
+      "id": "whiskey-sour::mode_1::amaretto",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "amaretto",
       "alt_ingredient_ids": [],
       "raw_label": "디사론노 (아마레또 리큐르)",
@@ -8054,9 +8054,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "whiskey-sour::mode-1::lemon",
+      "id": "whiskey-sour::mode_1::lemon",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -8065,9 +8065,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "whiskey-sour::mode-1::sugar_syrup",
+      "id": "whiskey-sour::mode_1::sugar_syrup",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽 (선택)",
@@ -8076,9 +8076,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "whiskey-sour::mode-2::earl_grey",
+      "id": "whiskey-sour::mode_2::earl_grey",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "earl_grey",
       "alt_ingredient_ids": [
         "orange_juice"
@@ -8089,9 +8089,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "whiskey-sour::mode-2::lemon",
+      "id": "whiskey-sour::mode_2::lemon",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "신선한 레몬즙",
@@ -8100,9 +8100,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "whiskey-sour::mode-2::sugar_syrup",
+      "id": "whiskey-sour::mode_2::sugar_syrup",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
-      "variant_id": "mode-2",
+      "variant_id": "mode_2",
       "ingredient_id": "sugar_syrup",
       "alt_ingredient_ids": [],
       "raw_label": "심플시럽",
@@ -8157,9 +8157,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "whisky-apple::mode-0::whisky",
+      "id": "whisky-apple::mode_0::whisky",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "whisky",
       "alt_ingredient_ids": [],
       "raw_label": "위스키 (버번·아이리시·스카치)",
@@ -8168,9 +8168,9 @@
       "is_alcoholic": true
     },
     {
-      "id": "whisky-apple::mode-0::apple_juice",
+      "id": "whisky-apple::mode_0::apple_juice",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 사과 주스",
@@ -8179,9 +8179,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "whisky-apple::mode-0::ginger_ale",
+      "id": "whisky-apple::mode_0::ginger_ale",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 진저에일",
@@ -8190,9 +8190,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "whisky-apple::mode-0::lemon",
+      "id": "whisky-apple::mode_0::lemon",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
-      "variant_id": "mode-0",
+      "variant_id": "mode_0",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [
         "lime"
@@ -8203,9 +8203,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "whisky-apple::mode-1::apple_juice",
+      "id": "whisky-apple::mode_1::apple_juice",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "apple_juice",
       "alt_ingredient_ids": [],
       "raw_label": "차가운 사과 주스",
@@ -8214,9 +8214,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "whisky-apple::mode-1::ginger_ale",
+      "id": "whisky-apple::mode_1::ginger_ale",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "ginger_ale",
       "alt_ingredient_ids": [
         "soda"
@@ -8227,9 +8227,9 @@
       "is_alcoholic": false
     },
     {
-      "id": "whisky-apple::mode-1::lemon",
+      "id": "whisky-apple::mode_1::lemon",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
-      "variant_id": "mode-1",
+      "variant_id": "mode_1",
       "ingredient_id": "lemon",
       "alt_ingredient_ids": [],
       "raw_label": "레몬즙",
