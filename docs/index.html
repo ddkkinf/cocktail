@@ -19,8 +19,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Offline-bundled Marked.js & Bundled Recipes -->
     <script src="./vendor/marked.min.js"></script>
-    <script src="./bundled-db.js?v=mxueo5zb"></script>
-    <script src="./bundled-recipes.js?v=mxueo5zb"></script>
+    <script src="./bundled-db.js?v=mxuewwrc"></script>
+    <script src="./bundled-recipes.js?v=mxuewwrc"></script>
     <style>
         :root {
             --primary: #B45309;
@@ -4518,58 +4518,203 @@
     let currentSpiritTag = 'all';     // 'all' | master_ingredients.id (e.g. 'whisky', 'vodka', 'cointreau')
 
     // =========================================================================
-    // NORMALIZED RELATIONAL DATABASE LAYER (CocktailDB · IndexedDB v2)
+    // NORMALIZED RELATIONAL DATABASE LAYER (CocktailDB · IndexedDB v3)
+    // Pipeline: collected_cocktails (공식 수집 풀) -> published_cocktails (표시 지정) -> master_cocktails (앱 표시)
     // Tables:
-    //   1. glass_types          (PK: code)                 - 글라스 분류
-    //   2. master_ingredients   (PK: id)                   - 관리대상 재료
-    //   3. homebar_ingredients  (PK/FK: ingredient_id)     - 홈바 등록 재료
-    //   4. master_cocktails     (PK: id, FK: glass_code)   - 관리대상 칵테일
-    //   5. cocktail_ingredients (FK: cocktail_id, ing_id)  - 칵테일-재료 매핑
-    //   6. cocktail_spirit_tags (FK: cocktail_id, spirit)  - 칵테일-기주 태그
+    //   1. collected_cocktails  (PK: collected_id)         - 공식 사이트(IBA) 수집 풀 (102종)
+    //   2. published_cocktails  (PK: cocktail_id)          - 앱 표시 칵테일 큐레이션 테이블
+    //   3. glass_types          (PK: code)                 - 글라스 분류 (4종)
+    //   4. master_ingredients   (PK: id)                   - 관리대상 재료 (43종)
+    //   5. homebar_ingredients  (PK/FK: ingredient_id)     - 홈바 등록 재료
+    //   6. master_cocktails     (PK: id, FK: glass_code)   - 앱 표시 칵테일 마스터
+    //   7. cocktail_ingredients (FK: cocktail_id, ing_id)  - 칵테일-재료 매핑
+    //   8. cocktail_spirit_tags (FK: cocktail_id, spirit)  - 칵테일-기주 태그
     // =========================================================================
     const COCKTAIL_IDB_NAME = 'CocktailDB';
-    const COCKTAIL_IDB_VERSION = 2;
+    const COCKTAIL_IDB_VERSION = 3;
     const HOMEBAR_DB_MIRROR_KEY = 'cocktail_db_homebar_v1';
+    const PUBLISHED_OVERRIDES_KEY = 'cocktail_db_published_overrides_v1';
     const LEGACY_MY_BAR_KEY = 'cocktail_my_bar_items_v1';
     const FINDER_STORAGE_KEY = 'cocktail_finder_selected_v2';
 
     const CocktailDB = (() => {
         const bundled = (window.BUNDLED_DB && window.BUNDLED_DB.tables)
             ? window.BUNDLED_DB
-            : { schema_version: 2, db_hash: '', ingredient_categories: [], cocktail_categories: [], glass_types: [], drink_types: [], tables: { glass_types: [], master_ingredients: [], master_cocktails: [], cocktail_ingredients: [], cocktail_spirit_tags: [] } };
+            : { schema_version: 3, db_hash: '', ingredient_categories: [], cocktail_categories: [], glass_types: [], drink_types: [], tables: { collected_cocktails: [], published_cocktails: [], glass_types: [], master_ingredients: [], master_cocktails: [], cocktail_ingredients: [], cocktail_spirit_tags: [] } };
 
         const ingredientCategories = [...(bundled.ingredient_categories || [])].sort((a, b) => a.sort_order - b.sort_order);
         const cocktailCategories = [...(bundled.cocktail_categories || [])].sort((a, b) => a.sort_order - b.sort_order);
         const glassTypes = [...(bundled.glass_types || bundled.tables.glass_types || [])].sort((a, b) => a.sort_order - b.sort_order);
         const drinkTypes = [...(bundled.drink_types || bundled.tables.drink_types || [])].sort((a, b) => a.sort_order - b.sort_order);
 
+        const collectedCocktails = [...(bundled.tables.collected_cocktails || [])];
+        const basePublishedRows = [...(bundled.tables.published_cocktails || [])];
         const masterIngredients = [...(bundled.tables.master_ingredients || [])].sort((a, b) => a.sort_order - b.sort_order);
-        const masterCocktails = [...(bundled.tables.master_cocktails || [])];
-        const cocktailIngredients = [...(bundled.tables.cocktail_ingredients || [])];
-        const cocktailSpiritTags = [...(bundled.tables.cocktail_spirit_tags || [])];
+        const baseMasterCocktails = [...(bundled.tables.master_cocktails || [])];
+        const baseCocktailIngredients = [...(bundled.tables.cocktail_ingredients || [])];
+        const baseCocktailSpiritTags = [...(bundled.tables.cocktail_spirit_tags || [])];
 
         const glassByCode = new Map(glassTypes.map(g => [g.code, g]));
         const ingredientById = new Map(masterIngredients.map(r => [r.id, r]));
-        const cocktailById = new Map(masterCocktails.map(r => [r.id, r]));
+        const collectedById = new Map(collectedCocktails.map(r => [r.collected_id, r]));
 
-        // Index: spirit_id -> Set<cocktail_id>
-        const cocktailIdsBySpirit = new Map();
-        const spiritTagsByCocktail = new Map();
-        for (const row of cocktailSpiritTags) {
-            if (!cocktailIdsBySpirit.has(row.spirit_id)) cocktailIdsBySpirit.set(row.spirit_id, new Set());
-            cocktailIdsBySpirit.get(row.spirit_id).add(row.cocktail_id);
-            if (!spiritTagsByCocktail.has(row.cocktail_id)) spiritTagsByCocktail.set(row.cocktail_id, []);
-            spiritTagsByCocktail.get(row.cocktail_id).push(row);
+        // Live mutable working copies rebuilt cleanly whenever published_cocktails overrides change
+        let publishedOverrides = { addedCollectedIds: [], hiddenCocktailIds: [] };
+        let publishedRows = [];
+        let masterCocktails = [];
+        let cocktailIngredients = [];
+        let cocktailSpiritTags = [];
+        let cocktailById = new Map();
+        let cocktailIdsBySpirit = new Map();
+        let spiritTagsByCocktail = new Map();
+        let ingRowsByCocktail = new Map();
+
+        function loadPublishedOverrides() {
+            try {
+                const raw = localStorage.getItem(PUBLISHED_OVERRIDES_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    publishedOverrides = {
+                        addedCollectedIds: Array.isArray(parsed.addedCollectedIds) ? parsed.addedCollectedIds.filter(id => collectedById.has(id)) : [],
+                        hiddenCocktailIds: Array.isArray(parsed.hiddenCocktailIds) ? parsed.hiddenCocktailIds.filter(Boolean) : []
+                    };
+                }
+            } catch (_) {}
         }
 
-        // Index: cocktail_id -> Map<variant_id, cocktail_ingredients[]>
-        const ingRowsByCocktail = new Map();
-        for (const row of cocktailIngredients) {
-            if (!ingRowsByCocktail.has(row.cocktail_id)) ingRowsByCocktail.set(row.cocktail_id, new Map());
-            const varMap = ingRowsByCocktail.get(row.cocktail_id);
-            if (!varMap.has(row.variant_id)) varMap.set(row.variant_id, []);
-            varMap.get(row.variant_id).push(row);
+        function persistPublishedOverrides() {
+            try {
+                localStorage.setItem(PUBLISHED_OVERRIDES_KEY, JSON.stringify(publishedOverrides));
+            } catch (_) {}
         }
+
+        function rebuildPublishedIndexes() {
+            const hiddenSet = new Set(publishedOverrides.hiddenCocktailIds);
+            const addedSet = new Set(publishedOverrides.addedCollectedIds);
+
+            publishedRows = basePublishedRows.map(r => ({
+                ...r,
+                enabled: Boolean(r.enabled) && !hiddenSet.has(r.cocktail_id)
+            }));
+
+            const publishedCollectedSet = new Set(
+                publishedRows.filter(r => r.enabled && r.collected_id).map(r => r.collected_id)
+            );
+            const baseMasterById = new Map(baseMasterCocktails.map(c => [c.id, c]));
+
+            masterCocktails = baseMasterCocktails.filter(c => !hiddenSet.has(c.id));
+            cocktailIngredients = baseCocktailIngredients.filter(r => !hiddenSet.has(r.cocktail_id));
+            cocktailSpiritTags = baseCocktailSpiritTags.filter(r => !hiddenSet.has(r.cocktail_id));
+
+            let nextOrder = publishedRows.reduce((m, r) => Math.max(m, r.sort_order || 0), 0) + 1;
+            for (const cid of addedSet) {
+                if (publishedCollectedSet.has(cid)) continue;
+                const col = collectedById.get(cid);
+                if (!col) continue;
+
+                // If a disabled base row already exists for this collected_id, re-enable it
+                const existingBasePub = publishedRows.find(r => r.collected_id === cid);
+                if (existingBasePub && baseMasterById.has(existingBasePub.cocktail_id)) {
+                    existingBasePub.enabled = true;
+                    if (!masterCocktails.some(c => c.id === existingBasePub.cocktail_id)) {
+                        masterCocktails.push(baseMasterById.get(existingBasePub.cocktail_id));
+                        cocktailIngredients.push(...baseCocktailIngredients.filter(r => r.cocktail_id === existingBasePub.cocktail_id));
+                        cocktailSpiritTags.push(...baseCocktailSpiritTags.filter(r => r.cocktail_id === existingBasePub.cocktail_id));
+                    }
+                    continue;
+                }
+
+                publishedRows.push({
+                    cocktail_id: col.collected_id,
+                    slug: col.slug,
+                    collected_id: col.collected_id,
+                    origin: 'iba_official',
+                    enabled: true,
+                    local_added: true,
+                    sort_order: nextOrder++,
+                    published_at: new Date().toISOString()
+                });
+
+                const glassMeta = glassByCode.get(col.glass_code) || glassByCode.get('cocktail') || { code: 'cocktail', label: '칵테일 글라스', icon: '🍸' };
+                const spiritTags = (col.spirit_tags || []).filter(id => ingredientById.has(id));
+                const matchedIngs = (col.matched_ingredient_ids || []).filter(id => ingredientById.has(id));
+                const primarySpiritId = spiritTags[0] || null;
+
+                for (const ingId of matchedIngs) {
+                    const ingRow = ingredientById.get(ingId);
+                    cocktailIngredients.push({
+                        id: `${col.slug}::base::${ingId}`,
+                        cocktail_id: col.collected_id,
+                        variant_id: 'base',
+                        ingredient_id: ingId,
+                        alt_ingredient_ids: [],
+                        raw_label: ingRow ? ingRow.name : ingId,
+                        amount: '',
+                        is_essential: true,
+                        is_alcoholic: Boolean(ingRow && ingRow.is_alcoholic)
+                    });
+                }
+                for (const sid of spiritTags) {
+                    cocktailSpiritTags.push({
+                        id: `${col.slug}::${sid}`,
+                        cocktail_id: col.collected_id,
+                        spirit_id: sid,
+                        is_primary: sid === primarySpiritId,
+                        scope: 'base'
+                    });
+                }
+
+                masterCocktails.push({
+                    id: col.collected_id,
+                    slug: col.slug,
+                    collected_id: col.collected_id,
+                    origin: 'iba_official',
+                    iba_category: col.iba_category,
+                    official_source_url: col.source_url,
+                    title: col.name_en,
+                    icon: glassMeta.icon,
+                    glass_code: glassMeta.code,
+                    glass_label: glassMeta.label,
+                    drink_type: 'alcoholic',
+                    has_alcoholic_variant: true,
+                    has_mocktail_variant: false,
+                    default_mocktail_variant_id: null,
+                    primary_spirit_id: primarySpiritId,
+                    base_spirit_tags: spiritTags,
+                    all_spirit_tags: spiritTags,
+                    ingredient_ids: matchedIngs,
+                    base_category_code: primarySpiritId || 'mixed',
+                    base_category_label: col.iba_category,
+                    prep_time: '약 3분',
+                    difficulty: '보통',
+                    abv_label: 'IBA Official',
+                    hero_image: '',
+                    recipe_path: null,
+                    variants: [{ variant_id: 'base', title: 'IBA 공식 레시피', is_mocktail: false, is_ai_variant: false }]
+                });
+            }
+
+            cocktailById = new Map(masterCocktails.map(r => [r.id, r]));
+            cocktailIdsBySpirit = new Map();
+            spiritTagsByCocktail = new Map();
+            for (const row of cocktailSpiritTags) {
+                if (!cocktailIdsBySpirit.has(row.spirit_id)) cocktailIdsBySpirit.set(row.spirit_id, new Set());
+                cocktailIdsBySpirit.get(row.spirit_id).add(row.cocktail_id);
+                if (!spiritTagsByCocktail.has(row.cocktail_id)) spiritTagsByCocktail.set(row.cocktail_id, []);
+                spiritTagsByCocktail.get(row.cocktail_id).push(row);
+            }
+            ingRowsByCocktail = new Map();
+            for (const row of cocktailIngredients) {
+                if (!ingRowsByCocktail.has(row.cocktail_id)) ingRowsByCocktail.set(row.cocktail_id, new Map());
+                const varMap = ingRowsByCocktail.get(row.cocktail_id);
+                if (!varMap.has(row.variant_id)) varMap.set(row.variant_id, []);
+                varMap.get(row.variant_id).push(row);
+            }
+        }
+
+        loadPublishedOverrides();
+        rebuildPublishedIndexes();
 
         const defaultHomebarIds = masterIngredients.filter(r => r.is_default_homebar).map(r => r.id);
         const commonPantryIds = masterIngredients.filter(r => r.is_common_pantry).map(r => r.id);
@@ -4644,6 +4789,13 @@
                     const req = indexedDB.open(COCKTAIL_IDB_NAME, COCKTAIL_IDB_VERSION);
                     req.onupgradeneeded = (e) => {
                         const db = e.target.result;
+                        if (!db.objectStoreNames.contains('collected_cocktails')) {
+                            const st = db.createObjectStore('collected_cocktails', { keyPath: 'collected_id' });
+                            st.createIndex('by_category', 'iba_category', { unique: false });
+                        }
+                        if (!db.objectStoreNames.contains('published_cocktails')) {
+                            db.createObjectStore('published_cocktails', { keyPath: 'cocktail_id' });
+                        }
                         if (!db.objectStoreNames.contains('glass_types')) {
                             db.createObjectStore('glass_types', { keyPath: 'code' });
                         }
@@ -4718,9 +4870,20 @@
             }
         }
 
+        function syncPublishedToIDB() {
+            if (idbHandle) {
+                replaceStoreRows(idbHandle, 'published_cocktails', publishedRows);
+                replaceStoreRows(idbHandle, 'master_cocktails', masterCocktails);
+                replaceStoreRows(idbHandle, 'cocktail_ingredients', cocktailIngredients);
+                replaceStoreRows(idbHandle, 'cocktail_spirit_tags', cocktailSpiritTags);
+            }
+        }
+
         async function initIndexedDB() {
             const db = await openIndexedDB();
             if (!db) return;
+            await replaceStoreRows(db, 'collected_cocktails', collectedCocktails);
+            await replaceStoreRows(db, 'published_cocktails', publishedRows);
             await replaceStoreRows(db, 'glass_types', glassTypes);
             await replaceStoreRows(db, 'master_ingredients', masterIngredients);
             await replaceStoreRows(db, 'master_cocktails', masterCocktails);
@@ -4838,19 +5001,63 @@
         }
 
         return {
-            schemaVersion: bundled.schema_version || 2,
+            schemaVersion: bundled.schema_version || 3,
             dbHash: bundled.db_hash || '',
             ingredientCategories,
             cocktailCategories,
             glassTypes,
             drinkTypes,
+            collectedCocktails,
+            get publishedRows() { return publishedRows; },
             masterIngredients,
-            masterCocktails,
-            cocktailIngredients,
-            cocktailSpiritTags,
+            get masterCocktails() { return masterCocktails; },
+            get cocktailIngredients() { return cocktailIngredients; },
+            get cocktailSpiritTags() { return cocktailSpiritTags; },
             defaultHomebarIds,
             commonPantryIds,
 
+            getCollected(id) { return collectedById.get(id) || null; },
+            isCollectedPublished(collectedId) {
+                return publishedRows.some(r => r.enabled && r.collected_id === collectedId);
+            },
+            isCocktailPublished(cocktailId) {
+                return cocktailById.has(cocktailId);
+            },
+            getPublishedCollectedOnlyList() {
+                return publishedRows
+                    .filter(r => r.enabled && !r.cocktail_id.startsWith('recipe/'))
+                    .map(r => collectedById.get(r.collected_id || r.cocktail_id))
+                    .filter(Boolean);
+            },
+            toggleCollectedPublished(collectedId) {
+                if (!collectedById.has(collectedId)) return false;
+                const existingBase = basePublishedRows.find(r => r.collected_id === collectedId);
+                const currentlyPublished = this.isCollectedPublished(collectedId);
+
+                if (currentlyPublished) {
+                    publishedOverrides.addedCollectedIds = publishedOverrides.addedCollectedIds.filter(id => id !== collectedId);
+                    if (existingBase && !publishedOverrides.hiddenCocktailIds.includes(existingBase.cocktail_id)) {
+                        publishedOverrides.hiddenCocktailIds.push(existingBase.cocktail_id);
+                    }
+                } else {
+                    if (existingBase) {
+                        publishedOverrides.hiddenCocktailIds = publishedOverrides.hiddenCocktailIds.filter(id => id !== existingBase.cocktail_id);
+                    }
+                    if (!publishedOverrides.addedCollectedIds.includes(collectedId)) {
+                        publishedOverrides.addedCollectedIds.push(collectedId);
+                    }
+                }
+                persistPublishedOverrides();
+                rebuildPublishedIndexes();
+                syncPublishedToIDB();
+                return this.isCollectedPublished(collectedId);
+            },
+            resetPublishedOverrides() {
+                publishedOverrides = { addedCollectedIds: [], hiddenCocktailIds: [] };
+                persistPublishedOverrides();
+                rebuildPublishedIndexes();
+                syncPublishedToIDB();
+            },
             getGlass(code) { return glassByCode.get(code) || null; },
             getIngredient(id) { return ingredientById.get(id) || null; },
             getCocktail(id) { return cocktailById.get(id) || null; },
@@ -4949,8 +5156,14 @@
                 return cnt;
             },
             getStats() {
+                const enabledPub = publishedRows.filter(r => r.enabled);
+                const publishedIbaCnt = new Set(enabledPub.filter(r => r.collected_id).map(r => r.collected_id)).size;
                 return {
-                    storageEngine: idbReady ? 'IndexedDB (CocktailDB v2)' : 'LocalStorage Mirror',
+                    storageEngine: idbReady ? 'IndexedDB (CocktailDB v3)' : 'LocalStorage Mirror',
+                    collectedCocktails: collectedCocktails.length,
+                    publishedCocktails: enabledPub.length,
+                    publishedIbaCount: publishedIbaCnt,
+                    unpublishedIbaCount: Math.max(0, collectedCocktails.length - publishedIbaCnt),
                     glassTypes: glassTypes.length,
                     masterIngredients: masterIngredients.length,
                     homebarIngredients: homebarRows.length,
@@ -4966,6 +5179,8 @@
                     schema_version: COCKTAIL_IDB_VERSION,
                     exported_at: new Date().toISOString(),
                     tables: {
+                        collected_cocktails: collectedCocktails,
+                        published_cocktails: publishedRows,
                         glass_types: glassTypes,
                         master_ingredients: masterIngredients,
                         homebar_ingredients: homebarRows,
@@ -6524,7 +6739,87 @@
         });
     }
 
+    let cachedMarkdownItems = [];
+    let settingsCollectedFilter = 'unpublished'; // 'unpublished' | 'published' | 'all'
+    let settingsCollectedCategory = 'all';       // 'all' | 'The Unforgettables' | 'Contemporary Classics' | 'New Era Drinks'
+    let settingsCollectedQuery = '';
+    let settingsCollectedOpen = false;
+
+    function synthesizeRecipeFromCollected(col) {
+        const glassMeta = CocktailDB.getGlass(col.glass_code) || { code: 'cocktail', label: '칵테일 글라스', icon: '🍸' };
+        const ingList = (col.ingredients_raw || []).map((raw, idx) => {
+            const m = raw.match(/^((?:about\s+)?[\d./-]+\s*(?:ml|cl|oz|dash(?:es)?|drops?|teaspoons?|tablespoons?|tsp|tbsp|part(?:s)?|splash|top\s+up|bar\s+spoon)?)\s+(.+)$/i);
+            const amount = m ? m[1].trim() : '적당량';
+            const name = m ? m[2].trim() : raw;
+            return {
+                varKey: `iba_ing_${idx}`,
+                name,
+                amount,
+                rawAmount: amount,
+                rawNote: 'IBA 공식 분량',
+                note: 'IBA 공식 분량',
+                role: 'main',
+                group: 'IBA Official Ingredients'
+            };
+        });
+        const steps = [];
+        if (col.method_en) {
+            steps.push({
+                index: 1,
+                isPrepStep: false,
+                rawTitle: 'IBA Official Method',
+                rawLines: [col.method_en],
+                titleHtml: 'IBA Official Method',
+                bodyHtml: col.method_en,
+                images: [],
+                timers: []
+            });
+        }
+        if (col.garnish_en) {
+            steps.push({
+                index: steps.length + 1,
+                isPrepStep: false,
+                rawTitle: 'Garnish',
+                rawLines: [col.garnish_en],
+                titleHtml: 'Garnish',
+                bodyHtml: col.garnish_en,
+                images: [],
+                timers: []
+            });
+        }
+        return {
+            id: col.collected_id,
+            path: col.collected_id,
+            title: `${col.name_en} (IBA)`,
+            description: `[${col.iba_category}] ${col.method_en || 'IBA 공식 수집 칵테일 레시피'}`,
+            heroImage: '',
+            heroImageAlt: col.name_en,
+            time: '약 3분',
+            servings: '1잔 기준',
+            baseServings: 1,
+            difficulty: 'IBA Official',
+            category: col.iba_category,
+            glassCode: glassMeta.code,
+            glassType: glassMeta.label,
+            ingredients: ingList,
+            auxVariables: [],
+            containers: [{ name: glassMeta.label, note: col.garnish_en || 'IBA 공식 레시피 기준' }],
+            steps,
+            modes: [],
+            addons: [],
+            sources: [{ label: `IBA 공식 레시피 — ${col.name_en}`, url: col.source_url }],
+            sourceAiNotes: [],
+            hasAiMode: false,
+            icon: glassMeta.icon,
+            addedAt: col.last_modified || '',
+            addedAtMs: col.last_modified ? (Date.parse(col.last_modified) || 0) : 0,
+            comment: '',
+            rawMarkdown: `# ${col.name_en}\n\n${col.method_en || ''}`
+        };
+    }
+
     function applyRecipeItemsToUI(items, refreshOpenModalIfChanged = false) {
+        cachedMarkdownItems = items;
         const prevOpenMd = activeRecipeId
             ? (allRecipes.find(r => r.id === activeRecipeId) || {}).rawMarkdown
             : null;
@@ -6534,11 +6829,19 @@
                 .map(it => [it.path, it.addedAt || ''])
         );
 
-        const parsed = items.map(item => parseRecipeMarkdown(
-            item.content,
-            item.path,
-            item.addedAt || bundledMap.get(item.path) || ''
-        ));
+        // Strictly show ONLY cocktails enabled in published_cocktails!
+        const parsedMd = items
+            .filter(item => CocktailDB.isCocktailPublished(item.path))
+            .map(item => parseRecipeMarkdown(
+                item.content,
+                item.path,
+                item.addedAt || bundledMap.get(item.path) || ''
+            ));
+
+        // Append any collected-only IBA cocktails explicitly enabled in published_cocktails
+        const synthesized = CocktailDB.getPublishedCollectedOnlyList().map(synthesizeRecipeFromCollected);
+        const parsed = [...parsedMd, ...synthesized];
+
         applyLocalOverrides(parsed);
         allRecipes = parsed;
         setupFilterTabs();
@@ -8133,46 +8436,53 @@
                 </div>
             </div>
 
-            <!-- CARD 4: RELATIONAL DB TABLES & SYNC -->
+            <!-- CARD 4: COLLECTED -> PUBLISHED PIPELINE & DB TABLES -->
             <div class="settings-card">
-                <div class="settings-card-title">🗄️ 로컬 데이터베이스 (CocktailDB v2) 테이블 현황</div>
+                <div class="settings-card-title">🗄️ 공식 수집 DB → 앱 표시 목록 (CocktailDB v3)</div>
                 <p class="settings-card-desc">
-                    재료·글라스·기주 태그·칵테일 관계는 정규화된 6개 DB 테이블로 관리됩니다. (${CocktailDB.getStats().storageEngine})
+                    공식 사이트(IBA World)에서 수집한 전체 목록(<code>collected_cocktails</code>)을 앞단에 두고, 앱에 표시할 칵테일만 <code>published_cocktails</code>로 별도 관리합니다. (${CocktailDB.getStats().storageEngine})
                 </p>
                 <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.5rem; margin-bottom:0.85rem;">
-                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.65rem 0.75rem;">
-                        <div style="font-size:0.72rem; font-weight:700; color:#64748B;">master_ingredients</div>
-                        <div style="font-size:0.84rem; font-weight:800; color:#0F172A;">관리대상 재료 · ${CocktailDB.getStats().masterIngredients}건</div>
+                    <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:0.65rem 0.75rem;">
+                        <div style="font-size:0.72rem; font-weight:700; color:#1D4ED8;">1. collected_cocktails</div>
+                        <div style="font-size:0.84rem; font-weight:800; color:#1E3A8A;">공식 수집 풀 (IBA) · ${CocktailDB.getStats().collectedCocktails}종</div>
                     </div>
                     <div style="background:#ECFDF5; border:1px solid #A7F3D0; border-radius:10px; padding:0.65rem 0.75rem;">
-                        <div style="font-size:0.72rem; font-weight:700; color:#047857;">homebar_ingredients</div>
-                        <div style="font-size:0.84rem; font-weight:800; color:#065F46;">홈바 등록 재료 · ${CocktailDB.getStats().homebarIngredients}건</div>
+                        <div style="font-size:0.72rem; font-weight:700; color:#047857;">2. published_cocktails</div>
+                        <div style="font-size:0.84rem; font-weight:800; color:#065F46;">앱 표시 목록 · ${CocktailDB.getStats().publishedCocktails}종</div>
                     </div>
                     <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.65rem 0.75rem;">
-                        <div style="font-size:0.72rem; font-weight:700; color:#64748B;">master_cocktails</div>
-                        <div style="font-size:0.84rem; font-weight:800; color:#0F172A;">관리대상 칵테일 · ${CocktailDB.getStats().masterCocktails}건</div>
-                    </div>
-                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.65rem 0.75rem;">
-                        <div style="font-size:0.72rem; font-weight:700; color:#64748B;">glass_types</div>
-                        <div style="font-size:0.84rem; font-weight:800; color:#0F172A;">글라스 분류 · ${CocktailDB.getStats().glassTypes}종</div>
+                        <div style="font-size:0.72rem; font-weight:700; color:#64748B;">master_ingredients · homebar</div>
+                        <div style="font-size:0.84rem; font-weight:800; color:#0F172A;">관리 ${CocktailDB.getStats().masterIngredients}종 · 홈바 ${CocktailDB.getStats().homebarIngredients}종</div>
                     </div>
                     <div style="background:#FEF3C7; border:1px solid #FDE68A; border-radius:10px; padding:0.65rem 0.75rem;">
-                        <div style="font-size:0.72rem; font-weight:700; color:#92400E;">cocktail_spirit_tags</div>
-                        <div style="font-size:0.84rem; font-weight:800; color:#78350F;">기주 태그 매핑 · ${CocktailDB.getStats().cocktailSpiritTags}건</div>
-                    </div>
-                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:0.65rem 0.75rem;">
-                        <div style="font-size:0.72rem; font-weight:700; color:#64748B;">cocktail_ingredients</div>
-                        <div style="font-size:0.84rem; font-weight:800; color:#0F172A;">재료 관계 매핑 · ${CocktailDB.getStats().cocktailIngredients}건</div>
+                        <div style="font-size:0.72rem; font-weight:700; color:#92400E;">glass · spirit_tags · map</div>
+                        <div style="font-size:0.84rem; font-weight:800; color:#78350F;">글라스 ${CocktailDB.getStats().glassTypes} · 태그 ${CocktailDB.getStats().cocktailSpiritTags} · 매핑 ${CocktailDB.getStats().cocktailIngredients}</div>
                     </div>
                 </div>
 
                 <div class="settings-btn-row">
-                    <button class="settings-action-btn primary" onclick="syncRecipesFromGitHub(true)">
-                        🔄 지금 웹 최신 데이터 동기화
+                    <button class="settings-action-btn primary" onclick="toggleSettingsCollectedCatalog()">
+                        📚 ${settingsCollectedOpen ? '공식 수집 칵테일 보관함 닫기' : `공식 수집 칵테일 관리 (IBA ${CocktailDB.getStats().collectedCocktails}종 · 미표시 ${CocktailDB.getStats().unpublishedIbaCount}종)`}
                     </button>
                     <button class="settings-action-btn" onclick="exportCocktailDbSnapshot()">
                         💾 DB 테이블 JSON 내보내기
                     </button>
+                    <button class="settings-action-btn" onclick="syncRecipesFromGitHub(true)">
+                        🔄 웹 최신 데이터 동기화
+                    </button>
+                    <button class="settings-action-btn" onclick="resetLocalPublishedOverrides()">
+                        ↺ 앱 표시 목록 기본 복원
+                    </button>
+                </div>
+
+                ${settingsCollectedOpen ? buildSettingsCollectedCatalogHtml() : ''}
+            </div>
+
+            <!-- CARD 5: HOMEBAR PRESETS & RESET -->
+            <div class="settings-card">
+                <div class="settings-card-title">🧊 홈바 프리셋 & 기록 관리</div>
+                <div class="settings-btn-row">
                     <button class="settings-action-btn" onclick="addCommonPantryPreset()">
                         🛒 마트·집 보편 재료 추가
                     </button>
@@ -8191,13 +8501,126 @@
             <div class="settings-card">
                 <div class="settings-card-title">👨‍💻 앱 정보 & 업데이트</div>
                 <p class="settings-card-desc">
-                    <strong>개발자의칵테일 (&lt;/&gt; Developer's Cocktail)</strong> · 버전 <code>v1.2</code> · DB Hash <code>${CocktailDB.dbHash || 'local'}</code><br>
+                    <strong>개발자의칵테일 (&lt;/&gt; Developer's Cocktail)</strong> · 버전 <code>v1.3</code> · DB Hash <code>${CocktailDB.dbHash || 'local'}</code><br>
                     레시피 내용 및 일러스트 변경은 앱 재설치 없이 자동 동기화되며, 앱 기능 업데이트가 있을 때만 아래 APK를 덮어쓰기 설치하시면 됩니다.
                 </p>
                 <div class="settings-btn-row">
                     <a class="settings-action-btn" href="https://github.com/ddkkinf/cocktail/releases/latest/download/dev-cocktail.apk" target="_blank" onclick="this.href='https://github.com/ddkkinf/cocktail/releases/latest/download/dev-cocktail.apk?t='+Date.now()">
                         📲 ${isNativeApp ? '최신 앱(APK) 업데이트 받기' : '안드로이드 앱(APK) 다운로드'}
                     </a>
+                </div>
+            </div>
+        `;
+    }
+
+    function toggleSettingsCollectedCatalog() {
+        settingsCollectedOpen = !settingsCollectedOpen;
+        renderSettingsView();
+    }
+
+    function setSettingsCollectedFilter(f) {
+        settingsCollectedFilter = f;
+        renderSettingsView();
+    }
+
+    function setSettingsCollectedCategory(cat) {
+        settingsCollectedCategory = cat;
+        renderSettingsView();
+    }
+
+    function setSettingsCollectedQuery(q) {
+        settingsCollectedQuery = (q || '').trim();
+        renderSettingsView();
+        setTimeout(() => {
+            const inp = document.getElementById('collected-catalog-search');
+            if (inp) {
+                inp.focus();
+                inp.setSelectionRange(inp.value.length, inp.value.length);
+            }
+        }, 0);
+    }
+
+    function togglePublishCollectedCocktail(collectedId) {
+        const col = CocktailDB.getCollected(collectedId);
+        if (!col) return;
+        const nowPublished = CocktailDB.toggleCollectedPublished(collectedId);
+        applyRecipeItemsToUI(cachedMarkdownItems, false);
+        showToast(nowPublished
+            ? `✅ '${col.name_en}'을(를) 앱 표시 목록에 추가했습니다!`
+            : `📥 '${col.name_en}'을(를) 앱 표시 목록에서 숨겼습니다. (수집 DB에는 유지됨)`);
+    }
+
+    function resetLocalPublishedOverrides() {
+        CocktailDB.resetPublishedOverrides();
+        applyRecipeItemsToUI(cachedMarkdownItems, false);
+        showToast('↺ 앱 표시 목록을 기본 발행 상태(71종)로 복원했습니다.');
+    }
+
+    function buildSettingsCollectedCatalogHtml() {
+        const stats = CocktailDB.getStats();
+        const q = settingsCollectedQuery.toLowerCase();
+        const rows = CocktailDB.collectedCocktails.filter(col => {
+            const isPub = CocktailDB.isCollectedPublished(col.collected_id);
+            if (settingsCollectedFilter === 'unpublished' && isPub) return false;
+            if (settingsCollectedFilter === 'published' && !isPub) return false;
+            if (settingsCollectedCategory !== 'all' && col.iba_category !== settingsCollectedCategory) return false;
+            if (q) {
+                const hay = [col.name_en, col.slug, col.iba_category, col.glass_label, ...(col.ingredients_raw || [])].join(' ').toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+
+        return `
+            <div style="margin-top:1rem; padding-top:0.9rem; border-top:1px solid #E2E8F0;">
+                <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.55rem;">
+                    <button type="button" class="category-tab ${settingsCollectedFilter === 'unpublished' ? 'active' : ''}" onclick="setSettingsCollectedFilter('unpublished')">📥 미표시 (${stats.unpublishedIbaCount})</button>
+                    <button type="button" class="category-tab ${settingsCollectedFilter === 'published' ? 'active' : ''}" onclick="setSettingsCollectedFilter('published')">✅ 앱 표시 중 (${stats.publishedIbaCount})</button>
+                    <button type="button" class="category-tab ${settingsCollectedFilter === 'all' ? 'active' : ''}" onclick="setSettingsCollectedFilter('all')">🌐 전체 (${stats.collectedCocktails})</button>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.65rem;">
+                    ${['all', 'The Unforgettables', 'Contemporary Classics', 'New Era Drinks'].map(cat => `
+                        <button type="button" class="glass-tab ${settingsCollectedCategory === cat ? 'active' : ''}" onclick="setSettingsCollectedCategory('${cat}')">${cat === 'all' ? '전체 IBA 분류' : cat}</button>
+                    `).join('')}
+                </div>
+                <div class="mybar-input-row" style="margin-bottom:0.7rem;">
+                    <input
+                        type="text"
+                        id="collected-catalog-search"
+                        class="mybar-text-input"
+                        value="${settingsCollectedQuery.replace(/"/g, '&quot;')}"
+                        placeholder="IBA 공식 칵테일 이름·재료 검색 (예: Martini, Campari, Spritz...)"
+                        oninput="setSettingsCollectedQuery(this.value)"
+                    >
+                </div>
+                <div style="max-height:420px; overflow-y:auto; display:flex; flex-direction:column; gap:0.45rem; padding-right:0.2rem;">
+                    ${rows.length === 0 ? `<div style="font-size:0.82rem; color:#64748B; padding:0.8rem 0;">조건에 맞는 공식 수집 칵테일이 없습니다.</div>` : rows.map(col => {
+                        const isPub = CocktailDB.isCollectedPublished(col.collected_id);
+                        return `
+                            <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:0.6rem; padding:0.65rem 0.75rem; border:1px solid ${isPub ? '#A7F3D0' : '#E2E8F0'}; background:${isPub ? '#F0FDF4' : '#FFFFFF'}; border-radius:10px;">
+                                <div style="min-width:0; flex:1;">
+                                    <div style="font-size:0.86rem; font-weight:800; color:#0F172A;">
+                                        ${getGlassIcon(col.glass_label)} ${col.name_en}
+                                        <span style="font-size:0.7rem; font-weight:700; color:#64748B; margin-left:0.3rem;">${col.iba_category}</span>
+                                    </div>
+                                    <div style="font-size:0.74rem; color:#475569; margin-top:0.2rem; line-height:1.4;">
+                                        ${(col.ingredients_raw || []).join(' · ')}
+                                    </div>
+                                    <div style="margin-top:0.25rem; font-size:0.72rem;">
+                                        <a href="${col.source_url}" target="_blank" rel="noopener" style="color:#2563EB; text-decoration:none; font-weight:600;">🔗 IBA 공식 원문</a>
+                                        ${(col.unmapped_ingredients && col.unmapped_ingredients.length > 0) ? `<span style="color:#B45309; margin-left:0.45rem;">· 미등록 특수재료: ${col.unmapped_ingredients.length}개</span>` : ''}
+                                    </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    onclick="togglePublishCollectedCocktail('${col.collected_id}')"
+                                    style="flex-shrink:0; border:none; border-radius:999px; padding:0.4rem 0.72rem; font-size:0.74rem; font-weight:800; cursor:pointer; background:${isPub ? '#059669' : '#0F172A'}; color:${isPub ? '#FFFFFF' : '#FDE68A'};"
+                                >
+                                    ${isPub ? '✓ 표시 중' : '+ 앱 표시'}
+                                </button>
+                            </div>
+                        `;
+                    }).join('')}
                 </div>
             </div>
         `;

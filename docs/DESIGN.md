@@ -1,62 +1,89 @@
 # 🍸 개발자의칵테일 (`Developer's Cocktail`) 설계 문서
 
-> **문서 버전:** v2.0 (`CocktailDB` Schema v2 기준)  
+> **문서 버전:** v3.0 (`CocktailDB` Schema v3 — 공식 수집 풀 → 표시 큐레이션 분리 구조)  
 > **대상:** 웹(PWA · GitHub Pages) 및 안드로이드 하이브리드 앱(Capacitor)
 
 ---
 
 ## 1. 시스템 아키텍처 개요
 
-본 프로젝트는 별도의 백엔드 서버 없이 **정적 마스터 데이터(`data/`, `recipe/`)를 빌드 타임에 정규화·검증**하여 번들링하고, 클라이언트(브라우저 · Android WebView)의 **IndexedDB (`CocktailDB`)**에 6개의 관계형 테이블로 적재해 동작하는 오프라인 우선(Offline-First) 하이브리드 앱입니다.
+본 프로젝트는 **공식 사이트(IBA World)에서 수집한 전체 칵테일 데이터베이스(`collected_cocktails`)를 앱 표시 목록 앞단에 두고**, 실제 앱에 노출할 칵테일은 **`published_cocktails` 큐레이션 테이블에서 별도로 추가/지정**하는 2단계 파이프라인 구조입니다. 빌드 타임에 외래키(FK) 무결성을 검증해 번들링하고, 클라이언트(브라우저 · Android WebView)의 **IndexedDB (`CocktailDB v3`)**에 8개의 정규화 테이블로 적재합니다.
 
 ```mermaid
 flowchart LR
-    subgraph Source["원본 소스 (Git Repo)"]
-        M1["data/master_ingredients.json\n(관리대상 재료 마스터)"]
-        R1["recipe/**/*.md\n(칵테일 레시피 마크다운 71종)"]
+    subgraph Official["1. 공식 사이트 수집 (npm run collect:iba)"]
+        IBA["IBA World 공식 사이트\n(iba-world.com · 102종)"]
+        COL["data/collected_cocktails.json\n(수집된 공식 칵테일 전체 풀)"]
     end
 
-    subgraph Build["빌드 & 무결성 검증 (npm run build)"]
-        B1["scripts/build-db.mjs\nFK 검증 · 글라스/기주태그/목테일 분류"]
-        B2["scripts/bundle-recipes.mjs\n마크다운 & 이미지 해시 번들링"]
+    subgraph Curate["2. 앱 표시 큐레이션 (별도 추가 관리)"]
+        PUB["data/published_cocktails.json\n(enabled=true 항목만 앱에 표시)"]
+        M1["data/master_ingredients.json\n(관리대상 재료 43종)"]
+        R1["recipe/**/*.md\n(한국어 상세 레시피 & 목테일)"]
     end
 
-    subgraph Generated["생성 산출물"]
-        D1["data/master_cocktails.json\ndata/cocktail_ingredients.json\ndata/cocktail_spirit_tags.json"]
-        G1["docs/bundled-db.js\ndocs/db-manifest.json"]
-        G2["docs/bundled-recipes.js\ndocs/recipes-manifest.json"]
+    subgraph Build["3. 빌드 & 무결성 검증 (npm run build)"]
+        B1["scripts/build-db.mjs\ncollected -> published -> master 발행"]
+        B2["scripts/bundle-recipes.mjs\n레시피 & 이미지 해시 번들링"]
     end
 
-    subgraph Client["클라이언트 런타임 (Web / Android)"]
-        IDB["IndexedDB: CocktailDB v2\n(6개 테이블 + LocalStorage 즉시부팅 미러)"]
-        UI["docs/index.html\n5개 탭 UI · 계량 엔진 · 바 타이머"]
+    subgraph Client["4. 클라이언트 런타임 (Web / Android)"]
+        IDB["IndexedDB: CocktailDB v3\n(8개 테이블 + LocalStorage 즉시부팅 미러)"]
+        UI["docs/index.html\n5개 탭 UI · 설정 내 수집 보관함 관리"]
     end
 
+    IBA --> COL
+    COL --> PUB
+    PUB --> B1
     M1 --> B1
     R1 --> B1
     R1 --> B2
-    B1 --> D1
-    B1 --> G1
-    B2 --> G2
-    G1 --> IDB
-    G2 --> UI
+    B1 --> IDB
+    B2 --> UI
     IDB --> UI
 ```
 
 ---
 
-## 2. 데이터베이스 설계 (`CocktailDB v2`)
+## 2. 데이터베이스 설계 (`CocktailDB v3` · 8개 테이블)
 
 ### 2.1 ERD (Entity-Relationship Diagram)
 
 ```mermaid
 erDiagram
+    collected_cocktails ||--o| published_cocktails : "collected_id (FK)"
+    published_cocktails ||--|| master_cocktails : "cocktail_id (PK/FK)"
     glass_types ||--o{ master_cocktails : "glass_code (FK)"
     master_ingredients ||--o| homebar_ingredients : "ingredient_id (PK/FK)"
     master_cocktails ||--o{ cocktail_ingredients : "cocktail_id (FK)"
     master_ingredients ||--o{ cocktail_ingredients : "ingredient_id (FK)"
     master_cocktails ||--o{ cocktail_spirit_tags : "cocktail_id (FK)"
     master_ingredients ||--o{ cocktail_spirit_tags : "spirit_id (FK)"
+
+    collected_cocktails {
+        string collected_id PK "예: iba:negroni, iba:dry-martini"
+        string source "iba-world"
+        string source_url "공식 원문 URL"
+        string slug "고유 슬러그"
+        string name_en "공식 영문명"
+        string iba_category "Unforgettables | Contemporary | New Era"
+        string glass_code FK "추정 글라스 코드"
+        string[] ingredients_raw "공식 원문 재료 목록"
+        string[] matched_ingredient_ids "매핑된 관리재료 ID"
+        string[] unmapped_ingredients "미등록 특수재료 목록"
+        string method_en "공식 제조법"
+        string garnish_en "공식 가니쉬"
+    }
+
+    published_cocktails {
+        string cocktail_id PK "recipe/...md 또는 iba:<slug>"
+        string slug "고유 슬러그"
+        string collected_id FK "FK -> collected_cocktails (nullable)"
+        string origin "iba_official | curated_classic"
+        boolean enabled "true인 항목만 앱에 표시"
+        int sort_order "표시 우선순위"
+        string published_at "발행 시각"
+    }
 
     glass_types {
         string code PK "highball | cocktail | rocks | hot_mug"
@@ -126,6 +153,12 @@ erDiagram
 ---
 
 ### 2.2 테이블별 상세 명세
+
+#### ⓪ `collected_cocktails` (공식 수집 풀 · 102종) → `published_cocktails` (앱 표시 목록 · 71종)
+* **`data/collected_cocktails.json`:** `npm run collect:iba` (`scripts/collect-iba.mjs`)로 IBA World 공식 사이트에서 직접 수집한 102종 전체 공식 칵테일(`The Unforgettables` 34 · `Contemporary Classics` 34 · `New Era Drinks` 34).
+* **`data/published_cocktails.json`:** 앱에 실제 노출할 칵테일을 별도로 지정하는 발행 테이블(`enabled: true` 항목만 `master_cocktails`로 빌드).
+  * CLI 관리: `npm run publish:list`, `npm run publish:add <slug>`, `npm run publish:remove <slug>`
+  * 앱 내 관리: `⚙️ 설정` → **공식 수집 칵테일 관리**에서 미표시 공식 IBA 칵테일을 원터치로 앱 표시 목록에 추가/해제 가능.
 
 #### ① `glass_types` (글라스 분류 마스터 · 4종 고정 ENUM)
 마크다운 본문 파싱 오류를 원천 차단하기 위해 글라스를 4종 고정 코드로 정규화합니다.

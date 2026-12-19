@@ -1,0 +1,647 @@
+{
+  "schema_version": 3,
+  "table": "published_cocktails",
+  "description": "앱 표시 칵테일 큐레이션(발행) 테이블. collected_cocktails(수집 풀) 또는 recipe/**/*.md 중에서 앱에 노출할 항목만 enabled=true로 별도 관리합니다.",
+  "updated_at": "2026-12-19T12:45:03.375Z",
+  "rows": [
+    {
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
+      "slug": "calvados-mojito",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 1,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
+      "slug": "calvados-collins",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 2,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
+      "slug": "calvados-tonic",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 3,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
+      "slug": "calvados-mule",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 4,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
+      "slug": "dirty-shirley",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 5,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
+      "slug": "tequila-sunrise",
+      "collected_id": "iba:tequila-sunrise",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 6,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/liqueur/RECIPE_DISARONNO_FIZZ.md",
+      "slug": "disaronno-fizz",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 7,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
+      "slug": "ranch-water",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 8,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
+      "slug": "rum-collins",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 9,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
+      "slug": "long-island-iced-tea",
+      "collected_id": "iba:long-island-iced-tea",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 10,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
+      "slug": "lynchburg-lemonade",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 11,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
+      "slug": "moscow-mule",
+      "collected_id": "iba:moscow-mule",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 12,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
+      "slug": "bay-breeze",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 13,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/vodka/RECIPE_VODKA_COLLINS.md",
+      "slug": "vodka-collins",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 14,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/vodka/RECIPE_VODKA_TONIC.md",
+      "slug": "vodka-tonic",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 15,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/vodka/RECIPE_BLOODY_MARY.md",
+      "slug": "bloody-mary",
+      "collected_id": "iba:bloody-mary",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 16,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/vodka/RECIPE_SEX_ON_THE_BEACH.md",
+      "slug": "sex-on-the-beach",
+      "collected_id": "iba:sex-on-the-beach",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 17,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/vodka/RECIPE_SALTY_DOG.md",
+      "slug": "salty-dog",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 18,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/vodka/RECIPE_SEA_BREEZE.md",
+      "slug": "sea-breeze",
+      "collected_id": "iba:sea-breeze",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 19,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/tequila/RECIPE_EL_DIABLO.md",
+      "slug": "el-diablo",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 20,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
+      "slug": "whisky-apple",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 21,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/whisky/RECIPE_HIGHBALL.md",
+      "slug": "highball",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 22,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
+      "slug": "john-daly",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 23,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
+      "slug": "gin-fizz",
+      "collected_id": "iba:gin-fizz",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 24,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
+      "slug": "gin-tonic",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 25,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/tequila/RECIPE_CANTARITO.md",
+      "slug": "cantarito",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 26,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
+      "slug": "cointreau-mule",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 27,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
+      "slug": "cointreau-fizz",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 28,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
+      "slug": "cuba-libre",
+      "collected_id": "iba:cuba-libre",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 29,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
+      "slug": "mojito",
+      "collected_id": "iba:mojito",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 30,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
+      "slug": "paloma",
+      "collected_id": "iba:paloma",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 31,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
+      "slug": "fuzzy-navel",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 32,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
+      "slug": "rum-punch",
+      "collected_id": "iba:planters-punch",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 33,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/liqueur/RECIPE_PEACH_CRUSH.md",
+      "slug": "peach-crush",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 34,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/tequila/RECIPE_JUAN_COLLINS.md",
+      "slug": "juan-collins",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 35,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
+      "slug": "calvados-sidecar",
+      "collected_id": "iba:sidecar",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 36,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
+      "slug": "calvados-cocktail",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 37,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
+      "slug": "daiquiri",
+      "collected_id": "iba:daiquiri",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 38,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/tequila/RECIPE_MARGARITA.md",
+      "slug": "margarita",
+      "collected_id": "iba:margarita",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 39,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/whisky/RECIPE_MANHATTAN.md",
+      "slug": "manhattan",
+      "collected_id": "iba:manhattan",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 40,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/vodka/RECIPE_BALALAIKA.md",
+      "slug": "balalaika",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 41,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/gin/RECIPE_BEES_KNEES.md",
+      "slug": "bees-knees",
+      "collected_id": "iba:bees-knees",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 42,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
+      "slug": "southside",
+      "collected_id": "iba:south-side",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 43,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
+      "slug": "cable-car",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 44,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/vodka/RECIPE_COSMOPOLITAN.md",
+      "slug": "cosmopolitan",
+      "collected_id": "iba:cosmopolitan",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 45,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
+      "slug": "pineapple-daiquiri",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 46,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
+      "slug": "pegu-club",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 47,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
+      "slug": "french-75",
+      "collected_id": "iba:french-75",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 48,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/rum/RECIPE_PINA_COLADA.md",
+      "slug": "pina-colada",
+      "collected_id": "iba:pina-colada",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 49,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
+      "slug": "honeymoon",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 50,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
+      "slug": "white-lady",
+      "collected_id": "iba:white-lady",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 51,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
+      "slug": "xyz-between-the-sheets",
+      "collected_id": "iba:between-the-sheets",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 52,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/whisky/RECIPE_GODFATHER.md",
+      "slug": "godfather",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 53,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/whisky/RECIPE_GOLD_RUSH.md",
+      "slug": "gold-rush",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 54,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_MILK.md",
+      "slug": "kahlua-milk",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 55,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
+      "slug": "kahlua-sour",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 56,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
+      "slug": "negroni",
+      "collected_id": "iba:negroni",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 57,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SOUR.md",
+      "slug": "tequila-sour",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 58,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/rum/RECIPE_MAI_TAI.md",
+      "slug": "mai-tai",
+      "collected_id": "iba:mai-tai",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 59,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/tequila/RECIPE_MATADOR.md",
+      "slug": "matador",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 60,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/whisky/RECIPE_MINT_JULEP.md",
+      "slug": "mint-julep",
+      "collected_id": "iba:mint-julep",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 61,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/vodka/RECIPE_VODKA_SOUR.md",
+      "slug": "vodka-sour",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 62,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/vodka/RECIPE_BLACK_RUSSIAN.md",
+      "slug": "black-russian",
+      "collected_id": "iba:black-russian",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 63,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
+      "slug": "amaretto-sour",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 64,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
+      "slug": "amaretto-stone-sour",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 65,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/whisky/RECIPE_OLD_FASHIONED.md",
+      "slug": "old-fashioned",
+      "collected_id": "iba:old-fashioned",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 66,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/whisky/RECIPE_WHISKEY_SOUR.md",
+      "slug": "whiskey-sour",
+      "collected_id": "iba:whiskey-sour",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 67,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
+      "slug": "gin-basil-smash",
+      "collected_id": "iba:gin-basil-smash",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 68,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/liqueur/RECIPE_FRENCH_CONNECTION.md",
+      "slug": "french-connection",
+      "collected_id": "iba:french-connection",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 69,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/whisky/RECIPE_IRISH_COFFEE.md",
+      "slug": "irish-coffee",
+      "collected_id": "iba:irish-coffee",
+      "origin": "iba_official",
+      "enabled": true,
+      "sort_order": 70,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    },
+    {
+      "cocktail_id": "recipe/whisky/RECIPE_HOT_TODDY.md",
+      "slug": "hot-toddy",
+      "collected_id": null,
+      "origin": "curated_classic",
+      "enabled": true,
+      "sort_order": 71,
+      "published_at": "2026-12-19T12:45:03.375Z"
+    }
+  ]
+}

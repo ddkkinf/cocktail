@@ -162,6 +162,25 @@ export function buildNormalizedDatabase() {
     re: new RegExp(row.match_regex, 'i')
   }));
 
+  // Upstream Table 1: collected_cocktails (official scraped pool)
+  const collectedPath = path.join(dataDir, 'collected_cocktails.json');
+  const collectedJson = fs.existsSync(collectedPath)
+    ? JSON.parse(fs.readFileSync(collectedPath, 'utf8'))
+    : { rows: [] };
+  const collectedCocktails = collectedJson.rows || [];
+  const collectedById = new Map(collectedCocktails.map(r => [r.collected_id, r]));
+
+  // Upstream Table 2: published_cocktails (explicit display curation allowlist)
+  const publishedPath = path.join(dataDir, 'published_cocktails.json');
+  const publishedJson = fs.existsSync(publishedPath)
+    ? JSON.parse(fs.readFileSync(publishedPath, 'utf8'))
+    : null;
+  const publishedRows = publishedJson ? (publishedJson.rows || []) : [];
+  const enabledPubByCocktailId = new Map(
+    publishedRows.filter(r => r.enabled).map(r => [r.cocktail_id, r])
+  );
+  const usePublishedFilter = Boolean(publishedJson && publishedRows.length > 0);
+
   const recipeFiles = walkRecipes(recipeDir);
   const masterCocktails = [];
   const cocktailIngredients = [];
@@ -171,6 +190,12 @@ export function buildNormalizedDatabase() {
 
   for (const fullPath of recipeFiles) {
     const relPath = path.relative(rootDir, fullPath).split(path.sep).join('/');
+    // Enforce published_cocktails allowlist: only enabled entries appear in app master_cocktails
+    if (usePublishedFilter && !enabledPubByCocktailId.has(relPath)) {
+      continue;
+    }
+    const pubMeta = enabledPubByCocktailId.get(relPath) || null;
+    const collectedMeta = (pubMeta && pubMeta.collected_id) ? collectedById.get(pubMeta.collected_id) : null;
     const folder = relPath.split('/')[1] || 'mixed';
     const content = fs.readFileSync(fullPath, 'utf8').replace(/\r\n/g, '\n');
 
@@ -314,6 +339,10 @@ export function buildNormalizedDatabase() {
     masterCocktails.push({
       id: relPath,
       slug,
+      collected_id: pubMeta ? (pubMeta.collected_id || null) : null,
+      origin: pubMeta ? (pubMeta.origin || 'curated_classic') : 'curated_classic',
+      iba_category: collectedMeta ? collectedMeta.iba_category : null,
+      official_source_url: collectedMeta ? collectedMeta.source_url : null,
       title,
       icon,
       glass_code: glassMeta.code,
@@ -334,6 +363,74 @@ export function buildNormalizedDatabase() {
       hero_image: heroImage,
       recipe_path: relPath,
       variants
+    });
+  }
+
+  // Also publish any enabled collected-only entries in published_cocktails (e.g. cocktail_id = "iba:dry-martini")
+  const existingMasterIds = new Set(masterCocktails.map(c => c.id));
+  for (const pub of publishedRows) {
+    if (!pub.enabled || existingMasterIds.has(pub.cocktail_id)) continue;
+    const col = collectedById.get(pub.collected_id || pub.cocktail_id);
+    if (!col) continue;
+
+    const glassMeta = GLASS_TYPES.find(g => g.code === col.glass_code) || GLASS_TYPES[1];
+    const spiritTags = (col.spirit_tags || []).filter(id => masterIngMap.has(id));
+    const matchedIngs = (col.matched_ingredient_ids || []).filter(id => masterIngMap.has(id));
+    const primarySpiritId = spiritTags[0] || null;
+
+    for (const ingId of matchedIngs) {
+      const ingRow = masterIngMap.get(ingId);
+      cocktailIngredients.push({
+        id: `${col.slug}::base::${ingId}`,
+        cocktail_id: col.collected_id,
+        variant_id: 'base',
+        ingredient_id: ingId,
+        alt_ingredient_ids: [],
+        raw_label: ingRow ? ingRow.name : ingId,
+        amount: '',
+        is_essential: true,
+        is_alcoholic: Boolean(ingRow && ingRow.is_alcoholic)
+      });
+    }
+    for (const spiritId of spiritTags) {
+      cocktailSpiritTags.push({
+        id: `${col.slug}::${spiritId}`,
+        cocktail_id: col.collected_id,
+        spirit_id: spiritId,
+        is_primary: spiritId === primarySpiritId,
+        scope: 'base'
+      });
+    }
+
+    masterCocktails.push({
+      id: col.collected_id,
+      slug: col.slug,
+      collected_id: col.collected_id,
+      origin: 'iba_official',
+      iba_category: col.iba_category,
+      official_source_url: col.source_url,
+      title: col.name_en,
+      icon: glassMeta.icon,
+      glass_code: glassMeta.code,
+      glass_label: glassMeta.label,
+      drink_type: 'alcoholic',
+      has_alcoholic_variant: true,
+      has_mocktail_variant: false,
+      default_mocktail_variant_id: null,
+      primary_spirit_id: primarySpiritId,
+      base_spirit_tags: spiritTags,
+      all_spirit_tags: spiritTags,
+      ingredient_ids: matchedIngs,
+      base_category_code: primarySpiritId || 'mixed',
+      base_category_label: col.iba_category,
+      prep_time: '약 3분',
+      difficulty: '보통',
+      abv_label: 'IBA Official',
+      hero_image: '',
+      recipe_path: null,
+      variants: [
+        { variant_id: 'base', title: 'IBA 공식 레시피', is_mocktail: false, is_ai_variant: false }
+      ]
     });
   }
 
@@ -359,6 +456,8 @@ export function buildNormalizedDatabase() {
     glass_types: GLASS_TYPES,
     drink_types: DRINK_TYPES,
     master_ingredients: runtimeIngredients,
+    collected_cocktails: collectedCocktails,
+    published_cocktails: publishedRows,
     master_cocktails: masterCocktails,
     cocktail_ingredients: cocktailIngredients,
     cocktail_spirit_tags: cocktailSpiritTags
@@ -379,9 +478,9 @@ export function buildNormalizedDatabase() {
   fs.writeFileSync(
     path.join(dataDir, 'master_cocktails.json'),
     JSON.stringify({
-      schema_version: 2,
+      schema_version: 3,
       table: 'master_cocktails',
-      description: '관리대상 칵테일 마스터 테이블 (PK: id, FK: glass_code -> glass_types.code, primary_spirit_id -> master_ingredients.id)',
+      description: '앱 표시 칵테일 마스터 테이블 (data/published_cocktails.json의 enabled=true 항목만 발행)',
       generated_at: generatedAt,
       glass_types: GLASS_TYPES,
       drink_types: DRINK_TYPES,
@@ -393,7 +492,7 @@ export function buildNormalizedDatabase() {
   fs.writeFileSync(
     path.join(dataDir, 'cocktail_ingredients.json'),
     JSON.stringify({
-      schema_version: 2,
+      schema_version: 3,
       table: 'cocktail_ingredients',
       description: '칵테일-재료 관계 매핑 테이블 (FK: cocktail_id -> master_cocktails.id, ingredient_id -> master_ingredients.id)',
       generated_at: generatedAt,
@@ -405,7 +504,7 @@ export function buildNormalizedDatabase() {
   fs.writeFileSync(
     path.join(dataDir, 'cocktail_spirit_tags.json'),
     JSON.stringify({
-      schema_version: 2,
+      schema_version: 3,
       table: 'cocktail_spirit_tags',
       description: '칵테일-기주 태그 매핑 테이블 (FK: cocktail_id -> master_cocktails.id, spirit_id -> master_ingredients.id)',
       generated_at: generatedAt,
@@ -415,7 +514,7 @@ export function buildNormalizedDatabase() {
   );
 
   const dbPayload = {
-    schema_version: 2,
+    schema_version: 3,
     generated_at: generatedAt,
     db_hash: dbHash,
     ingredient_categories: masterIngJson.categories,
@@ -435,6 +534,8 @@ export function buildNormalizedDatabase() {
   return {
     dbHash,
     ingredientCount: runtimeIngredients.length,
+    collectedCount: collectedCocktails.length,
+    publishedCount: publishedRows.filter(r => r.enabled).length,
     cocktailCount: masterCocktails.length,
     mappingCount: cocktailIngredients.length,
     spiritTagCount: cocktailSpiritTags.length
@@ -444,6 +545,6 @@ export function buildNormalizedDatabase() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const stats = buildNormalizedDatabase();
   console.log(
-    `Built CocktailDB v2: glass_types=${GLASS_TYPES.length}, master_ingredients=${stats.ingredientCount}, master_cocktails=${stats.cocktailCount}, cocktail_ingredients=${stats.mappingCount}, cocktail_spirit_tags=${stats.spiritTagCount} (hash=${stats.dbHash})`
+    `Built CocktailDB v3: collected=${stats.collectedCount} -> published=${stats.publishedCount} (master_cocktails=${stats.cocktailCount}), ing=${stats.ingredientCount}, map=${stats.mappingCount}, spirit_tags=${stats.spiritTagCount} (hash=${stats.dbHash})`
   );
 }

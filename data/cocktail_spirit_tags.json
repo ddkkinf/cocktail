@@ -1,8 +1,8 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "table": "cocktail_spirit_tags",
   "description": "칵테일-기주 태그 매핑 테이블 (FK: cocktail_id -> master_cocktails.id, spirit_id -> master_ingredients.id)",
-  "generated_at": "2026-12-19T12:36:45.114Z",
+  "generated_at": "2026-12-19T12:45:39.581Z",
   "rows": [
     {
       "id": "calvados-cocktail::calvados",

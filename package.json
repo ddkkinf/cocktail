@@ -4,6 +4,10 @@
   "private": true,
   "description": "개발자의칵테일 (Developer's Cocktail) - 하이브리드 웹 & 안드로이드 앱",
   "scripts": {
+    "collect:iba": "node scripts/collect-iba.mjs",
+    "publish:list": "node scripts/manage-published.mjs list",
+    "publish:add": "node scripts/manage-published.mjs add",
+    "publish:remove": "node scripts/manage-published.mjs remove",
     "bundle": "node scripts/bundle-recipes.mjs",
     "sync": "node scripts/bundle-recipes.mjs --stamp-html && npx cap sync android",
     "build": "node scripts/bundle-recipes.mjs --stamp-html && npx cap copy android"
