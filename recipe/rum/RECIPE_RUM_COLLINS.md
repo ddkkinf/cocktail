@@ -2,7 +2,7 @@
 
 모히또에서 민트를 빼고 레몬(또는 라임)의 깔끔한 청량감에 집중한 클래식 럼 하이볼 **럼 콜린스(Rum Collins / Pedro Collins)**! 보유하신 **화이트 럼 + 레몬즙 + 심플시럽 + 강탄산수** 4가지로 2분 만에 완성합니다.
 
-![럼 콜린스 (Rum Collins · 페드로 콜린스) 완성 일러스트](../../docs/images/recipes/rum-collins-hero.svg)
+![럼 콜린스 (Rum Collins · 페드로 콜린스) 완성 사진](../../docs/images/recipes/rum-collins-hero.jpg)
 
 ---
 

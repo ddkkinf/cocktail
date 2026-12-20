@@ -2,7 +2,7 @@
 
 My Bar(mybar.app) 보드카 롱드링크 TOP 3! 차가운 구리 머그나 하이볼 글라스에 **보드카 + 라임즙 + 진저에일**을 채워 마시는 청량감 끝판왕 **모스코 뮬(기본)**부터, 오렌지 주스로 만드는 **스크류드라이버(Screwdriver)**, 크랜베리 주스로 만드는 **케이프 코드(Cape Cod)**, 두 주스를 모두 넣는 **마드라스(Madras)**까지 한 번에 지원하는 레시피입니다.
 
-![모스코 뮬 완성 일러스트](../../docs/images/recipes/moscow-mule-hero.svg)
+![모스코 뮬 완성 사진](../../docs/images/recipes/moscow-mule-hero.jpg)
 
 ---
 

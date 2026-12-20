@@ -2,7 +2,7 @@
   "schema_version": 3,
   "table": "master_cocktails",
   "description": "앱 표시 칵테일 마스터 테이블 (data/published_cocktails.json의 enabled=true 항목만 발행)",
-  "generated_at": "2026-12-19T12:45:39.581Z",
+  "generated_at": "2026-12-20T14:23:28.621Z",
   "glass_types": [
     {
       "code": "highball",
@@ -60,7 +60,7 @@
   "rows": [
     {
       "id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
-      "slug": "calvados-mojito",
+      "slug": "calvados-mojito-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -94,7 +94,7 @@
       "prep_time": "약 3분",
       "difficulty": "보통",
       "abv_label": "약 10% ABV",
-      "hero_image": "./images/recipes/calvados-mojito-hero.svg",
+      "hero_image": "./images/recipes/calvados-mojito-hero.jpg",
       "recipe_path": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
       "variants": [
         {
@@ -113,7 +113,7 @@
     },
     {
       "id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
-      "slug": "calvados-collins",
+      "slug": "calvados-collins-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -145,7 +145,7 @@
       "prep_time": "약 3분",
       "difficulty": "쉬움",
       "abv_label": "약 10% ABV",
-      "hero_image": "./images/recipes/calvados-collins-hero.svg",
+      "hero_image": "./images/recipes/calvados-collins-hero.jpg",
       "recipe_path": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
       "variants": [
         {
@@ -164,7 +164,7 @@
     },
     {
       "id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
-      "slug": "calvados-tonic",
+      "slug": "calvados-tonic-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -201,7 +201,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "약 10% ABV",
-      "hero_image": "./images/recipes/calvados-tonic-hero.svg",
+      "hero_image": "./images/recipes/calvados-tonic-hero.jpg",
       "recipe_path": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
       "variants": [
         {
@@ -232,7 +232,7 @@
     },
     {
       "id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
-      "slug": "calvados-mule",
+      "slug": "calvados-mule-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -264,7 +264,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "약 11% ABV",
-      "hero_image": "./images/recipes/calvados-mule-hero.svg",
+      "hero_image": "./images/recipes/calvados-mule-hero.jpg",
       "recipe_path": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
       "variants": [
         {
@@ -283,7 +283,7 @@
     },
     {
       "id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
-      "slug": "dirty-shirley",
+      "slug": "dirty-shirley-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -317,7 +317,7 @@
       "prep_time": "약 1분",
       "difficulty": "매우 쉬움",
       "abv_label": "약 10% ABV",
-      "hero_image": "./images/recipes/dirty-shirley-hero.svg",
+      "hero_image": "./images/recipes/dirty-shirley-hero.jpg",
       "recipe_path": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
       "variants": [
         {
@@ -342,7 +342,7 @@
     },
     {
       "id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
-      "slug": "tequila-sunrise",
+      "slug": "tequila-sunrise-hero.jpg",
       "collected_id": "iba:tequila-sunrise",
       "origin": "iba_official",
       "iba_category": "Contemporary Classics",
@@ -378,7 +378,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "약 10% ABV",
-      "hero_image": "./images/recipes/tequila-sunrise-hero.svg",
+      "hero_image": "./images/recipes/tequila-sunrise-hero.jpg",
       "recipe_path": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
       "variants": [
         {
@@ -460,7 +460,7 @@
     },
     {
       "id": "recipe/tequila/RECIPE_RANCH_WATER.md",
-      "slug": "ranch-water",
+      "slug": "ranch-water-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -493,7 +493,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "",
-      "hero_image": "./images/recipes/ranch-water-hero.svg",
+      "hero_image": "./images/recipes/ranch-water-hero.jpg",
       "recipe_path": "recipe/tequila/RECIPE_RANCH_WATER.md",
       "variants": [
         {
@@ -524,7 +524,7 @@
     },
     {
       "id": "recipe/rum/RECIPE_RUM_COLLINS.md",
-      "slug": "rum-collins",
+      "slug": "rum-collins-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -556,7 +556,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "약 10% ABV",
-      "hero_image": "./images/recipes/rum-collins-hero.svg",
+      "hero_image": "./images/recipes/rum-collins-hero.jpg",
       "recipe_path": "recipe/rum/RECIPE_RUM_COLLINS.md",
       "variants": [
         {
@@ -575,7 +575,7 @@
     },
     {
       "id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
-      "slug": "long-island-iced-tea",
+      "slug": "long-island-iced-tea-hero.jpg",
       "collected_id": "iba:long-island-iced-tea",
       "origin": "iba_official",
       "iba_category": "Contemporary Classics",
@@ -622,7 +622,7 @@
       "prep_time": "약 3분",
       "difficulty": "보통",
       "abv_label": "",
-      "hero_image": "./images/recipes/long-island-iced-tea-hero.svg",
+      "hero_image": "./images/recipes/long-island-iced-tea-hero.jpg",
       "recipe_path": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
       "variants": [
         {
@@ -647,7 +647,7 @@
     },
     {
       "id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
-      "slug": "lynchburg-lemonade",
+      "slug": "lynchburg-lemonade-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -681,7 +681,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "약 11% ABV",
-      "hero_image": "./images/recipes/lynchburg-lemonade-hero.svg",
+      "hero_image": "./images/recipes/lynchburg-lemonade-hero.jpg",
       "recipe_path": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
       "variants": [
         {
@@ -700,7 +700,7 @@
     },
     {
       "id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
-      "slug": "moscow-mule",
+      "slug": "moscow-mule-hero.jpg",
       "collected_id": "iba:moscow-mule",
       "origin": "iba_official",
       "iba_category": "Contemporary Classics",
@@ -735,7 +735,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "",
-      "hero_image": "./images/recipes/moscow-mule-hero.svg",
+      "hero_image": "./images/recipes/moscow-mule-hero.jpg",
       "recipe_path": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
       "variants": [
         {
@@ -766,7 +766,7 @@
     },
     {
       "id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
-      "slug": "bay-breeze",
+      "slug": "bay-breeze-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -801,7 +801,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "약 11% ABV",
-      "hero_image": "./images/recipes/bay-breeze-hero.svg",
+      "hero_image": "./images/recipes/bay-breeze-hero.jpg",
       "recipe_path": "recipe/vodka/RECIPE_BAY_BREEZE.md",
       "variants": [
         {
@@ -1217,7 +1217,7 @@
     },
     {
       "id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
-      "slug": "whisky-apple",
+      "slug": "whisky-apple-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -1251,7 +1251,7 @@
       "prep_time": "약 2분",
       "difficulty": "매우 쉬움",
       "abv_label": "약 11% ABV",
-      "hero_image": "./images/recipes/whisky-apple-hero.svg",
+      "hero_image": "./images/recipes/whisky-apple-hero.jpg",
       "recipe_path": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
       "variants": [
         {
@@ -1342,7 +1342,7 @@
     },
     {
       "id": "recipe/vodka/RECIPE_JOHN_DALY.md",
-      "slug": "john-daly",
+      "slug": "john-daly-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -1376,7 +1376,7 @@
       "prep_time": "약 3분 (홍차 냉침 시 미리 준비)",
       "difficulty": "쉬움",
       "abv_label": "약 10% ABV",
-      "hero_image": "./images/recipes/john-daly-hero.svg",
+      "hero_image": "./images/recipes/john-daly-hero.jpg",
       "recipe_path": "recipe/vodka/RECIPE_JOHN_DALY.md",
       "variants": [
         {
@@ -1695,7 +1695,7 @@
     },
     {
       "id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
-      "slug": "cuba-libre",
+      "slug": "cuba-libre-hero.jpg",
       "collected_id": "iba:cuba-libre",
       "origin": "iba_official",
       "iba_category": "Contemporary Classics",
@@ -1728,7 +1728,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "",
-      "hero_image": "./images/recipes/cuba-libre-hero.svg",
+      "hero_image": "./images/recipes/cuba-libre-hero.jpg",
       "recipe_path": "recipe/rum/RECIPE_CUBA_LIBRE.md",
       "variants": [
         {
@@ -1812,7 +1812,7 @@
     },
     {
       "id": "recipe/tequila/RECIPE_PALOMA.md",
-      "slug": "paloma",
+      "slug": "paloma-hero.jpg",
       "collected_id": "iba:paloma",
       "origin": "iba_official",
       "iba_category": "New Era Drinks",
@@ -1846,7 +1846,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "약 11% ABV",
-      "hero_image": "./images/recipes/paloma-hero.svg",
+      "hero_image": "./images/recipes/paloma-hero.jpg",
       "recipe_path": "recipe/tequila/RECIPE_PALOMA.md",
       "variants": [
         {
@@ -1871,7 +1871,7 @@
     },
     {
       "id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
-      "slug": "fuzzy-navel",
+      "slug": "fuzzy-navel-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -1905,7 +1905,7 @@
       "prep_time": "약 1분",
       "difficulty": "매우 쉬움",
       "abv_label": "약 6% ABV",
-      "hero_image": "./images/recipes/fuzzy-navel-hero.svg",
+      "hero_image": "./images/recipes/fuzzy-navel-hero.jpg",
       "recipe_path": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
       "variants": [
         {
@@ -2462,7 +2462,7 @@
     },
     {
       "id": "recipe/gin/RECIPE_BEES_KNEES.md",
-      "slug": "bees-knees",
+      "slug": "bees-knees-hero.jpg",
       "collected_id": "iba:bees-knees",
       "origin": "iba_official",
       "iba_category": "New Era Drinks",
@@ -2494,7 +2494,7 @@
       "prep_time": "약 3분",
       "difficulty": "쉬움",
       "abv_label": "약 21% ABV",
-      "hero_image": "./images/recipes/bees-knees-hero.svg",
+      "hero_image": "./images/recipes/bees-knees-hero.jpg",
       "recipe_path": "recipe/gin/RECIPE_BEES_KNEES.md",
       "variants": [
         {
@@ -2876,7 +2876,7 @@
     },
     {
       "id": "recipe/rum/RECIPE_PINA_COLADA.md",
-      "slug": "pina-colada",
+      "slug": "pina-colada-hero.jpg",
       "collected_id": "iba:pina-colada",
       "origin": "iba_official",
       "iba_category": "Contemporary Classics",
@@ -2908,7 +2908,7 @@
       "prep_time": "약 3분",
       "difficulty": "쉬움",
       "abv_label": "약 10% ABV",
-      "hero_image": "./images/recipes/pina-colada-hero.svg",
+      "hero_image": "./images/recipes/pina-colada-hero.jpg",
       "recipe_path": "recipe/rum/RECIPE_PINA_COLADA.md",
       "variants": [
         {
@@ -3366,7 +3366,7 @@
     },
     {
       "id": "recipe/gin/RECIPE_NEGRONI.md",
-      "slug": "negroni",
+      "slug": "negroni-hero.jpg",
       "collected_id": "iba:negroni",
       "origin": "iba_official",
       "iba_category": "The Unforgettables",
@@ -3405,7 +3405,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "약 24% ABV",
-      "hero_image": "./images/recipes/negroni-hero.svg",
+      "hero_image": "./images/recipes/negroni-hero.jpg",
       "recipe_path": "recipe/gin/RECIPE_NEGRONI.md",
       "variants": [
         {

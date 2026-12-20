@@ -2,7 +2,7 @@
 
 쿠바 클래식 모히또의 럼 대신 노르망디 **깔바도스**를 사용한 청량한 **깔바도스 모히또(Calvados Mojito)**! 생민트와 라임의 상쾌함 뒤로 은은한 사과 과수원 향이 퍼지는 매력적인 트위스트입니다.
 
-![깔바도스 모히또 (Calvados Mojito) 완성 일러스트](../../docs/images/recipes/calvados-mojito-hero.svg)
+![깔바도스 모히또 (Calvados Mojito) 완성 사진](../../docs/images/recipes/calvados-mojito-hero.jpg)
 
 ---
 

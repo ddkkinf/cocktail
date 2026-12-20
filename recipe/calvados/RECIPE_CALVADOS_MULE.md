@@ -2,7 +2,7 @@
 
 모스코 뮬의 보드카를 프랑스 노르망디 사과 브랜디 **깔바도스**로 바꾼 **노르망디 뮬(Normandy Mule / Apple Mule)**! 사과 향과 알싸한 진저에일, 상큼한 레몬(또는 라임)즙이 가을·겨울은 물론 사계절 내내 완벽하게 어우러집니다.
 
-![노르망디 뮬 (Normandy Mule · 깔바도스 뮬) 완성 일러스트](../../docs/images/recipes/calvados-mule-hero.svg)
+![노르망디 뮬 (Normandy Mule · 깔바도스 뮬) 완성 사진](../../docs/images/recipes/calvados-mule-hero.jpg)
 
 ---
 

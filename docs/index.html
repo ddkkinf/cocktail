@@ -19,8 +19,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Offline-bundled Marked.js & Bundled Recipes -->
     <script src="./vendor/marked.min.js"></script>
-    <script src="./bundled-db.js?v=mxuewwrc"></script>
-    <script src="./bundled-recipes.js?v=mxuewwrc"></script>
+    <script src="./bundled-db.js?v=mxvxrx4l"></script>
+    <script src="./bundled-recipes.js?v=mxvxrx4l"></script>
     <style>
         :root {
             --primary: #B45309;
@@ -4965,22 +4965,22 @@
             };
         }
 
-        function evaluateCocktail(cocktailId, options = {}) {
+        function evaluateCocktailVariants(cocktailId, options = {}) {
             const { drinkType = 'alcoholic', filterIds = [], availableSet = homebarIdSet } = options;
             const cocktail = cocktailById.get(cocktailId);
-            if (!cocktail || !cocktail.variants || cocktail.variants.length === 0) return null;
+            if (!cocktail || !cocktail.variants || cocktail.variants.length === 0) return [];
 
             const targetVariants = cocktail.variants.filter(v => {
                 if (drinkType === 'alcoholic') return !v.is_mocktail;
                 if (drinkType === 'mocktail') return v.is_mocktail;
                 return true;
             });
-            if (targetVariants.length === 0) return null;
+            if (targetVariants.length === 0) return [];
 
             let evaluated = targetVariants.map(v => evaluateVariantAgainstSet(cocktailId, v, availableSet, filterIds));
             if (filterIds.length > 0) {
                 evaluated = evaluated.filter(e => e.anyFilterMatched);
-                if (evaluated.length === 0) return null;
+                if (evaluated.length === 0) return [];
             }
 
             evaluated.sort((a, b) => {
@@ -4995,6 +4995,13 @@
                 return b.ratio - a.ratio;
             });
 
+            return evaluated;
+        }
+
+        function evaluateCocktail(cocktailId, options = {}) {
+            const { filterIds = [] } = options;
+            const evaluated = evaluateCocktailVariants(cocktailId, options);
+            if (evaluated.length === 0) return null;
             const best = evaluated[0];
             const extraCount = evaluated.slice(1).filter(e => e.isReady || (filterIds.length > 0 && e.allFilterMatched)).length;
             return { ...best, extraMatchingCount: extraCount };
@@ -5083,6 +5090,7 @@
                 const c = cocktailById.get(cocktailId);
                 if (!c) return false;
                 if (c.glass_label.toLowerCase().includes(queryLower)) return true;
+                if ((c.variants || []).some(v => (v.title || '').toLowerCase().includes(queryLower))) return true;
                 for (const sid of (c.all_spirit_tags || [])) {
                     const ing = ingredientById.get(sid);
                     if (!ing) continue;
@@ -5098,6 +5106,22 @@
                     }
                 }
                 return false;
+            },
+            findMatchingVariant(cocktailId, queryLower, drinkType = 'all') {
+                const c = cocktailById.get(cocktailId);
+                if (!c || !c.variants) return null;
+                if (drinkType === 'mocktail') {
+                    const qMock = queryLower
+                        ? c.variants.find(v => v.is_mocktail && (v.title || '').toLowerCase().includes(queryLower))
+                        : null;
+                    return qMock || c.variants.find(v => v.is_mocktail) || null;
+                }
+                if (!queryLower) return null;
+                return c.variants.find(v => {
+                    if (v.variant_id === 'base') return false;
+                    if (drinkType === 'alcoholic' && v.is_mocktail) return false;
+                    return (v.title || '').toLowerCase().includes(queryLower);
+                }) || null;
             },
             getHomebarRows() {
                 return homebarRows.map(r => ({ ...r, ingredient: ingredientById.get(r.ingredient_id) })).filter(r => r.ingredient);
@@ -5147,6 +5171,7 @@
                 syncHomebarToIDB();
             },
             evaluateCocktail,
+            evaluateCocktailVariants,
             countCocktailsUsingIngredient(ingId, drinkType = 'all') {
                 let cnt = 0;
                 for (const c of masterCocktails) {
@@ -7613,21 +7638,57 @@
         }
     }
 
+    function cleanVariationDisplayName(rawModeLabel) {
+        let s = String(rawModeLabel || '')
+            .replace(/^[^\w가-힣]+/, '')
+            .replace(/\s*·?\s*🤖\s*AI\s*버전/gi, '')
+            .trim();
+        s = s.replace(/\s*\(([^()]*)\)/g, (_, inner) => {
+            const trimmed = (inner || '').trim();
+            if (!trimmed) return '';
+            const firstSeg = trimmed.split('·')[0].trim();
+            if (/[A-Za-z]{2,}/.test(firstSeg)) {
+                return ` (${firstSeg})`;
+            }
+            return '';
+        });
+        return s.replace(/\s{2,}/g, ' ').trim();
+    }
+
+    function getMatchedCocktailDisplay(recipe, ev) {
+        const isVariation = Boolean(ev && ev.modeId && ev.modeId !== 'base' && ev.modeLabel);
+        if (!isVariation) {
+            return {
+                isVariation: false,
+                displayTitle: recipe.title,
+                originLabel: ''
+            };
+        }
+        const cleanedMode = cleanVariationDisplayName(ev.modeLabel);
+        const baseShort = (recipe.title || '').split('(')[0].split('&')[0].trim();
+        return {
+            isVariation: true,
+            displayTitle: cleanedMode || recipe.title,
+            originLabel: baseShort
+                ? `${baseShort} ${ev.isMocktail ? '목테일' : '베리에이션'}`
+                : (ev.isMocktail ? '목테일' : '베리에이션')
+        };
+    }
+
     function buildFinderResultCardHtml(recipe, ev) {
         const safeId = recipe.id.replace(/'/g, "\\'");
         const safeMode = (ev.modeId || 'base').replace(/'/g, "\\'");
+        const disp = getMatchedCocktailDisplay(recipe, ev);
         const thumbHtml = recipe.heroImage
-            ? `<img src="${recipe.heroImage}" alt="${recipe.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleRecipeImgError(this, '${recipe.icon}')">`
+            ? `<img src="${recipe.heroImage}" alt="${disp.displayTitle.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleRecipeImgError(this, '${recipe.icon}')">`
             : `${recipe.icon}`;
-        const isVariation = ev.modeId && ev.modeId !== 'base';
 
         const statusBadge = ev.isReady
             ? `<span class="finder-badge ready">✅ 바로 제조 가능</span>`
             : `<span class="finder-badge match">🤏 재료 ${ev.missingCount}개 부족 (${ev.matchedCount}/${ev.total})</span>`;
 
-        const shortModeLabel = (ev.modeLabel || '').split('(')[0].trim() || ev.modeLabel;
-        const modeBadge = isVariation
-            ? `<span class="finder-badge mode">${ev.isMocktail ? '🍃' : '🎛️'} ${shortModeLabel}</span>`
+        const modeBadge = disp.isVariation
+            ? `<span class="finder-badge mode">${ev.isMocktail ? '🍃' : '🎛️'} ${disp.originLabel}</span>`
             : '';
 
         const matchedTagsHtml = ev.matchedNames.map(name =>
@@ -7647,7 +7708,7 @@
                             ${statusBadge}
                             ${modeBadge}
                         </div>
-                        <div class="finder-result-title">${recipe.title}</div>
+                        <div class="finder-result-title">${disp.displayTitle}</div>
                         <div class="finder-result-sub">${getGlassIcon(recipe.glassType)} ${shortGlassLabel(recipe.glassType)} · ${shortBaseLabel(recipe.category)} · ${recipe.time}</div>
                     </div>
                 </div>
@@ -7664,7 +7725,9 @@
     function buildFinderTableHtml(rows) {
         const dirMul = finderTableSortDir === 'asc' ? 1 : -1;
         const sorted = [...rows].sort((a, b) => {
-            if (finderTableSortKey === 'title') return a.recipe.title.localeCompare(b.recipe.title, 'ko') * dirMul;
+            const titleA = getMatchedCocktailDisplay(a.recipe, a.ev).displayTitle;
+            const titleB = getMatchedCocktailDisplay(b.recipe, b.ev).displayTitle;
+            if (finderTableSortKey === 'title') return titleA.localeCompare(titleB, 'ko') * dirMul;
             if (finderTableSortKey === 'glass') {
                 const cmp = (a.recipe.glassType || '').localeCompare(b.recipe.glassType || '', 'ko');
                 return (cmp !== 0 ? cmp : a.ev.missingCount - b.ev.missingCount) * dirMul;
@@ -7674,7 +7737,7 @@
                 return (cmp !== 0 ? cmp : a.ev.missingCount - b.ev.missingCount) * dirMul;
             }
             if (a.ev.missingCount !== b.ev.missingCount) return (a.ev.missingCount - b.ev.missingCount) * dirMul;
-            return a.recipe.title.localeCompare(b.recipe.title, 'ko');
+            return titleA.localeCompare(titleB, 'ko');
         });
 
         const sortArrow = (k) => {
@@ -7697,20 +7760,18 @@
                         ${sorted.map(({ recipe, ev }) => {
                             const safeId = recipe.id.replace(/'/g, "\\'");
                             const safeMode = (ev.modeId || 'base').replace(/'/g, "\\'");
+                            const disp = getMatchedCocktailDisplay(recipe, ev);
                             const badgeHtml = ev.isReady
                                 ? '<span class="mybar-status-badge ready">✅ 가능</span>'
                                 : `<span class="mybar-status-badge almost">🤏 ${ev.missingCount}개 부족</span>`;
-                            const cleanMode = (ev.modeId && ev.modeId !== 'base')
-                                ? (ev.modeLabel || '').split('(')[0].trim()
-                                : '';
                             const subNoteHtml = ev.isReady
-                                ? (cleanMode ? `<div class="mybar-cocktail-sub">${ev.isMocktail ? '🍃' : '🎛️'} ${cleanMode}</div>` : '')
-                                : `<div class="mybar-cocktail-sub missing">+ ${ev.missingNames.join(', ')} 필요</div>`;
+                                ? (disp.isVariation ? `<div class="mybar-cocktail-sub">↳ ${disp.originLabel}</div>` : '')
+                                : `<div class="mybar-cocktail-sub missing">${disp.isVariation ? `↳ ${disp.originLabel} · ` : ''}+ ${ev.missingNames.join(', ')} 필요</div>`;
                             return `
                                 <tr onclick="openRecipe('${safeId}', true, '${safeMode}')">
                                     <td>${badgeHtml}</td>
                                     <td class="mybar-cocktail-cell">
-                                        <div class="mybar-cocktail-name">${recipe.icon} ${recipe.title}</div>
+                                        <div class="mybar-cocktail-name">${ev.isMocktail ? '🍃' : recipe.icon} ${disp.displayTitle}</div>
                                         ${subNoteHtml}
                                     </td>
                                     <td class="mybar-col-compact">${getGlassIcon(recipe.glassType)} ${shortGlassLabel(recipe.glassType)}</td>
@@ -7772,30 +7833,61 @@
             `;
         }).filter(Boolean).join('');
 
-        // Evaluate all cocktails strictly against CocktailDB (homebar_ingredients + optional selected filter)
-        const evaluated = [];
+        // Evaluate all cocktails & variations strictly against CocktailDB (homebar_ingredients + optional selected filter)
+        const rawEvaluated = [];
         for (const r of allRecipes) {
-            const ev = CocktailDB.evaluateCocktail(r.id, {
+            const variantsEv = CocktailDB.evaluateCocktailVariants(r.id, {
                 drinkType: finderDrinkType,
                 filterIds: finderSelectedKeys
             });
-            if (!ev) continue;
-            if (finderSelectedKeys.length > 0 && finderMatchMode === 'and' && !ev.allFilterMatched) continue;
-            evaluated.push({ recipe: r, ev });
+            if (!variantsEv || variantsEv.length === 0) continue;
+
+            const hasReadyAlcoholic = variantsEv.some(e => !e.isMocktail && e.isReady);
+            const hasAllFilterAlcoholic = variantsEv.some(e => !e.isMocktail && e.allFilterMatched);
+
+            for (const ev of variantsEv) {
+                if (finderSelectedKeys.length > 0 && finderMatchMode === 'and' && !ev.allFilterMatched) continue;
+                // In 'all' mode, avoid flooding duplicate Virgin rows when the alcoholic version of the same recipe already satisfies the condition
+                if (finderDrinkType === 'all' && ev.isMocktail) {
+                    if (finderSelectedKeys.length === 0 && hasReadyAlcoholic) continue;
+                    if (finderSelectedKeys.length > 0 && hasAllFilterAlcoholic && (!ev.isReady || hasReadyAlcoholic)) continue;
+                }
+                rawEvaluated.push({ recipe: r, ev });
+            }
         }
+
+        // Deduplicate if a sub-variation shares the exact same Korean core name as a standalone base recipe (e.g. 퍼지 네이블)
+        rawEvaluated.sort((a, b) => {
+            const aIsBase = a.ev.modeId === 'base' ? 0 : 1;
+            const bIsBase = b.ev.modeId === 'base' ? 0 : 1;
+            if (a.ev.isReady !== b.ev.isReady) return a.ev.isReady ? -1 : 1;
+            if (a.ev.missingCount !== b.ev.missingCount) return a.ev.missingCount - b.ev.missingCount;
+            return aIsBase - bIsBase;
+        });
+        const seenDisplayKeys = new Set();
+        const evaluated = [];
+        for (const item of rawEvaluated) {
+            const disp = getMatchedCocktailDisplay(item.recipe, item.ev);
+            const coreKey = `${item.ev.isMocktail ? 'M' : 'A'}::${disp.displayTitle.split('(')[0].split('&')[0].replace(/\s+/g, '').toLowerCase()}`;
+            if (seenDisplayKeys.has(coreKey)) continue;
+            seenDisplayKeys.add(coreKey);
+            evaluated.push(item);
+        }
+
+        const getDispTitle = (x) => getMatchedCocktailDisplay(x.recipe, x.ev).displayTitle;
 
         const readyList = evaluated
             .filter(x => x.ev.isReady)
-            .sort((a, b) => b.ev.matchedCount - a.ev.matchedCount || a.recipe.title.localeCompare(b.recipe.title, 'ko'));
+            .sort((a, b) => b.ev.matchedCount - a.ev.matchedCount || getDispTitle(a).localeCompare(getDispTitle(b), 'ko'));
 
         const almostList = evaluated
             .filter(x => !x.ev.isReady && x.ev.isAlmost)
-            .sort((a, b) => b.ev.matchedCount - a.ev.matchedCount || a.recipe.title.localeCompare(b.recipe.title, 'ko'));
+            .sort((a, b) => b.ev.matchedCount - a.ev.matchedCount || getDispTitle(a).localeCompare(getDispTitle(b), 'ko'));
 
         const partialFilterList = finderSelectedKeys.length > 0
             ? evaluated
                 .filter(x => !x.ev.isReady && !x.ev.isAlmost)
-                .sort((a, b) => a.ev.missingCount - b.ev.missingCount || b.ev.ratio - a.ev.ratio)
+                .sort((a, b) => a.ev.missingCount - b.ev.missingCount || b.ev.ratio - a.ev.ratio || getDispTitle(a).localeCompare(getDispTitle(b), 'ko'))
             : [];
 
         const controlBarHtml = `
@@ -7995,17 +8087,15 @@
                 carouselEl.innerHTML = showcase.slice(0, 10).map(({ recipe, ev }) => {
                     const safeId = recipe.id.replace(/'/g, "\\'");
                     const safeMode = (ev.modeId || 'base').replace(/'/g, "\\'");
+                    const disp = getMatchedCocktailDisplay(recipe, ev);
                     const mediaHtml = recipe.heroImage
-                        ? `<img src="${recipe.heroImage}" alt="${recipe.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleRecipeImgError(this, '${recipe.icon}')">`
+                        ? `<img src="${recipe.heroImage}" alt="${disp.displayTitle.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleRecipeImgError(this, '${recipe.icon}')">`
                         : `${recipe.icon}`;
-                    const cleanMode = (ev.modeId && ev.modeId !== 'base')
-                        ? (ev.modeLabel || '').split('(')[0].trim()
-                        : '';
                     const pillHtml = ev.isReady
                         ? `<span class="lounge-drink-pill">✅ 바로 가능</span>`
                         : `<span class="lounge-drink-pill almost">🤏 1개 부족</span>`;
                     const modeNoteHtml = ev.isReady
-                        ? `<div class="lounge-drink-mode">${cleanMode ? `🎛️ ${cleanMode}` : `✨ 모든 필수 재료 보유`}</div>`
+                        ? `<div class="lounge-drink-mode">${disp.isVariation ? `↳ ${disp.originLabel}` : `✨ 모든 필수 재료 보유`}</div>`
                         : `<div class="lounge-drink-mode missing">+ ${ev.missingNames.join(', ')} 필요</div>`;
                     return `
                         <div class="lounge-drink-card" onclick="openRecipe('${safeId}', true, '${safeMode}')">
@@ -8014,7 +8104,7 @@
                                 ${pillHtml}
                             </div>
                             <div class="lounge-drink-body">
-                                <div class="lounge-drink-title">${recipe.title}</div>
+                                <div class="lounge-drink-title">${disp.displayTitle}</div>
                                 <div class="lounge-drink-sub">${getGlassIcon(recipe.glassType)} ${shortGlassLabel(recipe.glassType)} · ${shortBaseLabel(recipe.category)}</div>
                                 ${modeNoteHtml}
                             </div>
@@ -8784,17 +8874,33 @@
                 }).join('')}</div>`
                 : '';
 
+            const activeQuery = (searchInput && searchInput.value || '').toLowerCase().trim();
+            const baseMatchesQuery = !activeQuery || recipe.title.toLowerCase().includes(activeQuery);
+            const matchedVariant = (currentMenuDrinkType === 'mocktail' || (!baseMatchesQuery && activeQuery))
+                ? CocktailDB.findMatchingVariant(recipe.id, activeQuery, currentMenuDrinkType)
+                : null;
+            const openMode = matchedVariant
+                ? matchedVariant.variant_id
+                : ((currentMenuDrinkType === 'mocktail' && dbRow && dbRow.default_mocktail_variant_id) ? dbRow.default_mocktail_variant_id : 'base');
+            const cardDisp = matchedVariant
+                ? getMatchedCocktailDisplay(recipe, {
+                    modeId: matchedVariant.variant_id,
+                    modeLabel: matchedVariant.title,
+                    isMocktail: matchedVariant.is_mocktail
+                })
+                : { isVariation: false, displayTitle: recipe.title, originLabel: '' };
+            if (cardDisp.isVariation) {
+                pills.unshift(`<span class="card-mini-pill pill-variation">${matchedVariant && matchedVariant.is_mocktail ? '🍃' : '🎛️'} ${cardDisp.originLabel}</span>`);
+            }
+
             const miniPillsHtml = pills.length > 0 ? `<div class="card-meta-pills">${pills.join('')}</div>` : '';
 
             const cardMediaHtml = recipe.heroImage
-                ? `<img class="card-hero-img" src="${recipe.heroImage}" alt="${recipe.title.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleRecipeImgError(this, '${recipe.icon}')">`
+                ? `<img class="card-hero-img" src="${recipe.heroImage}" alt="${cardDisp.displayTitle.replace(/"/g, '&quot;')}" loading="lazy" onerror="handleRecipeImgError(this, '${recipe.icon}')">`
                 : `${recipe.icon}`;
 
             const glassLabel = (dbRow && dbRow.glass_label) || recipe.glassType || '하이볼 글라스';
             const glassIcon = getGlassIcon(glassLabel);
-            const openMode = (currentMenuDrinkType === 'mocktail' && dbRow && dbRow.default_mocktail_variant_id)
-                ? dbRow.default_mocktail_variant_id
-                : 'base';
             const safeId = recipe.id.replace(/'/g, "\\'");
 
             return `
@@ -8806,7 +8912,7 @@
                     <div class="card-content">
                         <div>
                             ${miniPillsHtml}
-                            <h3>${recipe.title}</h3>
+                            <h3>${cardDisp.displayTitle}</h3>
                             <p>${recipe.description}</p>
                             ${spiritTagsHtml}
                             ${commentHtml}
@@ -9715,7 +9821,11 @@
         const varContext = buildVariableContext(recipe, currentServings, smartScaleEnabled);
         const { itemsHtml, anySmartAdjusted, rawRatio, varMap } = renderIngredientsHtml(recipe, currentServings, smartScaleEnabled, varContext);
 
-        // 1) Top meta badge & section headers
+        // 1) Top modal title + meta badge & section headers
+        const modalHeaderBox = document.getElementById('modal-recipe-header-box');
+        if (modalHeaderBox) {
+            modalHeaderBox.innerHTML = buildModalRecipeHeaderInnerHtml(recipe, activeVariationMode);
+        }
         const servMetaEl = document.getElementById('modal-servings-meta');
         if (servMetaEl) servMetaEl.innerHTML = formatServingsMetaBadgeHtml(recipe, currentServings);
 
@@ -9804,20 +9914,52 @@
         updateServingPortion(currentServings);
     }
 
+    function buildModalRecipeHeaderInnerHtml(recipe, modeId) {
+        if (!modeId || modeId === 'base') {
+            return `
+                <h2>${recipe.icon} ${recipe.title}</h2>
+                <p>${recipe.description}</p>
+            `;
+        }
+        const modeObj = (recipe.modes || []).find(m => m.id === modeId);
+        if (!modeObj) {
+            return `
+                <h2>${recipe.icon} ${recipe.title}</h2>
+                <p>${recipe.description}</p>
+            `;
+        }
+        const isMock = /무알코올|논알콜|목테일|버진|virgin|mocktail/i.test(modeObj.title || '');
+        const disp = getMatchedCocktailDisplay(recipe, {
+            modeId,
+            modeLabel: modeObj.title,
+            isMocktail: isMock
+        });
+        return `
+            <div style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.76rem; font-weight:700; color:#92400E; background:#FEF3C7; border:1px solid #FDE68A; border-radius:999px; padding:0.2rem 0.65rem; margin-bottom:0.45rem;">
+                ${isMock ? '🍃' : '🎛️'} ${disp.originLabel}
+            </div>
+            <h2>${isMock ? '🍃' : recipe.icon} ${disp.displayTitle}</h2>
+            <p>${recipe.description}</p>
+        `;
+    }
+
     function openRecipe(id, pushHistory = true, initialModeId = null) {
         const recipe = allRecipes.find(r => r.id === id);
         if (!recipe) return;
 
         const isSameAlreadyOpen = activeRecipeId === id && modal.classList.contains('active');
         activeRecipeId = id;
+        const validInitialMode = initialModeId && (initialModeId === 'base' || (recipe.modes || []).some(m => m.id === initialModeId))
+            ? initialModeId
+            : null;
         if (!isSameAlreadyOpen) {
-            const validInitialMode = initialModeId && (initialModeId === 'base' || (recipe.modes || []).some(m => m.id === initialModeId))
-                ? initialModeId
-                : 'base';
-            activeVariationMode = validInitialMode;
+            activeVariationMode = validInitialMode || 'base';
             activeAddonIds = new Set();
             currentServings = recipe.baseServings || 1;
             startRecipeViewTracker(id);
+        } else if (validInitialMode) {
+            activeVariationMode = validInitialMode;
+            activeAddonIds = new Set();
         }
 
         const varContext = buildVariableContext(recipe, currentServings, smartScaleEnabled);
@@ -9872,9 +10014,8 @@
         ` : '';
 
         modalBody.innerHTML = `
-            <div class="recipe-header">
-                <h2>${recipe.icon} ${recipe.title}</h2>
-                <p>${recipe.description}</p>
+            <div class="recipe-header" id="modal-recipe-header-box">
+                ${buildModalRecipeHeaderInnerHtml(recipe, activeVariationMode)}
             </div>
 
             ${heroBannerHtml}

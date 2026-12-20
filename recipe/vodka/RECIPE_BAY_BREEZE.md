@@ -2,7 +2,7 @@
 
 시 브리즈의 자몽 주스를 마트에서 쉽게 구하는 **파인애플 주스**로 바꾼 트로피컬 클래식 **베이 브리즈(Bay Breeze)**! 새콤한 크랜베리 주스와 달콤한 파인애플 주스가 어우러져 술맛이 거의 느껴지지 않는 부드러운 휴양지 롱드링크입니다.
 
-![베이 브리즈 (Bay Breeze) 완성 일러스트](../../docs/images/recipes/bay-breeze-hero.svg)
+![베이 브리즈 (Bay Breeze) 완성 사진](../../docs/images/recipes/bay-breeze-hero.jpg)
 
 ---
 

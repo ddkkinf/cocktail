@@ -2,7 +2,7 @@
 
 My Bar(mybar.app)의 트로피컬 & 멕시칸 롱드링크 대표작! 데킬라와 오렌지 주스만 있으면 바로 즐길 수 있는 **데킬라 선라이즈 / 데킬라 오렌지(기본)**부터, 스산한 청량감의 **멕시칸 뮬(데킬라+라임+진저에일)**, 사이다로 시원하게 넘기는 **데킬라 슬래머(Tequila Slammer)**까지 한 번에 지원하는 레시피입니다.
 
-![데킬라 선라이즈 완성 일러스트](../../docs/images/recipes/tequila-sunrise-hero.svg)
+![데킬라 선라이즈 완성 사진](../../docs/images/recipes/tequila-sunrise-hero.jpg)
 
 ---
 

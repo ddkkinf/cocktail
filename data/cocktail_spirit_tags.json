@@ -2,7 +2,7 @@
   "schema_version": 3,
   "table": "cocktail_spirit_tags",
   "description": "칵테일-기주 태그 매핑 테이블 (FK: cocktail_id -> master_cocktails.id, spirit_id -> master_ingredients.id)",
-  "generated_at": "2026-12-19T12:45:39.581Z",
+  "generated_at": "2026-12-20T14:23:28.621Z",
   "rows": [
     {
       "id": "calvados-cocktail::calvados",
@@ -19,21 +19,21 @@
       "scope": "base"
     },
     {
-      "id": "calvados-collins::calvados",
+      "id": "calvados-collins-hero.jpg::calvados",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
       "spirit_id": "calvados",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "calvados-mojito::calvados",
+      "id": "calvados-mojito-hero.jpg::calvados",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
       "spirit_id": "calvados",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "calvados-mule::calvados",
+      "id": "calvados-mule-hero.jpg::calvados",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
       "spirit_id": "calvados",
       "is_primary": true,
@@ -61,21 +61,21 @@
       "scope": "variant"
     },
     {
-      "id": "calvados-tonic::calvados",
+      "id": "calvados-tonic-hero.jpg::calvados",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
       "spirit_id": "calvados",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "calvados-tonic::gin",
+      "id": "calvados-tonic-hero.jpg::gin",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
       "spirit_id": "gin",
       "is_primary": false,
       "scope": "variant"
     },
     {
-      "id": "calvados-tonic::amaretto",
+      "id": "calvados-tonic-hero.jpg::amaretto",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
       "spirit_id": "amaretto",
       "is_primary": false,
@@ -110,7 +110,7 @@
       "scope": "base"
     },
     {
-      "id": "bees-knees::gin",
+      "id": "bees-knees-hero.jpg::gin",
       "cocktail_id": "recipe/gin/RECIPE_BEES_KNEES.md",
       "spirit_id": "gin",
       "is_primary": true,
@@ -152,28 +152,28 @@
       "scope": "base"
     },
     {
-      "id": "negroni::gin",
+      "id": "negroni-hero.jpg::gin",
       "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
       "spirit_id": "gin",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "negroni::whisky",
+      "id": "negroni-hero.jpg::whisky",
       "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
       "spirit_id": "whisky",
       "is_primary": false,
       "scope": "variant"
     },
     {
-      "id": "negroni::campari",
+      "id": "negroni-hero.jpg::campari",
       "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
       "spirit_id": "campari",
       "is_primary": false,
       "scope": "base"
     },
     {
-      "id": "negroni::sweet_vermouth",
+      "id": "negroni-hero.jpg::sweet_vermouth",
       "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
       "spirit_id": "sweet_vermouth",
       "is_primary": false,
@@ -278,14 +278,14 @@
       "scope": "base"
     },
     {
-      "id": "fuzzy-navel::vodka",
+      "id": "fuzzy-navel-hero.jpg::vodka",
       "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
       "spirit_id": "vodka",
       "is_primary": false,
       "scope": "variant"
     },
     {
-      "id": "fuzzy-navel::peachtree",
+      "id": "fuzzy-navel-hero.jpg::peachtree",
       "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
       "spirit_id": "peachtree",
       "is_primary": true,
@@ -327,35 +327,35 @@
       "scope": "base"
     },
     {
-      "id": "long-island-iced-tea::rum",
+      "id": "long-island-iced-tea-hero.jpg::rum",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
       "spirit_id": "rum",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "long-island-iced-tea::vodka",
+      "id": "long-island-iced-tea-hero.jpg::vodka",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
       "spirit_id": "vodka",
       "is_primary": false,
       "scope": "base"
     },
     {
-      "id": "long-island-iced-tea::gin",
+      "id": "long-island-iced-tea-hero.jpg::gin",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
       "spirit_id": "gin",
       "is_primary": false,
       "scope": "base"
     },
     {
-      "id": "long-island-iced-tea::tequila",
+      "id": "long-island-iced-tea-hero.jpg::tequila",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
       "spirit_id": "tequila",
       "is_primary": false,
       "scope": "base"
     },
     {
-      "id": "long-island-iced-tea::cointreau",
+      "id": "long-island-iced-tea-hero.jpg::cointreau",
       "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
       "spirit_id": "cointreau",
       "is_primary": false,
@@ -376,7 +376,7 @@
       "scope": "base"
     },
     {
-      "id": "cuba-libre::rum",
+      "id": "cuba-libre-hero.jpg::rum",
       "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
       "spirit_id": "rum",
       "is_primary": true,
@@ -411,7 +411,7 @@
       "scope": "base"
     },
     {
-      "id": "pina-colada::rum",
+      "id": "pina-colada-hero.jpg::rum",
       "cocktail_id": "recipe/rum/RECIPE_PINA_COLADA.md",
       "spirit_id": "rum",
       "is_primary": true,
@@ -425,7 +425,7 @@
       "scope": "base"
     },
     {
-      "id": "rum-collins::rum",
+      "id": "rum-collins-hero.jpg::rum",
       "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
       "spirit_id": "rum",
       "is_primary": true,
@@ -523,14 +523,14 @@
       "scope": "base"
     },
     {
-      "id": "paloma::tequila",
+      "id": "paloma-hero.jpg::tequila",
       "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
       "spirit_id": "tequila",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "ranch-water::tequila",
+      "id": "ranch-water-hero.jpg::tequila",
       "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
       "spirit_id": "tequila",
       "is_primary": true,
@@ -544,7 +544,7 @@
       "scope": "base"
     },
     {
-      "id": "tequila-sunrise::tequila",
+      "id": "tequila-sunrise-hero.jpg::tequila",
       "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
       "spirit_id": "tequila",
       "is_primary": true,
@@ -565,7 +565,7 @@
       "scope": "base"
     },
     {
-      "id": "bay-breeze::vodka",
+      "id": "bay-breeze-hero.jpg::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
       "spirit_id": "vodka",
       "is_primary": true,
@@ -607,21 +607,21 @@
       "scope": "base"
     },
     {
-      "id": "dirty-shirley::vodka",
+      "id": "dirty-shirley-hero.jpg::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
       "spirit_id": "vodka",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "john-daly::vodka",
+      "id": "john-daly-hero.jpg::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
       "spirit_id": "vodka",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "moscow-mule::vodka",
+      "id": "moscow-mule-hero.jpg::vodka",
       "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
       "spirit_id": "vodka",
       "is_primary": true,
@@ -726,14 +726,14 @@
       "scope": "base"
     },
     {
-      "id": "lynchburg-lemonade::whisky",
+      "id": "lynchburg-lemonade-hero.jpg::whisky",
       "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
       "spirit_id": "whisky",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "lynchburg-lemonade::cointreau",
+      "id": "lynchburg-lemonade-hero.jpg::cointreau",
       "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
       "spirit_id": "cointreau",
       "is_primary": false,
@@ -789,7 +789,7 @@
       "scope": "variant"
     },
     {
-      "id": "whisky-apple::whisky",
+      "id": "whisky-apple-hero.jpg::whisky",
       "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
       "spirit_id": "whisky",
       "is_primary": true,

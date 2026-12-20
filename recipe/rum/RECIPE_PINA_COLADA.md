@@ -2,7 +2,7 @@
 
 푸에르토리코의 공식 국가 음료이자 **IBA 공식 컨템포러리 클래식 피나 콜라다(Piña Colada)**! 부드러운 화이트 럼에 달콤한 파인애플 주스와 진한 코코넛 크림이 어우러지는 휴양지 리조트 1순위 칵테일입니다.
 
-![피나 콜라다 (Piña Colada) 완성 일러스트](../../docs/images/recipes/pina-colada-hero.svg)
+![피나 콜라다 (Piña Colada) 완성 사진](../../docs/images/recipes/pina-colada-hero.jpg)
 
 ---
 

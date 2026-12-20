@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-19T12:45:39.581Z",
-  "db_hash": "f1fa693ddb18",
+  "generated_at": "2026-12-20T14:23:28.621Z",
+  "db_hash": "77ac61da4f7c",
   "ingredient_categories": [
     {
       "code": "spirit",
@@ -4781,7 +4781,7 @@
     "master_cocktails": [
       {
         "id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
-        "slug": "calvados-mojito",
+        "slug": "calvados-mojito-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -4815,7 +4815,7 @@
         "prep_time": "약 3분",
         "difficulty": "보통",
         "abv_label": "약 10% ABV",
-        "hero_image": "./images/recipes/calvados-mojito-hero.svg",
+        "hero_image": "./images/recipes/calvados-mojito-hero.jpg",
         "recipe_path": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
         "variants": [
           {
@@ -4834,7 +4834,7 @@
       },
       {
         "id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
-        "slug": "calvados-collins",
+        "slug": "calvados-collins-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -4866,7 +4866,7 @@
         "prep_time": "약 3분",
         "difficulty": "쉬움",
         "abv_label": "약 10% ABV",
-        "hero_image": "./images/recipes/calvados-collins-hero.svg",
+        "hero_image": "./images/recipes/calvados-collins-hero.jpg",
         "recipe_path": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
         "variants": [
           {
@@ -4885,7 +4885,7 @@
       },
       {
         "id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
-        "slug": "calvados-tonic",
+        "slug": "calvados-tonic-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -4922,7 +4922,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "약 10% ABV",
-        "hero_image": "./images/recipes/calvados-tonic-hero.svg",
+        "hero_image": "./images/recipes/calvados-tonic-hero.jpg",
         "recipe_path": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "variants": [
           {
@@ -4953,7 +4953,7 @@
       },
       {
         "id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
-        "slug": "calvados-mule",
+        "slug": "calvados-mule-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -4985,7 +4985,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "약 11% ABV",
-        "hero_image": "./images/recipes/calvados-mule-hero.svg",
+        "hero_image": "./images/recipes/calvados-mule-hero.jpg",
         "recipe_path": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
         "variants": [
           {
@@ -5004,7 +5004,7 @@
       },
       {
         "id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
-        "slug": "dirty-shirley",
+        "slug": "dirty-shirley-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -5038,7 +5038,7 @@
         "prep_time": "약 1분",
         "difficulty": "매우 쉬움",
         "abv_label": "약 10% ABV",
-        "hero_image": "./images/recipes/dirty-shirley-hero.svg",
+        "hero_image": "./images/recipes/dirty-shirley-hero.jpg",
         "recipe_path": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
         "variants": [
           {
@@ -5063,7 +5063,7 @@
       },
       {
         "id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
-        "slug": "tequila-sunrise",
+        "slug": "tequila-sunrise-hero.jpg",
         "collected_id": "iba:tequila-sunrise",
         "origin": "iba_official",
         "iba_category": "Contemporary Classics",
@@ -5099,7 +5099,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "약 10% ABV",
-        "hero_image": "./images/recipes/tequila-sunrise-hero.svg",
+        "hero_image": "./images/recipes/tequila-sunrise-hero.jpg",
         "recipe_path": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "variants": [
           {
@@ -5181,7 +5181,7 @@
       },
       {
         "id": "recipe/tequila/RECIPE_RANCH_WATER.md",
-        "slug": "ranch-water",
+        "slug": "ranch-water-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -5214,7 +5214,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "",
-        "hero_image": "./images/recipes/ranch-water-hero.svg",
+        "hero_image": "./images/recipes/ranch-water-hero.jpg",
         "recipe_path": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "variants": [
           {
@@ -5245,7 +5245,7 @@
       },
       {
         "id": "recipe/rum/RECIPE_RUM_COLLINS.md",
-        "slug": "rum-collins",
+        "slug": "rum-collins-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -5277,7 +5277,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "약 10% ABV",
-        "hero_image": "./images/recipes/rum-collins-hero.svg",
+        "hero_image": "./images/recipes/rum-collins-hero.jpg",
         "recipe_path": "recipe/rum/RECIPE_RUM_COLLINS.md",
         "variants": [
           {
@@ -5296,7 +5296,7 @@
       },
       {
         "id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
-        "slug": "long-island-iced-tea",
+        "slug": "long-island-iced-tea-hero.jpg",
         "collected_id": "iba:long-island-iced-tea",
         "origin": "iba_official",
         "iba_category": "Contemporary Classics",
@@ -5343,7 +5343,7 @@
         "prep_time": "약 3분",
         "difficulty": "보통",
         "abv_label": "",
-        "hero_image": "./images/recipes/long-island-iced-tea-hero.svg",
+        "hero_image": "./images/recipes/long-island-iced-tea-hero.jpg",
         "recipe_path": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variants": [
           {
@@ -5368,7 +5368,7 @@
       },
       {
         "id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
-        "slug": "lynchburg-lemonade",
+        "slug": "lynchburg-lemonade-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -5402,7 +5402,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "약 11% ABV",
-        "hero_image": "./images/recipes/lynchburg-lemonade-hero.svg",
+        "hero_image": "./images/recipes/lynchburg-lemonade-hero.jpg",
         "recipe_path": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
         "variants": [
           {
@@ -5421,7 +5421,7 @@
       },
       {
         "id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
-        "slug": "moscow-mule",
+        "slug": "moscow-mule-hero.jpg",
         "collected_id": "iba:moscow-mule",
         "origin": "iba_official",
         "iba_category": "Contemporary Classics",
@@ -5456,7 +5456,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "",
-        "hero_image": "./images/recipes/moscow-mule-hero.svg",
+        "hero_image": "./images/recipes/moscow-mule-hero.jpg",
         "recipe_path": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "variants": [
           {
@@ -5487,7 +5487,7 @@
       },
       {
         "id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
-        "slug": "bay-breeze",
+        "slug": "bay-breeze-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -5522,7 +5522,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "약 11% ABV",
-        "hero_image": "./images/recipes/bay-breeze-hero.svg",
+        "hero_image": "./images/recipes/bay-breeze-hero.jpg",
         "recipe_path": "recipe/vodka/RECIPE_BAY_BREEZE.md",
         "variants": [
           {
@@ -5938,7 +5938,7 @@
       },
       {
         "id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
-        "slug": "whisky-apple",
+        "slug": "whisky-apple-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -5972,7 +5972,7 @@
         "prep_time": "약 2분",
         "difficulty": "매우 쉬움",
         "abv_label": "약 11% ABV",
-        "hero_image": "./images/recipes/whisky-apple-hero.svg",
+        "hero_image": "./images/recipes/whisky-apple-hero.jpg",
         "recipe_path": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
         "variants": [
           {
@@ -6063,7 +6063,7 @@
       },
       {
         "id": "recipe/vodka/RECIPE_JOHN_DALY.md",
-        "slug": "john-daly",
+        "slug": "john-daly-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -6097,7 +6097,7 @@
         "prep_time": "약 3분 (홍차 냉침 시 미리 준비)",
         "difficulty": "쉬움",
         "abv_label": "약 10% ABV",
-        "hero_image": "./images/recipes/john-daly-hero.svg",
+        "hero_image": "./images/recipes/john-daly-hero.jpg",
         "recipe_path": "recipe/vodka/RECIPE_JOHN_DALY.md",
         "variants": [
           {
@@ -6416,7 +6416,7 @@
       },
       {
         "id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
-        "slug": "cuba-libre",
+        "slug": "cuba-libre-hero.jpg",
         "collected_id": "iba:cuba-libre",
         "origin": "iba_official",
         "iba_category": "Contemporary Classics",
@@ -6449,7 +6449,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "",
-        "hero_image": "./images/recipes/cuba-libre-hero.svg",
+        "hero_image": "./images/recipes/cuba-libre-hero.jpg",
         "recipe_path": "recipe/rum/RECIPE_CUBA_LIBRE.md",
         "variants": [
           {
@@ -6533,7 +6533,7 @@
       },
       {
         "id": "recipe/tequila/RECIPE_PALOMA.md",
-        "slug": "paloma",
+        "slug": "paloma-hero.jpg",
         "collected_id": "iba:paloma",
         "origin": "iba_official",
         "iba_category": "New Era Drinks",
@@ -6567,7 +6567,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "약 11% ABV",
-        "hero_image": "./images/recipes/paloma-hero.svg",
+        "hero_image": "./images/recipes/paloma-hero.jpg",
         "recipe_path": "recipe/tequila/RECIPE_PALOMA.md",
         "variants": [
           {
@@ -6592,7 +6592,7 @@
       },
       {
         "id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
-        "slug": "fuzzy-navel",
+        "slug": "fuzzy-navel-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -6626,7 +6626,7 @@
         "prep_time": "약 1분",
         "difficulty": "매우 쉬움",
         "abv_label": "약 6% ABV",
-        "hero_image": "./images/recipes/fuzzy-navel-hero.svg",
+        "hero_image": "./images/recipes/fuzzy-navel-hero.jpg",
         "recipe_path": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
         "variants": [
           {
@@ -7183,7 +7183,7 @@
       },
       {
         "id": "recipe/gin/RECIPE_BEES_KNEES.md",
-        "slug": "bees-knees",
+        "slug": "bees-knees-hero.jpg",
         "collected_id": "iba:bees-knees",
         "origin": "iba_official",
         "iba_category": "New Era Drinks",
@@ -7215,7 +7215,7 @@
         "prep_time": "약 3분",
         "difficulty": "쉬움",
         "abv_label": "약 21% ABV",
-        "hero_image": "./images/recipes/bees-knees-hero.svg",
+        "hero_image": "./images/recipes/bees-knees-hero.jpg",
         "recipe_path": "recipe/gin/RECIPE_BEES_KNEES.md",
         "variants": [
           {
@@ -7597,7 +7597,7 @@
       },
       {
         "id": "recipe/rum/RECIPE_PINA_COLADA.md",
-        "slug": "pina-colada",
+        "slug": "pina-colada-hero.jpg",
         "collected_id": "iba:pina-colada",
         "origin": "iba_official",
         "iba_category": "Contemporary Classics",
@@ -7629,7 +7629,7 @@
         "prep_time": "약 3분",
         "difficulty": "쉬움",
         "abv_label": "약 10% ABV",
-        "hero_image": "./images/recipes/pina-colada-hero.svg",
+        "hero_image": "./images/recipes/pina-colada-hero.jpg",
         "recipe_path": "recipe/rum/RECIPE_PINA_COLADA.md",
         "variants": [
           {
@@ -8087,7 +8087,7 @@
       },
       {
         "id": "recipe/gin/RECIPE_NEGRONI.md",
-        "slug": "negroni",
+        "slug": "negroni-hero.jpg",
         "collected_id": "iba:negroni",
         "origin": "iba_official",
         "iba_category": "The Unforgettables",
@@ -8126,7 +8126,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "약 24% ABV",
-        "hero_image": "./images/recipes/negroni-hero.svg",
+        "hero_image": "./images/recipes/negroni-hero.jpg",
         "recipe_path": "recipe/gin/RECIPE_NEGRONI.md",
         "variants": [
           {
@@ -9040,7 +9040,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-collins::base::calvados",
+        "id": "calvados-collins-hero.jpg::base::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
         "variant_id": "base",
         "ingredient_id": "calvados",
@@ -9051,7 +9051,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-collins::base::lemon",
+        "id": "calvados-collins-hero.jpg::base::lemon",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -9062,7 +9062,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-collins::base::sugar_syrup",
+        "id": "calvados-collins-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -9073,7 +9073,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-collins::base::soda",
+        "id": "calvados-collins-hero.jpg::base::soda",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
         "variant_id": "base",
         "ingredient_id": "soda",
@@ -9084,7 +9084,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-collins::mode_0::apple_juice",
+        "id": "calvados-collins-hero.jpg::mode_0::apple_juice",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
         "variant_id": "mode_0",
         "ingredient_id": "apple_juice",
@@ -9095,7 +9095,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-collins::mode_0::lemon",
+        "id": "calvados-collins-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -9106,7 +9106,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-collins::mode_0::sugar_syrup",
+        "id": "calvados-collins-hero.jpg::mode_0::sugar_syrup",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
         "variant_id": "mode_0",
         "ingredient_id": "sugar_syrup",
@@ -9117,7 +9117,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-collins::mode_0::soda",
+        "id": "calvados-collins-hero.jpg::mode_0::soda",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
         "variant_id": "mode_0",
         "ingredient_id": "soda",
@@ -9128,7 +9128,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-mojito::base::calvados",
+        "id": "calvados-mojito-hero.jpg::base::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
         "variant_id": "base",
         "ingredient_id": "calvados",
@@ -9139,7 +9139,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-mojito::base::lime",
+        "id": "calvados-mojito-hero.jpg::base::lime",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -9150,7 +9150,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-mojito::base::sugar_syrup",
+        "id": "calvados-mojito-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -9161,7 +9161,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-mojito::base::mint",
+        "id": "calvados-mojito-hero.jpg::base::mint",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
         "variant_id": "base",
         "ingredient_id": "mint",
@@ -9172,7 +9172,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-mojito::base::soda",
+        "id": "calvados-mojito-hero.jpg::base::soda",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
         "variant_id": "base",
         "ingredient_id": "soda",
@@ -9185,7 +9185,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-mojito::mode_0::apple_juice",
+        "id": "calvados-mojito-hero.jpg::mode_0::apple_juice",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
         "variant_id": "mode_0",
         "ingredient_id": "apple_juice",
@@ -9196,7 +9196,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-mojito::mode_0::lime",
+        "id": "calvados-mojito-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -9207,7 +9207,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-mojito::mode_0::sugar_syrup",
+        "id": "calvados-mojito-hero.jpg::mode_0::sugar_syrup",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
         "variant_id": "mode_0",
         "ingredient_id": "sugar_syrup",
@@ -9218,7 +9218,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-mojito::mode_0::mint",
+        "id": "calvados-mojito-hero.jpg::mode_0::mint",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
         "variant_id": "mode_0",
         "ingredient_id": "mint",
@@ -9229,7 +9229,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-mojito::mode_0::soda",
+        "id": "calvados-mojito-hero.jpg::mode_0::soda",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
         "variant_id": "mode_0",
         "ingredient_id": "soda",
@@ -9240,7 +9240,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-mule::base::calvados",
+        "id": "calvados-mule-hero.jpg::base::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
         "variant_id": "base",
         "ingredient_id": "calvados",
@@ -9251,7 +9251,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-mule::base::lemon",
+        "id": "calvados-mule-hero.jpg::base::lemon",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -9264,7 +9264,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-mule::base::ginger_ale",
+        "id": "calvados-mule-hero.jpg::base::ginger_ale",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
         "variant_id": "base",
         "ingredient_id": "ginger_ale",
@@ -9275,7 +9275,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-mule::mode_0::apple_juice",
+        "id": "calvados-mule-hero.jpg::mode_0::apple_juice",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
         "variant_id": "mode_0",
         "ingredient_id": "apple_juice",
@@ -9286,7 +9286,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-mule::mode_0::lemon",
+        "id": "calvados-mule-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -9297,7 +9297,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-mule::mode_0::ginger_ale",
+        "id": "calvados-mule-hero.jpg::mode_0::ginger_ale",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
         "variant_id": "mode_0",
         "ingredient_id": "ginger_ale",
@@ -9456,7 +9456,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-tonic::base::calvados",
+        "id": "calvados-tonic-hero.jpg::base::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "variant_id": "base",
         "ingredient_id": "calvados",
@@ -9467,7 +9467,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-tonic::base::tonic",
+        "id": "calvados-tonic-hero.jpg::base::tonic",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "variant_id": "base",
         "ingredient_id": "tonic",
@@ -9478,7 +9478,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-tonic::base::lemon",
+        "id": "calvados-tonic-hero.jpg::base::lemon",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -9491,7 +9491,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-tonic::mode_0::gin",
+        "id": "calvados-tonic-hero.jpg::mode_0::gin",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "variant_id": "mode_0",
         "ingredient_id": "gin",
@@ -9502,7 +9502,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-tonic::mode_0::calvados",
+        "id": "calvados-tonic-hero.jpg::mode_0::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "variant_id": "mode_0",
         "ingredient_id": "calvados",
@@ -9513,7 +9513,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-tonic::mode_0::amaretto",
+        "id": "calvados-tonic-hero.jpg::mode_0::amaretto",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "variant_id": "mode_0",
         "ingredient_id": "amaretto",
@@ -9524,7 +9524,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-tonic::mode_1::calvados",
+        "id": "calvados-tonic-hero.jpg::mode_1::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "variant_id": "mode_1",
         "ingredient_id": "calvados",
@@ -9535,7 +9535,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-tonic::mode_1::lemon",
+        "id": "calvados-tonic-hero.jpg::mode_1::lemon",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "variant_id": "mode_1",
         "ingredient_id": "lemon",
@@ -9546,7 +9546,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-tonic::mode_1::sugar_syrup",
+        "id": "calvados-tonic-hero.jpg::mode_1::sugar_syrup",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "variant_id": "mode_1",
         "ingredient_id": "sugar_syrup",
@@ -9557,7 +9557,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-tonic::mode_2::apple_juice",
+        "id": "calvados-tonic-hero.jpg::mode_2::apple_juice",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "variant_id": "mode_2",
         "ingredient_id": "apple_juice",
@@ -9568,7 +9568,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-tonic::mode_2::tonic",
+        "id": "calvados-tonic-hero.jpg::mode_2::tonic",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "variant_id": "mode_2",
         "ingredient_id": "tonic",
@@ -9579,7 +9579,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-tonic::mode_2::lemon",
+        "id": "calvados-tonic-hero.jpg::mode_2::lemon",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "variant_id": "mode_2",
         "ingredient_id": "lemon",
@@ -9689,7 +9689,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "bees-knees::base::gin",
+        "id": "bees-knees-hero.jpg::base::gin",
         "cocktail_id": "recipe/gin/RECIPE_BEES_KNEES.md",
         "variant_id": "base",
         "ingredient_id": "gin",
@@ -9700,7 +9700,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "bees-knees::base::lemon",
+        "id": "bees-knees-hero.jpg::base::lemon",
         "cocktail_id": "recipe/gin/RECIPE_BEES_KNEES.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -9711,7 +9711,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "bees-knees::base::honey",
+        "id": "bees-knees-hero.jpg::base::honey",
         "cocktail_id": "recipe/gin/RECIPE_BEES_KNEES.md",
         "variant_id": "base",
         "ingredient_id": "honey",
@@ -9722,7 +9722,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "bees-knees::base::orange_juice",
+        "id": "bees-knees-hero.jpg::base::orange_juice",
         "cocktail_id": "recipe/gin/RECIPE_BEES_KNEES.md",
         "variant_id": "base",
         "ingredient_id": "orange_juice",
@@ -9733,7 +9733,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "bees-knees::mode_0::lemon",
+        "id": "bees-knees-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/gin/RECIPE_BEES_KNEES.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -9744,7 +9744,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "bees-knees::mode_0::honey",
+        "id": "bees-knees-hero.jpg::mode_0::honey",
         "cocktail_id": "recipe/gin/RECIPE_BEES_KNEES.md",
         "variant_id": "mode_0",
         "ingredient_id": "honey",
@@ -9755,7 +9755,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "bees-knees::mode_0::soda",
+        "id": "bees-knees-hero.jpg::mode_0::soda",
         "cocktail_id": "recipe/gin/RECIPE_BEES_KNEES.md",
         "variant_id": "mode_0",
         "ingredient_id": "soda",
@@ -10260,7 +10260,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "negroni::base::gin",
+        "id": "negroni-hero.jpg::base::gin",
         "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
         "variant_id": "base",
         "ingredient_id": "gin",
@@ -10271,7 +10271,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "negroni::base::campari",
+        "id": "negroni-hero.jpg::base::campari",
         "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
         "variant_id": "base",
         "ingredient_id": "campari",
@@ -10282,7 +10282,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "negroni::base::sweet_vermouth",
+        "id": "negroni-hero.jpg::base::sweet_vermouth",
         "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
         "variant_id": "base",
         "ingredient_id": "sweet_vermouth",
@@ -10293,7 +10293,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "negroni::mode_0::whisky",
+        "id": "negroni-hero.jpg::mode_0::whisky",
         "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
         "variant_id": "mode_0",
         "ingredient_id": "whisky",
@@ -10304,7 +10304,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "negroni::mode_0::campari",
+        "id": "negroni-hero.jpg::mode_0::campari",
         "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
         "variant_id": "mode_0",
         "ingredient_id": "campari",
@@ -10315,7 +10315,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "negroni::mode_0::sweet_vermouth",
+        "id": "negroni-hero.jpg::mode_0::sweet_vermouth",
         "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
         "variant_id": "mode_0",
         "ingredient_id": "sweet_vermouth",
@@ -10326,7 +10326,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "negroni::mode_1::cranberry_juice",
+        "id": "negroni-hero.jpg::mode_1::cranberry_juice",
         "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
         "variant_id": "mode_1",
         "ingredient_id": "cranberry_juice",
@@ -10337,7 +10337,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "negroni::mode_1::orange_juice",
+        "id": "negroni-hero.jpg::mode_1::orange_juice",
         "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
         "variant_id": "mode_1",
         "ingredient_id": "orange_juice",
@@ -10348,7 +10348,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "negroni::mode_1::tonic",
+        "id": "negroni-hero.jpg::mode_1::tonic",
         "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
         "variant_id": "mode_1",
         "ingredient_id": "tonic",
@@ -11462,7 +11462,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "fuzzy-navel::base::peachtree",
+        "id": "fuzzy-navel-hero.jpg::base::peachtree",
         "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
         "variant_id": "base",
         "ingredient_id": "peachtree",
@@ -11473,7 +11473,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "fuzzy-navel::base::orange_juice",
+        "id": "fuzzy-navel-hero.jpg::base::orange_juice",
         "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
         "variant_id": "base",
         "ingredient_id": "orange_juice",
@@ -11484,7 +11484,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "fuzzy-navel::mode_0::vodka",
+        "id": "fuzzy-navel-hero.jpg::mode_0::vodka",
         "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
         "variant_id": "mode_0",
         "ingredient_id": "vodka",
@@ -11495,7 +11495,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "fuzzy-navel::mode_0::peachtree",
+        "id": "fuzzy-navel-hero.jpg::mode_0::peachtree",
         "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
         "variant_id": "mode_0",
         "ingredient_id": "peachtree",
@@ -11506,7 +11506,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "fuzzy-navel::mode_0::orange_juice",
+        "id": "fuzzy-navel-hero.jpg::mode_0::orange_juice",
         "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
         "variant_id": "mode_0",
         "ingredient_id": "orange_juice",
@@ -11517,7 +11517,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "fuzzy-navel::mode_1::peach_juice",
+        "id": "fuzzy-navel-hero.jpg::mode_1::peach_juice",
         "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
         "variant_id": "mode_1",
         "ingredient_id": "peach_juice",
@@ -11528,7 +11528,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "fuzzy-navel::mode_1::orange_juice",
+        "id": "fuzzy-navel-hero.jpg::mode_1::orange_juice",
         "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
         "variant_id": "mode_1",
         "ingredient_id": "orange_juice",
@@ -11539,7 +11539,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "fuzzy-navel::mode_1::soda",
+        "id": "fuzzy-navel-hero.jpg::mode_1::soda",
         "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
         "variant_id": "mode_1",
         "ingredient_id": "soda",
@@ -11963,7 +11963,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "long-island-iced-tea::base::vodka",
+        "id": "long-island-iced-tea-hero.jpg::base::vodka",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "base",
         "ingredient_id": "vodka",
@@ -11974,7 +11974,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "long-island-iced-tea::base::rum",
+        "id": "long-island-iced-tea-hero.jpg::base::rum",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "base",
         "ingredient_id": "rum",
@@ -11985,7 +11985,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "long-island-iced-tea::base::gin",
+        "id": "long-island-iced-tea-hero.jpg::base::gin",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "base",
         "ingredient_id": "gin",
@@ -11996,7 +11996,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "long-island-iced-tea::base::tequila",
+        "id": "long-island-iced-tea-hero.jpg::base::tequila",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "base",
         "ingredient_id": "tequila",
@@ -12007,7 +12007,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "long-island-iced-tea::base::cointreau",
+        "id": "long-island-iced-tea-hero.jpg::base::cointreau",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "base",
         "ingredient_id": "cointreau",
@@ -12018,7 +12018,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "long-island-iced-tea::base::lemon",
+        "id": "long-island-iced-tea-hero.jpg::base::lemon",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -12029,7 +12029,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "long-island-iced-tea::base::sugar_syrup",
+        "id": "long-island-iced-tea-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -12040,7 +12040,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "long-island-iced-tea::base::cola",
+        "id": "long-island-iced-tea-hero.jpg::base::cola",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "base",
         "ingredient_id": "cola",
@@ -12051,7 +12051,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "long-island-iced-tea::mode_0::vodka",
+        "id": "long-island-iced-tea-hero.jpg::mode_0::vodka",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "mode_0",
         "ingredient_id": "vodka",
@@ -12062,7 +12062,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "long-island-iced-tea::mode_0::rum",
+        "id": "long-island-iced-tea-hero.jpg::mode_0::rum",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "mode_0",
         "ingredient_id": "rum",
@@ -12073,7 +12073,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "long-island-iced-tea::mode_0::gin",
+        "id": "long-island-iced-tea-hero.jpg::mode_0::gin",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "mode_0",
         "ingredient_id": "gin",
@@ -12084,7 +12084,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "long-island-iced-tea::mode_0::tequila",
+        "id": "long-island-iced-tea-hero.jpg::mode_0::tequila",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "mode_0",
         "ingredient_id": "tequila",
@@ -12095,7 +12095,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "long-island-iced-tea::mode_0::cointreau",
+        "id": "long-island-iced-tea-hero.jpg::mode_0::cointreau",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "mode_0",
         "ingredient_id": "cointreau",
@@ -12106,7 +12106,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "long-island-iced-tea::mode_0::lemon",
+        "id": "long-island-iced-tea-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -12119,7 +12119,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "long-island-iced-tea::mode_0::sugar_syrup",
+        "id": "long-island-iced-tea-hero.jpg::mode_0::sugar_syrup",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "mode_0",
         "ingredient_id": "sugar_syrup",
@@ -12130,7 +12130,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "long-island-iced-tea::mode_0::cranberry_juice",
+        "id": "long-island-iced-tea-hero.jpg::mode_0::cranberry_juice",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "mode_0",
         "ingredient_id": "cranberry_juice",
@@ -12141,7 +12141,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "long-island-iced-tea::mode_1::lemon",
+        "id": "long-island-iced-tea-hero.jpg::mode_1::lemon",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "mode_1",
         "ingredient_id": "lemon",
@@ -12152,7 +12152,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "long-island-iced-tea::mode_1::orange_juice",
+        "id": "long-island-iced-tea-hero.jpg::mode_1::orange_juice",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "mode_1",
         "ingredient_id": "orange_juice",
@@ -12163,7 +12163,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "long-island-iced-tea::mode_1::sugar_syrup",
+        "id": "long-island-iced-tea-hero.jpg::mode_1::sugar_syrup",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "mode_1",
         "ingredient_id": "sugar_syrup",
@@ -12174,7 +12174,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "long-island-iced-tea::mode_1::cola",
+        "id": "long-island-iced-tea-hero.jpg::mode_1::cola",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "variant_id": "mode_1",
         "ingredient_id": "cola",
@@ -12264,7 +12264,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cuba-libre::base::rum",
+        "id": "cuba-libre-hero.jpg::base::rum",
         "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
         "variant_id": "base",
         "ingredient_id": "rum",
@@ -12275,7 +12275,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "cuba-libre::base::cola",
+        "id": "cuba-libre-hero.jpg::base::cola",
         "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
         "variant_id": "base",
         "ingredient_id": "cola",
@@ -12286,7 +12286,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cuba-libre::base::lime",
+        "id": "cuba-libre-hero.jpg::base::lime",
         "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -12297,7 +12297,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cuba-libre::mode_0::rum",
+        "id": "cuba-libre-hero.jpg::mode_0::rum",
         "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
         "variant_id": "mode_0",
         "ingredient_id": "rum",
@@ -12308,7 +12308,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "cuba-libre::mode_0::lime",
+        "id": "cuba-libre-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -12321,7 +12321,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cuba-libre::mode_0::cola",
+        "id": "cuba-libre-hero.jpg::mode_0::cola",
         "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
         "variant_id": "mode_0",
         "ingredient_id": "cola",
@@ -12332,7 +12332,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cuba-libre::mode_1::cola",
+        "id": "cuba-libre-hero.jpg::mode_1::cola",
         "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
         "variant_id": "mode_1",
         "ingredient_id": "cola",
@@ -12343,7 +12343,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cuba-libre::mode_1::lime",
+        "id": "cuba-libre-hero.jpg::mode_1::lime",
         "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
         "variant_id": "mode_1",
         "ingredient_id": "lime",
@@ -12354,7 +12354,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cuba-libre::mode_1::grenadine",
+        "id": "cuba-libre-hero.jpg::mode_1::grenadine",
         "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
         "variant_id": "mode_1",
         "ingredient_id": "grenadine",
@@ -12697,7 +12697,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pina-colada::base::rum",
+        "id": "pina-colada-hero.jpg::base::rum",
         "cocktail_id": "recipe/rum/RECIPE_PINA_COLADA.md",
         "variant_id": "base",
         "ingredient_id": "rum",
@@ -12708,7 +12708,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "pina-colada::base::apple_juice",
+        "id": "pina-colada-hero.jpg::base::apple_juice",
         "cocktail_id": "recipe/rum/RECIPE_PINA_COLADA.md",
         "variant_id": "base",
         "ingredient_id": "apple_juice",
@@ -12721,7 +12721,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pina-colada::base::coconut_milk",
+        "id": "pina-colada-hero.jpg::base::coconut_milk",
         "cocktail_id": "recipe/rum/RECIPE_PINA_COLADA.md",
         "variant_id": "base",
         "ingredient_id": "coconut_milk",
@@ -12732,7 +12732,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pina-colada::base::lime",
+        "id": "pina-colada-hero.jpg::base::lime",
         "cocktail_id": "recipe/rum/RECIPE_PINA_COLADA.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -12743,7 +12743,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pina-colada::mode_0::apple_juice",
+        "id": "pina-colada-hero.jpg::mode_0::apple_juice",
         "cocktail_id": "recipe/rum/RECIPE_PINA_COLADA.md",
         "variant_id": "mode_0",
         "ingredient_id": "apple_juice",
@@ -12756,7 +12756,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pina-colada::mode_0::coconut_milk",
+        "id": "pina-colada-hero.jpg::mode_0::coconut_milk",
         "cocktail_id": "recipe/rum/RECIPE_PINA_COLADA.md",
         "variant_id": "mode_0",
         "ingredient_id": "coconut_milk",
@@ -12767,7 +12767,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pina-colada::mode_0::lime",
+        "id": "pina-colada-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/rum/RECIPE_PINA_COLADA.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -12927,7 +12927,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-collins::base::rum",
+        "id": "rum-collins-hero.jpg::base::rum",
         "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
         "variant_id": "base",
         "ingredient_id": "rum",
@@ -12938,7 +12938,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "rum-collins::base::lemon",
+        "id": "rum-collins-hero.jpg::base::lemon",
         "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -12951,7 +12951,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-collins::base::sugar_syrup",
+        "id": "rum-collins-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -12962,7 +12962,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-collins::base::soda",
+        "id": "rum-collins-hero.jpg::base::soda",
         "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
         "variant_id": "base",
         "ingredient_id": "soda",
@@ -12973,7 +12973,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-collins::mode_0::lemon",
+        "id": "rum-collins-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -12984,7 +12984,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-collins::mode_0::lime",
+        "id": "rum-collins-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -12995,7 +12995,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-collins::mode_0::sugar_syrup",
+        "id": "rum-collins-hero.jpg::mode_0::sugar_syrup",
         "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
         "variant_id": "mode_0",
         "ingredient_id": "sugar_syrup",
@@ -13006,7 +13006,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-collins::mode_0::soda",
+        "id": "rum-collins-hero.jpg::mode_0::soda",
         "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
         "variant_id": "mode_0",
         "ingredient_id": "soda",
@@ -13958,7 +13958,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "paloma::base::tequila",
+        "id": "paloma-hero.jpg::base::tequila",
         "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
         "variant_id": "base",
         "ingredient_id": "tequila",
@@ -13969,7 +13969,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "paloma::base::lime",
+        "id": "paloma-hero.jpg::base::lime",
         "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -13980,7 +13980,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "paloma::base::grapefruit_juice",
+        "id": "paloma-hero.jpg::base::grapefruit_juice",
         "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
         "variant_id": "base",
         "ingredient_id": "grapefruit_juice",
@@ -13993,7 +13993,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "paloma::base::salt",
+        "id": "paloma-hero.jpg::base::salt",
         "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
         "variant_id": "base",
         "ingredient_id": "salt",
@@ -14004,7 +14004,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "paloma::mode_0::tequila",
+        "id": "paloma-hero.jpg::mode_0::tequila",
         "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
         "variant_id": "mode_0",
         "ingredient_id": "tequila",
@@ -14015,7 +14015,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "paloma::mode_0::orange_juice",
+        "id": "paloma-hero.jpg::mode_0::orange_juice",
         "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
         "variant_id": "mode_0",
         "ingredient_id": "orange_juice",
@@ -14026,7 +14026,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "paloma::mode_0::cranberry_juice",
+        "id": "paloma-hero.jpg::mode_0::cranberry_juice",
         "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
         "variant_id": "mode_0",
         "ingredient_id": "cranberry_juice",
@@ -14037,7 +14037,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "paloma::mode_0::lime",
+        "id": "paloma-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -14048,7 +14048,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "paloma::mode_0::soda",
+        "id": "paloma-hero.jpg::mode_0::soda",
         "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
         "variant_id": "mode_0",
         "ingredient_id": "soda",
@@ -14059,7 +14059,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "paloma::mode_0::salt",
+        "id": "paloma-hero.jpg::mode_0::salt",
         "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
         "variant_id": "mode_0",
         "ingredient_id": "salt",
@@ -14070,7 +14070,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "paloma::mode_1::grapefruit_juice",
+        "id": "paloma-hero.jpg::mode_1::grapefruit_juice",
         "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
         "variant_id": "mode_1",
         "ingredient_id": "grapefruit_juice",
@@ -14083,7 +14083,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "paloma::mode_1::lime",
+        "id": "paloma-hero.jpg::mode_1::lime",
         "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
         "variant_id": "mode_1",
         "ingredient_id": "lime",
@@ -14094,7 +14094,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "paloma::mode_1::salt",
+        "id": "paloma-hero.jpg::mode_1::salt",
         "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
         "variant_id": "mode_1",
         "ingredient_id": "salt",
@@ -14105,7 +14105,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "ranch-water::base::tequila",
+        "id": "ranch-water-hero.jpg::base::tequila",
         "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "variant_id": "base",
         "ingredient_id": "tequila",
@@ -14116,7 +14116,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "ranch-water::base::lime",
+        "id": "ranch-water-hero.jpg::base::lime",
         "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -14127,7 +14127,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "ranch-water::base::soda",
+        "id": "ranch-water-hero.jpg::base::soda",
         "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "variant_id": "base",
         "ingredient_id": "soda",
@@ -14138,7 +14138,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "ranch-water::mode_0::tequila",
+        "id": "ranch-water-hero.jpg::mode_0::tequila",
         "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "variant_id": "mode_0",
         "ingredient_id": "tequila",
@@ -14149,7 +14149,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "ranch-water::mode_0::tonic",
+        "id": "ranch-water-hero.jpg::mode_0::tonic",
         "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "variant_id": "mode_0",
         "ingredient_id": "tonic",
@@ -14160,7 +14160,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "ranch-water::mode_0::lime",
+        "id": "ranch-water-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -14171,7 +14171,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "ranch-water::mode_1::tequila",
+        "id": "ranch-water-hero.jpg::mode_1::tequila",
         "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "variant_id": "mode_1",
         "ingredient_id": "tequila",
@@ -14182,7 +14182,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "ranch-water::mode_1::lime",
+        "id": "ranch-water-hero.jpg::mode_1::lime",
         "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "variant_id": "mode_1",
         "ingredient_id": "lime",
@@ -14193,7 +14193,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "ranch-water::mode_1::cola",
+        "id": "ranch-water-hero.jpg::mode_1::cola",
         "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "variant_id": "mode_1",
         "ingredient_id": "cola",
@@ -14204,7 +14204,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "ranch-water::mode_1::salt",
+        "id": "ranch-water-hero.jpg::mode_1::salt",
         "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "variant_id": "mode_1",
         "ingredient_id": "salt",
@@ -14215,7 +14215,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "ranch-water::mode_2::lime",
+        "id": "ranch-water-hero.jpg::mode_2::lime",
         "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "variant_id": "mode_2",
         "ingredient_id": "lime",
@@ -14226,7 +14226,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "ranch-water::mode_2::soda",
+        "id": "ranch-water-hero.jpg::mode_2::soda",
         "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "variant_id": "mode_2",
         "ingredient_id": "soda",
@@ -14237,7 +14237,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "ranch-water::mode_2::salt",
+        "id": "ranch-water-hero.jpg::mode_2::salt",
         "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "variant_id": "mode_2",
         "ingredient_id": "salt",
@@ -14338,7 +14338,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "tequila-sunrise::base::tequila",
+        "id": "tequila-sunrise-hero.jpg::base::tequila",
         "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "variant_id": "base",
         "ingredient_id": "tequila",
@@ -14349,7 +14349,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "tequila-sunrise::base::orange_juice",
+        "id": "tequila-sunrise-hero.jpg::base::orange_juice",
         "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "variant_id": "base",
         "ingredient_id": "orange_juice",
@@ -14360,7 +14360,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "tequila-sunrise::base::grenadine",
+        "id": "tequila-sunrise-hero.jpg::base::grenadine",
         "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "variant_id": "base",
         "ingredient_id": "grenadine",
@@ -14373,7 +14373,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "tequila-sunrise::base::lemon",
+        "id": "tequila-sunrise-hero.jpg::base::lemon",
         "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -14384,7 +14384,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "tequila-sunrise::mode_0::tequila",
+        "id": "tequila-sunrise-hero.jpg::mode_0::tequila",
         "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "variant_id": "mode_0",
         "ingredient_id": "tequila",
@@ -14395,7 +14395,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "tequila-sunrise::mode_0::lime",
+        "id": "tequila-sunrise-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -14406,7 +14406,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "tequila-sunrise::mode_0::ginger_ale",
+        "id": "tequila-sunrise-hero.jpg::mode_0::ginger_ale",
         "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "variant_id": "mode_0",
         "ingredient_id": "ginger_ale",
@@ -14417,7 +14417,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "tequila-sunrise::mode_1::tequila",
+        "id": "tequila-sunrise-hero.jpg::mode_1::tequila",
         "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "variant_id": "mode_1",
         "ingredient_id": "tequila",
@@ -14428,7 +14428,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "tequila-sunrise::mode_1::lime",
+        "id": "tequila-sunrise-hero.jpg::mode_1::lime",
         "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "variant_id": "mode_1",
         "ingredient_id": "lime",
@@ -14441,7 +14441,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "tequila-sunrise::mode_1::cider",
+        "id": "tequila-sunrise-hero.jpg::mode_1::cider",
         "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "variant_id": "mode_1",
         "ingredient_id": "cider",
@@ -14454,7 +14454,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "tequila-sunrise::mode_2::orange_juice",
+        "id": "tequila-sunrise-hero.jpg::mode_2::orange_juice",
         "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "variant_id": "mode_2",
         "ingredient_id": "orange_juice",
@@ -14465,7 +14465,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "tequila-sunrise::mode_2::cider",
+        "id": "tequila-sunrise-hero.jpg::mode_2::cider",
         "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "variant_id": "mode_2",
         "ingredient_id": "cider",
@@ -14478,7 +14478,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "tequila-sunrise::mode_2::grenadine",
+        "id": "tequila-sunrise-hero.jpg::mode_2::grenadine",
         "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "variant_id": "mode_2",
         "ingredient_id": "grenadine",
@@ -14557,7 +14557,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "bay-breeze::base::vodka",
+        "id": "bay-breeze-hero.jpg::base::vodka",
         "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
         "variant_id": "base",
         "ingredient_id": "vodka",
@@ -14568,7 +14568,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "bay-breeze::base::cranberry_juice",
+        "id": "bay-breeze-hero.jpg::base::cranberry_juice",
         "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
         "variant_id": "base",
         "ingredient_id": "cranberry_juice",
@@ -14579,7 +14579,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "bay-breeze::base::apple_juice",
+        "id": "bay-breeze-hero.jpg::base::apple_juice",
         "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
         "variant_id": "base",
         "ingredient_id": "apple_juice",
@@ -14592,7 +14592,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "bay-breeze::base::lime",
+        "id": "bay-breeze-hero.jpg::base::lime",
         "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -14603,7 +14603,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "bay-breeze::mode_0::vodka",
+        "id": "bay-breeze-hero.jpg::mode_0::vodka",
         "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
         "variant_id": "mode_0",
         "ingredient_id": "vodka",
@@ -14614,7 +14614,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "bay-breeze::mode_0::apple_juice",
+        "id": "bay-breeze-hero.jpg::mode_0::apple_juice",
         "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
         "variant_id": "mode_0",
         "ingredient_id": "apple_juice",
@@ -14627,7 +14627,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "bay-breeze::mode_0::coconut_milk",
+        "id": "bay-breeze-hero.jpg::mode_0::coconut_milk",
         "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
         "variant_id": "mode_0",
         "ingredient_id": "coconut_milk",
@@ -14638,7 +14638,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "bay-breeze::mode_1::cranberry_juice",
+        "id": "bay-breeze-hero.jpg::mode_1::cranberry_juice",
         "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
         "variant_id": "mode_1",
         "ingredient_id": "cranberry_juice",
@@ -14649,7 +14649,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "bay-breeze::mode_1::apple_juice",
+        "id": "bay-breeze-hero.jpg::mode_1::apple_juice",
         "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
         "variant_id": "mode_1",
         "ingredient_id": "apple_juice",
@@ -14662,7 +14662,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "bay-breeze::mode_1::soda",
+        "id": "bay-breeze-hero.jpg::mode_1::soda",
         "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
         "variant_id": "mode_1",
         "ingredient_id": "soda",
@@ -15108,7 +15108,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "dirty-shirley::base::vodka",
+        "id": "dirty-shirley-hero.jpg::base::vodka",
         "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
         "variant_id": "base",
         "ingredient_id": "vodka",
@@ -15119,7 +15119,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "dirty-shirley::base::ginger_ale",
+        "id": "dirty-shirley-hero.jpg::base::ginger_ale",
         "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
         "variant_id": "base",
         "ingredient_id": "ginger_ale",
@@ -15132,7 +15132,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "dirty-shirley::base::grenadine",
+        "id": "dirty-shirley-hero.jpg::base::grenadine",
         "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
         "variant_id": "base",
         "ingredient_id": "grenadine",
@@ -15143,7 +15143,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "dirty-shirley::base::lime",
+        "id": "dirty-shirley-hero.jpg::base::lime",
         "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -15156,7 +15156,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "dirty-shirley::mode_0::ginger_ale",
+        "id": "dirty-shirley-hero.jpg::mode_0::ginger_ale",
         "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
         "variant_id": "mode_0",
         "ingredient_id": "ginger_ale",
@@ -15169,7 +15169,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "dirty-shirley::mode_0::grenadine",
+        "id": "dirty-shirley-hero.jpg::mode_0::grenadine",
         "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
         "variant_id": "mode_0",
         "ingredient_id": "grenadine",
@@ -15180,7 +15180,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "dirty-shirley::mode_0::lime",
+        "id": "dirty-shirley-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -15193,7 +15193,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "dirty-shirley::mode_1::cola",
+        "id": "dirty-shirley-hero.jpg::mode_1::cola",
         "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
         "variant_id": "mode_1",
         "ingredient_id": "cola",
@@ -15204,7 +15204,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "dirty-shirley::mode_1::grenadine",
+        "id": "dirty-shirley-hero.jpg::mode_1::grenadine",
         "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
         "variant_id": "mode_1",
         "ingredient_id": "grenadine",
@@ -15215,7 +15215,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "john-daly::base::vodka",
+        "id": "john-daly-hero.jpg::base::vodka",
         "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
         "variant_id": "base",
         "ingredient_id": "vodka",
@@ -15226,7 +15226,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "john-daly::base::earl_grey",
+        "id": "john-daly-hero.jpg::base::earl_grey",
         "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
         "variant_id": "base",
         "ingredient_id": "earl_grey",
@@ -15237,7 +15237,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "john-daly::base::lemon",
+        "id": "john-daly-hero.jpg::base::lemon",
         "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -15248,7 +15248,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "john-daly::base::sugar_syrup",
+        "id": "john-daly-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -15261,7 +15261,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "john-daly::mode_0::vodka",
+        "id": "john-daly-hero.jpg::mode_0::vodka",
         "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
         "variant_id": "mode_0",
         "ingredient_id": "vodka",
@@ -15272,7 +15272,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "john-daly::mode_0::earl_grey",
+        "id": "john-daly-hero.jpg::mode_0::earl_grey",
         "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
         "variant_id": "mode_0",
         "ingredient_id": "earl_grey",
@@ -15283,7 +15283,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "john-daly::mode_0::peach_juice",
+        "id": "john-daly-hero.jpg::mode_0::peach_juice",
         "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
         "variant_id": "mode_0",
         "ingredient_id": "peach_juice",
@@ -15294,7 +15294,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "john-daly::mode_0::lemon",
+        "id": "john-daly-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -15305,7 +15305,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "john-daly::mode_1::earl_grey",
+        "id": "john-daly-hero.jpg::mode_1::earl_grey",
         "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
         "variant_id": "mode_1",
         "ingredient_id": "earl_grey",
@@ -15316,7 +15316,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "john-daly::mode_1::lemon",
+        "id": "john-daly-hero.jpg::mode_1::lemon",
         "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
         "variant_id": "mode_1",
         "ingredient_id": "lemon",
@@ -15327,7 +15327,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "john-daly::mode_1::sugar_syrup",
+        "id": "john-daly-hero.jpg::mode_1::sugar_syrup",
         "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
         "variant_id": "mode_1",
         "ingredient_id": "sugar_syrup",
@@ -15340,7 +15340,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "john-daly::mode_1::soda",
+        "id": "john-daly-hero.jpg::mode_1::soda",
         "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
         "variant_id": "mode_1",
         "ingredient_id": "soda",
@@ -15351,7 +15351,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "moscow-mule::base::vodka",
+        "id": "moscow-mule-hero.jpg::base::vodka",
         "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "variant_id": "base",
         "ingredient_id": "vodka",
@@ -15362,7 +15362,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "moscow-mule::base::lime",
+        "id": "moscow-mule-hero.jpg::base::lime",
         "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -15375,7 +15375,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "moscow-mule::base::ginger_ale",
+        "id": "moscow-mule-hero.jpg::base::ginger_ale",
         "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "variant_id": "base",
         "ingredient_id": "ginger_ale",
@@ -15386,7 +15386,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "moscow-mule::mode_0::vodka",
+        "id": "moscow-mule-hero.jpg::mode_0::vodka",
         "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "variant_id": "mode_0",
         "ingredient_id": "vodka",
@@ -15397,7 +15397,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "moscow-mule::mode_0::orange_juice",
+        "id": "moscow-mule-hero.jpg::mode_0::orange_juice",
         "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "variant_id": "mode_0",
         "ingredient_id": "orange_juice",
@@ -15408,7 +15408,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "moscow-mule::mode_1::vodka",
+        "id": "moscow-mule-hero.jpg::mode_1::vodka",
         "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "variant_id": "mode_1",
         "ingredient_id": "vodka",
@@ -15419,7 +15419,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "moscow-mule::mode_1::cranberry_juice",
+        "id": "moscow-mule-hero.jpg::mode_1::cranberry_juice",
         "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "variant_id": "mode_1",
         "ingredient_id": "cranberry_juice",
@@ -15430,7 +15430,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "moscow-mule::mode_1::orange_juice",
+        "id": "moscow-mule-hero.jpg::mode_1::orange_juice",
         "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "variant_id": "mode_1",
         "ingredient_id": "orange_juice",
@@ -15441,7 +15441,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "moscow-mule::mode_1::lime",
+        "id": "moscow-mule-hero.jpg::mode_1::lime",
         "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "variant_id": "mode_1",
         "ingredient_id": "lime",
@@ -15454,7 +15454,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "moscow-mule::mode_2::lime",
+        "id": "moscow-mule-hero.jpg::mode_2::lime",
         "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "variant_id": "mode_2",
         "ingredient_id": "lime",
@@ -15465,7 +15465,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "moscow-mule::mode_2::ginger_ale",
+        "id": "moscow-mule-hero.jpg::mode_2::ginger_ale",
         "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "variant_id": "mode_2",
         "ingredient_id": "ginger_ale",
@@ -15476,7 +15476,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "moscow-mule::mode_2::soda",
+        "id": "moscow-mule-hero.jpg::mode_2::soda",
         "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "variant_id": "mode_2",
         "ingredient_id": "soda",
@@ -15487,7 +15487,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "moscow-mule::mode_2::mint",
+        "id": "moscow-mule-hero.jpg::mode_2::mint",
         "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "variant_id": "mode_2",
         "ingredient_id": "mint",
@@ -16625,7 +16625,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "lynchburg-lemonade::base::whisky",
+        "id": "lynchburg-lemonade-hero.jpg::base::whisky",
         "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
         "variant_id": "base",
         "ingredient_id": "whisky",
@@ -16636,7 +16636,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "lynchburg-lemonade::base::cointreau",
+        "id": "lynchburg-lemonade-hero.jpg::base::cointreau",
         "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
         "variant_id": "base",
         "ingredient_id": "cointreau",
@@ -16647,7 +16647,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "lynchburg-lemonade::base::lemon",
+        "id": "lynchburg-lemonade-hero.jpg::base::lemon",
         "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -16658,7 +16658,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "lynchburg-lemonade::base::cider",
+        "id": "lynchburg-lemonade-hero.jpg::base::cider",
         "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
         "variant_id": "base",
         "ingredient_id": "cider",
@@ -16669,7 +16669,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "lynchburg-lemonade::mode_0::orange_juice",
+        "id": "lynchburg-lemonade-hero.jpg::mode_0::orange_juice",
         "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
         "variant_id": "mode_0",
         "ingredient_id": "orange_juice",
@@ -16680,7 +16680,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "lynchburg-lemonade::mode_0::lemon",
+        "id": "lynchburg-lemonade-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -16691,7 +16691,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "lynchburg-lemonade::mode_0::cider",
+        "id": "lynchburg-lemonade-hero.jpg::mode_0::cider",
         "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
         "variant_id": "mode_0",
         "ingredient_id": "cider",
@@ -17069,7 +17069,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "whisky-apple::base::whisky",
+        "id": "whisky-apple-hero.jpg::base::whisky",
         "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
         "variant_id": "base",
         "ingredient_id": "whisky",
@@ -17080,7 +17080,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "whisky-apple::base::apple_juice",
+        "id": "whisky-apple-hero.jpg::base::apple_juice",
         "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
         "variant_id": "base",
         "ingredient_id": "apple_juice",
@@ -17091,7 +17091,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "whisky-apple::base::lemon",
+        "id": "whisky-apple-hero.jpg::base::lemon",
         "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -17104,7 +17104,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "whisky-apple::base::cinnamon",
+        "id": "whisky-apple-hero.jpg::base::cinnamon",
         "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
         "variant_id": "base",
         "ingredient_id": "cinnamon",
@@ -17115,7 +17115,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "whisky-apple::mode_0::whisky",
+        "id": "whisky-apple-hero.jpg::mode_0::whisky",
         "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
         "variant_id": "mode_0",
         "ingredient_id": "whisky",
@@ -17126,7 +17126,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "whisky-apple::mode_0::apple_juice",
+        "id": "whisky-apple-hero.jpg::mode_0::apple_juice",
         "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
         "variant_id": "mode_0",
         "ingredient_id": "apple_juice",
@@ -17137,7 +17137,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "whisky-apple::mode_0::ginger_ale",
+        "id": "whisky-apple-hero.jpg::mode_0::ginger_ale",
         "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
         "variant_id": "mode_0",
         "ingredient_id": "ginger_ale",
@@ -17148,7 +17148,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "whisky-apple::mode_0::lemon",
+        "id": "whisky-apple-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -17161,7 +17161,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "whisky-apple::mode_1::apple_juice",
+        "id": "whisky-apple-hero.jpg::mode_1::apple_juice",
         "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
         "variant_id": "mode_1",
         "ingredient_id": "apple_juice",
@@ -17172,7 +17172,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "whisky-apple::mode_1::ginger_ale",
+        "id": "whisky-apple-hero.jpg::mode_1::ginger_ale",
         "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
         "variant_id": "mode_1",
         "ingredient_id": "ginger_ale",
@@ -17185,7 +17185,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "whisky-apple::mode_1::lemon",
+        "id": "whisky-apple-hero.jpg::mode_1::lemon",
         "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
         "variant_id": "mode_1",
         "ingredient_id": "lemon",
@@ -17212,21 +17212,21 @@
         "scope": "base"
       },
       {
-        "id": "calvados-collins::calvados",
+        "id": "calvados-collins-hero.jpg::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COLLINS.md",
         "spirit_id": "calvados",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "calvados-mojito::calvados",
+        "id": "calvados-mojito-hero.jpg::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MOJITO.md",
         "spirit_id": "calvados",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "calvados-mule::calvados",
+        "id": "calvados-mule-hero.jpg::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_MULE.md",
         "spirit_id": "calvados",
         "is_primary": true,
@@ -17254,21 +17254,21 @@
         "scope": "variant"
       },
       {
-        "id": "calvados-tonic::calvados",
+        "id": "calvados-tonic-hero.jpg::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "spirit_id": "calvados",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "calvados-tonic::gin",
+        "id": "calvados-tonic-hero.jpg::gin",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "spirit_id": "gin",
         "is_primary": false,
         "scope": "variant"
       },
       {
-        "id": "calvados-tonic::amaretto",
+        "id": "calvados-tonic-hero.jpg::amaretto",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_TONIC.md",
         "spirit_id": "amaretto",
         "is_primary": false,
@@ -17303,7 +17303,7 @@
         "scope": "base"
       },
       {
-        "id": "bees-knees::gin",
+        "id": "bees-knees-hero.jpg::gin",
         "cocktail_id": "recipe/gin/RECIPE_BEES_KNEES.md",
         "spirit_id": "gin",
         "is_primary": true,
@@ -17345,28 +17345,28 @@
         "scope": "base"
       },
       {
-        "id": "negroni::gin",
+        "id": "negroni-hero.jpg::gin",
         "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
         "spirit_id": "gin",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "negroni::whisky",
+        "id": "negroni-hero.jpg::whisky",
         "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
         "spirit_id": "whisky",
         "is_primary": false,
         "scope": "variant"
       },
       {
-        "id": "negroni::campari",
+        "id": "negroni-hero.jpg::campari",
         "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
         "spirit_id": "campari",
         "is_primary": false,
         "scope": "base"
       },
       {
-        "id": "negroni::sweet_vermouth",
+        "id": "negroni-hero.jpg::sweet_vermouth",
         "cocktail_id": "recipe/gin/RECIPE_NEGRONI.md",
         "spirit_id": "sweet_vermouth",
         "is_primary": false,
@@ -17471,14 +17471,14 @@
         "scope": "base"
       },
       {
-        "id": "fuzzy-navel::vodka",
+        "id": "fuzzy-navel-hero.jpg::vodka",
         "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
         "spirit_id": "vodka",
         "is_primary": false,
         "scope": "variant"
       },
       {
-        "id": "fuzzy-navel::peachtree",
+        "id": "fuzzy-navel-hero.jpg::peachtree",
         "cocktail_id": "recipe/liqueur/RECIPE_FUZZY_NAVEL.md",
         "spirit_id": "peachtree",
         "is_primary": true,
@@ -17520,35 +17520,35 @@
         "scope": "base"
       },
       {
-        "id": "long-island-iced-tea::rum",
+        "id": "long-island-iced-tea-hero.jpg::rum",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "spirit_id": "rum",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "long-island-iced-tea::vodka",
+        "id": "long-island-iced-tea-hero.jpg::vodka",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "spirit_id": "vodka",
         "is_primary": false,
         "scope": "base"
       },
       {
-        "id": "long-island-iced-tea::gin",
+        "id": "long-island-iced-tea-hero.jpg::gin",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "spirit_id": "gin",
         "is_primary": false,
         "scope": "base"
       },
       {
-        "id": "long-island-iced-tea::tequila",
+        "id": "long-island-iced-tea-hero.jpg::tequila",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "spirit_id": "tequila",
         "is_primary": false,
         "scope": "base"
       },
       {
-        "id": "long-island-iced-tea::cointreau",
+        "id": "long-island-iced-tea-hero.jpg::cointreau",
         "cocktail_id": "recipe/mixed/RECIPE_LONG_ISLAND_ICED_TEA.md",
         "spirit_id": "cointreau",
         "is_primary": false,
@@ -17569,7 +17569,7 @@
         "scope": "base"
       },
       {
-        "id": "cuba-libre::rum",
+        "id": "cuba-libre-hero.jpg::rum",
         "cocktail_id": "recipe/rum/RECIPE_CUBA_LIBRE.md",
         "spirit_id": "rum",
         "is_primary": true,
@@ -17604,7 +17604,7 @@
         "scope": "base"
       },
       {
-        "id": "pina-colada::rum",
+        "id": "pina-colada-hero.jpg::rum",
         "cocktail_id": "recipe/rum/RECIPE_PINA_COLADA.md",
         "spirit_id": "rum",
         "is_primary": true,
@@ -17618,7 +17618,7 @@
         "scope": "base"
       },
       {
-        "id": "rum-collins::rum",
+        "id": "rum-collins-hero.jpg::rum",
         "cocktail_id": "recipe/rum/RECIPE_RUM_COLLINS.md",
         "spirit_id": "rum",
         "is_primary": true,
@@ -17716,14 +17716,14 @@
         "scope": "base"
       },
       {
-        "id": "paloma::tequila",
+        "id": "paloma-hero.jpg::tequila",
         "cocktail_id": "recipe/tequila/RECIPE_PALOMA.md",
         "spirit_id": "tequila",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "ranch-water::tequila",
+        "id": "ranch-water-hero.jpg::tequila",
         "cocktail_id": "recipe/tequila/RECIPE_RANCH_WATER.md",
         "spirit_id": "tequila",
         "is_primary": true,
@@ -17737,7 +17737,7 @@
         "scope": "base"
       },
       {
-        "id": "tequila-sunrise::tequila",
+        "id": "tequila-sunrise-hero.jpg::tequila",
         "cocktail_id": "recipe/tequila/RECIPE_TEQUILA_SUNRISE.md",
         "spirit_id": "tequila",
         "is_primary": true,
@@ -17758,7 +17758,7 @@
         "scope": "base"
       },
       {
-        "id": "bay-breeze::vodka",
+        "id": "bay-breeze-hero.jpg::vodka",
         "cocktail_id": "recipe/vodka/RECIPE_BAY_BREEZE.md",
         "spirit_id": "vodka",
         "is_primary": true,
@@ -17800,21 +17800,21 @@
         "scope": "base"
       },
       {
-        "id": "dirty-shirley::vodka",
+        "id": "dirty-shirley-hero.jpg::vodka",
         "cocktail_id": "recipe/vodka/RECIPE_DIRTY_SHIRLEY.md",
         "spirit_id": "vodka",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "john-daly::vodka",
+        "id": "john-daly-hero.jpg::vodka",
         "cocktail_id": "recipe/vodka/RECIPE_JOHN_DALY.md",
         "spirit_id": "vodka",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "moscow-mule::vodka",
+        "id": "moscow-mule-hero.jpg::vodka",
         "cocktail_id": "recipe/vodka/RECIPE_MOSCOW_MULE.md",
         "spirit_id": "vodka",
         "is_primary": true,
@@ -17919,14 +17919,14 @@
         "scope": "base"
       },
       {
-        "id": "lynchburg-lemonade::whisky",
+        "id": "lynchburg-lemonade-hero.jpg::whisky",
         "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
         "spirit_id": "whisky",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "lynchburg-lemonade::cointreau",
+        "id": "lynchburg-lemonade-hero.jpg::cointreau",
         "cocktail_id": "recipe/whisky/RECIPE_LYNCHBURG_LEMONADE.md",
         "spirit_id": "cointreau",
         "is_primary": false,
@@ -17982,7 +17982,7 @@
         "scope": "variant"
       },
       {
-        "id": "whisky-apple::whisky",
+        "id": "whisky-apple-hero.jpg::whisky",
         "cocktail_id": "recipe/whisky/RECIPE_WHISKY_APPLE.md",
         "spirit_id": "whisky",
         "is_primary": true,

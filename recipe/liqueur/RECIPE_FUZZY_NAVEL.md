@@ -2,7 +2,7 @@
 
 단 2가지 재료 — **피치트리(복숭아 리큐르)**와 **오렌지 주스**만으로 완성하는 1980년대 메가히트 클래식 **퍼지 네이블(Fuzzy Navel)**! 도수가 낮고 과일 향이 풍부해 술을 잘 못 마시는 분도 가볍게 즐기는 브런치·홈파티 스테디셀러입니다.
 
-![퍼지 네이블 (Fuzzy Navel) 완성 일러스트](../../docs/images/recipes/fuzzy-navel-hero.svg)
+![퍼지 네이블 (Fuzzy Navel) 완성 사진](../../docs/images/recipes/fuzzy-navel-hero.jpg)
 
 ---
 

@@ -2,7 +2,7 @@
 
 데킬라를 가장 깔끔하고 청량하게 즐기는 하이볼 컬렉션! 텍사스에서 시작해 전 세계 홈바를 강타한 제로슈거 데킬라 하이볼 **랜치 워터(Ranch Water · 기본)**부터, 쌉싸름하고 상큼한 **데킬라 토닉(Tequila Tonic)**, 그리고 멕시코 라 카피야 바에서 탄생한 콜라+라임+소금 조합의 전설 **바탕가(Batanga)**까지 한 번에 지원하는 레시피입니다.
 
-![랜치 워터 & 데킬라 토닉 완성 일러스트](../../docs/images/recipes/ranch-water-hero.svg)
+![랜치 워터 & 데킬라 토닉 완성 사진](../../docs/images/recipes/ranch-water-hero.jpg)
 
 ---
 

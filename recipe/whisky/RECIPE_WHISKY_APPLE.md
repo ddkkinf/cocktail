@@ -2,7 +2,7 @@
 
 편의점·마트에서 가장 쉽게 구하는 **사과 주스**와 **위스키**의 황금 조합! 스카치·아이리시·버번 위스키의 몰트·바닐라 향에 달콤상큼한 사과 주스를 더하고, 진저에일과 레몬즙으로 청량하게 끌어올린 데일리 홈바 하이볼입니다.
 
-![위스키 애플 하이볼 (Whisky Apple) 완성 일러스트](../../docs/images/recipes/whisky-apple-hero.svg)
+![위스키 애플 하이볼 (Whisky Apple) 완성 사진](../../docs/images/recipes/whisky-apple-hero.jpg)
 
 ---
 

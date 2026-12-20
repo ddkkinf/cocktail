@@ -2,7 +2,7 @@
 
 집에 있는 **홍차(얼그레이 티백)**와 **레몬즙**, **설탕(또는 꿀)**에 보드카를 더하는 미국의 국민 롱드링크 **존 데일리(John Daly)**! 보드카를 빼면 전설적인 골퍼의 이름에서 유래한 논알콜 아이스티 레모네이드 원조 **아놀드 파머(Arnold Palmer)**가 됩니다.
 
-![존 데일리 (John Daly) 완성 일러스트](../../docs/images/recipes/john-daly-hero.svg)
+![존 데일리 (John Daly) 완성 사진](../../docs/images/recipes/john-daly-hero.jpg)
 
 ---
 

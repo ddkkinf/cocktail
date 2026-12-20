@@ -2,7 +2,7 @@
 
 잭 다니엘 증류소가 있는 테네시 주 린치버그에서 유래한 전설의 위스키 레모네이드 **린치버그 레모네이드(Lynchburg Lemonade)**! **위스키 + 코인트로 + 생레몬즙 + 사이다(스프라이트)** 조합으로 위스키 입문자도 단번에 반하는 청량한 하이볼입니다.
 
-![린치버그 레모네이드 (Lynchburg Lemonade) 완성 일러스트](../../docs/images/recipes/lynchburg-lemonade-hero.svg)
+![린치버그 레모네이드 (Lynchburg Lemonade) 완성 사진](../../docs/images/recipes/lynchburg-lemonade-hero.jpg)
 
 ---
 

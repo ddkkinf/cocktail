@@ -2,7 +2,7 @@
 
 톰 콜린스의 진 대신 프랑스 사과 브랜디 **깔바도스**를 넣어 만드는 상쾌한 **깔바도스 콜린스(Calvados Collins / Jack Collins)**! 깔바도스 사워에 탄산수를 더해 훨씬 가볍고 청량하게 즐기는 클래식 롱드링크입니다.
 
-![깔바도스 콜린스 (Calvados Collins · 잭 콜린스) 완성 일러스트](../../docs/images/recipes/calvados-collins-hero.svg)
+![깔바도스 콜린스 (Calvados Collins · 잭 콜린스) 완성 사진](../../docs/images/recipes/calvados-collins-hero.jpg)
 
 ---
 

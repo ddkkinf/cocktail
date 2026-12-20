@@ -2,7 +2,7 @@
 
 프랑스 노르망디 현지 바에서 식전주(Aperitif)로 가장 사랑받는 **깔바도스 토닉(Normandy Tonic · 기본)**부터, 1930년대 사보이 칵테일 북에 수록된 IBA 공식 클래식 **엔젤 페이스(Angel Face · 진+깔바도스+디사론노)**, 그리고 잘 익은 사과 브랜디와 레몬이 어우러지는 **깔바도스 사워(Calvados Sour)**까지 보유하신 깔바도스를 다채롭게 즐기는 레시피입니다.
 
-![깔바도스 토닉 & 엔젤 페이스 완성 일러스트](../../docs/images/recipes/calvados-tonic-hero.svg)
+![깔바도스 토닉 & 엔젤 페이스 완성 사진](../../docs/images/recipes/calvados-tonic-hero.jpg)
 
 ---
 

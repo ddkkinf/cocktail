@@ -2,7 +2,7 @@
 
 전 세계 바텐더가 뽑는 클래식 칵테일 부동의 1위, **IBA 공식 언포게터블 네그로니(Negroni)**! **드라이 진 : 캄파리 : 스위트 베르무트**를 정확히 `1:1:1` 동량으로 저어 만드는 쌉싸름하고 묵직한 이탈리아 식전주입니다.
 
-![네그로니 (Negroni) 완성 일러스트](../../docs/images/recipes/negroni-hero.svg)
+![네그로니 (Negroni) 완성 사진](../../docs/images/recipes/negroni-hero.jpg)
 
 ---
 

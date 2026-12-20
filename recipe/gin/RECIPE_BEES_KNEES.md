@@ -2,7 +2,7 @@
 
 미국 금주법 시대(1920년대)에 탄생해 오늘날까지 사랑받는 **IBA 공식 뉴 에라 칵테일 비스 니즈(Bee's Knees)**! 드라이 진의 허브 향, 생레몬의 산뜻함, 그리고 향긋한 꿀시럽 3가지 재료만으로 완성되는 황금빛 진 사워입니다.
 
-![비스 니즈 (Bee's Knees) 완성 일러스트](../../docs/images/recipes/bees-knees-hero.svg)
+![비스 니즈 (Bee's Knees) 완성 사진](../../docs/images/recipes/bees-knees-hero.jpg)
 
 ---
 

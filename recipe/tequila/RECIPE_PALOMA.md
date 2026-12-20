@@ -2,7 +2,7 @@
 
 멕시코 현지에서 마가리타보다 더 많이 마시는 국민 칵테일, **IBA 공식 뉴 에라 팔로마(Paloma)**! 아가베 향 가득한 데킬라에 상큼쌉쌀한 자몽 소다, 생라임즙, 소금 한 꼬집이 어우러지는 최고의 갈증 해소 하이볼입니다.
 
-![팔로마 (Paloma) 완성 일러스트](../../docs/images/recipes/paloma-hero.svg)
+![팔로마 (Paloma) 완성 사진](../../docs/images/recipes/paloma-hero.jpg)
 
 ---
 

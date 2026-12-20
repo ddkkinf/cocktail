@@ -2,7 +2,7 @@
 
 전 세계에서 가장 유명한 클래식 목테일 **셜리 템플(진저에일 + 그레나딘 시럽)**에 보드카 한 샷을 더한 **더티 셜리(Dirty Shirley)**! 마트 탄산음료(진저에일 또는 사이다)와 그레나딘 시럽만으로 1분 만에 루비빛 파티 드링크를 완성할 수 있습니다.
 
-![더티 셜리 (Dirty Shirley) 완성 일러스트](../../docs/images/recipes/dirty-shirley-hero.svg)
+![더티 셜리 (Dirty Shirley) 완성 사진](../../docs/images/recipes/dirty-shirley-hero.jpg)
 
 ---
 
