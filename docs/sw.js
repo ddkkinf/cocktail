@@ -2,7 +2,7 @@
 // Enables offline launch on iOS Safari "Add to Home Screen" & mobile browsers
 // while always fetching the latest recipes/UI when online.
 
-const CACHE_VERSION = 'dev-cocktail-pwa-v11';
+const CACHE_VERSION = 'dev-cocktail-pwa-v12';
 
 const CORE_ASSETS = [
   './',
@@ -142,9 +142,9 @@ self.addEventListener('fetch', (event) => {
     const isDynamicData = url.pathname.endsWith('.js') || url.pathname.endsWith('.json') || url.pathname.endsWith('.html');
 
     if (isNavigation || isDynamicData) {
-      // Network-first: always pull latest when online, fall back to cache when offline
+      // Network-first bypassing HTTP max-age disk cache so newly deployed Pages bundles apply immediately
       event.respondWith(
-        fetch(req)
+        fetch(new Request(req, { cache: 'no-cache' }))
           .then((res) => {
             if (res && res.ok && res.type !== 'opaque') {
               const copy = res.clone();

@@ -19,8 +19,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Offline-bundled Marked.js & Bundled Recipes -->
     <script src="./vendor/marked.min.js"></script>
-    <script src="./bundled-db.js?v=mxvxrx4l"></script>
-    <script src="./bundled-recipes.js?v=mxvxrx4l"></script>
+    <script src="./bundled-db.js?v=mxvy1d1g"></script>
+    <script src="./bundled-recipes.js?v=mxvy1d1g"></script>
     <style>
         :root {
             --primary: #B45309;
@@ -4454,7 +4454,7 @@
     const GITHUB_BRANCH = 'main';
     const PAGES_BASE_URL = 'https://ddkkinf.github.io/cocktail';
     const LOCAL_STORAGE_KEY = 'cocktail_recipe_states_v1';
-    const CACHED_RECIPES_KEY = 'cocktail_cached_md_v1';
+    const CACHED_RECIPES_KEY = 'cocktail_cached_md_v2';
     const GITHUB_TOKEN_KEY = 'cocktail_github_pat';
     const RECENT_VIEWS_KEY = 'cocktail_recent_views_v1';
     const VIEW_COUNTS_KEY = 'cocktail_view_counts_v1';
@@ -6136,7 +6136,7 @@
         const docsIdx = clean.indexOf('docs/images/');
         if (docsIdx >= 0) return clean.slice(docsIdx + 'docs/'.length);
         const pagesIdx = clean.indexOf('/cocktail/images/');
-        if (pagesIdx >= 0) return clean.slice(pagesIdx + '/cookbook/'.length);
+        if (pagesIdx >= 0) return clean.slice(pagesIdx + '/cocktail/'.length);
         if (clean.startsWith('./images/')) return clean.slice(2);
         if (clean.startsWith('images/')) return clean;
         return '';
@@ -6905,16 +6905,20 @@
         activeSyncCommitSha = '';
         activeCommitEtag = '';
 
-        // Clean legacy cache keys & load newer synced local copy if available
+        // Clean legacy cache keys & load newer synced local copy ONLY if it came from >= current bundle
         try {
             localStorage.removeItem('cookbook_cached_md_v1');
             localStorage.removeItem('cookbook_cached_md_v2');
             localStorage.removeItem('cookbook_cached_md_v3');
+            localStorage.removeItem('cocktail_cached_md_v1');
             const rawCache = localStorage.getItem(CACHED_RECIPES_KEY);
             if (rawCache) {
                 const cacheObj = JSON.parse(rawCache);
                 const cachedTime = (cacheObj && cacheObj.syncedAt) ? Date.parse(cacheObj.syncedAt) : 0;
-                if (cacheObj && Array.isArray(cacheObj.items) && cacheObj.items.length > 0 && cachedTime > bundledTime) {
+                const cachedGenTime = (cacheObj && cacheObj.generatedAt) ? Date.parse(cacheObj.generatedAt) : 0;
+                const sameBaseBundle = cacheObj && cacheObj.baseBundledHash === bundledHash;
+                const notOlderManifest = !cachedGenTime || !bundledTime || cachedGenTime >= bundledTime;
+                if (sameBaseBundle && notOlderManifest && Array.isArray(cacheObj.items) && cacheObj.items.length > 0 && cachedTime > bundledTime) {
                     initialItems = cacheObj.items;
                     activeContentHash = cacheObj.contentHash || computeRecipesHash(cacheObj.items);
                     activeImageHashes = (cacheObj.imageHashes && typeof cacheObj.imageHashes === 'object')
@@ -6984,10 +6988,16 @@
             if (manifestRes.ok) {
                 const manifest = await manifestRes.json();
                 if (manifest && Array.isArray(manifest.items) && manifest.items.length > 0) {
+                    const bundledMs = window.BUNDLED_AT ? Date.parse(window.BUNDLED_AT) : 0;
+                    const remoteGenMs = manifest.generatedAt ? Date.parse(manifest.generatedAt) : 0;
+                    if (bundledMs > 0 && remoteGenMs > 0 && remoteGenMs < bundledMs) {
+                        return { notModified: true, commitSha: refSha, commitEtag: newEtag };
+                    }
                     return {
                         notModified: false,
                         commitSha: refSha,
                         commitEtag: newEtag,
+                        generatedAt: manifest.generatedAt || '',
                         items: manifest.items,
                         contentHash: manifest.contentHash || computeRecipesHash(manifest.items),
                         imageHashes: manifest.imageHashes || {}
@@ -7054,10 +7064,17 @@
         if (!manifest || !Array.isArray(manifest.items) || manifest.items.length === 0) {
             throw new Error('Invalid manifest payload');
         }
+        const bundledMs = window.BUNDLED_AT ? Date.parse(window.BUNDLED_AT) : 0;
+        const remoteGenMs = manifest.generatedAt ? Date.parse(manifest.generatedAt) : 0;
+        // Never allow a lagging GitHub Pages CDN manifest to downgrade a newer bundled release!
+        if (bundledMs > 0 && remoteGenMs > 0 && remoteGenMs <= bundledMs && (manifest.contentHash === window.BUNDLED_HASH || remoteGenMs < bundledMs)) {
+            return { notModified: true, commitSha: '', commitEtag: '' };
+        }
         return {
             notModified: false,
             commitSha: '',
             commitEtag: '',
+            generatedAt: manifest.generatedAt || '',
             items: manifest.items,
             contentHash: manifest.contentHash || computeRecipesHash(manifest.items),
             imageHashes: manifest.imageHashes || {}
@@ -7108,9 +7125,11 @@
             activeImageHashes = mergedImgHashes;
             activeContentHash = remoteHash;
 
-            // Persist latest synced version to localStorage so even future offline launches show this updated version
+            // Persist latest synced version to localStorage tied to current baseBundledHash
             try {
                 localStorage.setItem(CACHED_RECIPES_KEY, JSON.stringify({
+                    baseBundledHash: window.BUNDLED_HASH || '',
+                    generatedAt: remotePayload.generatedAt || '',
                     syncedAt: new Date().toISOString(),
                     commitSha: activeSyncCommitSha,
                     commitEtag: activeCommitEtag,
@@ -10414,8 +10433,18 @@
         const isNativeCapacitor = !!(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
         if (isNativeCapacitor) return;
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+            const hadController = Boolean(navigator.serviceWorker.controller);
+            let reloading = false;
+            navigator.serviceWorker.addEventListener('controllerchange', () => {
+                if (hadController && !reloading) {
+                    reloading = true;
+                    window.location.reload();
+                }
+            });
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+                navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+                    .then((reg) => { reg.update().catch(() => {}); })
+                    .catch(() => {});
             });
         }
     })();
