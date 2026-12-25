@@ -19,8 +19,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Offline-bundled Marked.js & Bundled Recipes -->
     <script src="./vendor/marked.min.js"></script>
-    <script src="./bundled-db.js?v=mxvy1d1g"></script>
-    <script src="./bundled-recipes.js?v=mxvy1d1g"></script>
+    <script src="./bundled-db.js?v=my2ntogs"></script>
+    <script src="./bundled-recipes.js?v=my2ntogs"></script>
     <style>
         :root {
             --primary: #B45309;
@@ -3745,6 +3745,160 @@
             font-weight: 700;
         }
 
+        /* Glass Size Controller Controls */
+        .glass-size-inline-box {
+            margin-top: 0.65rem;
+            padding: 0.72rem 0.82rem;
+            border-radius: 12px;
+            background: #F0F9FF;
+            border: 1.5px solid #BAE6FD;
+        }
+
+        .glass-size-inline-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .glass-size-inline-label {
+            font-size: 0.83rem;
+            font-weight: 800;
+            color: #075985;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+
+        .glass-size-ratio-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.14rem 0.52rem;
+            border-radius: 999px;
+            font-size: 0.73rem;
+            font-weight: 800;
+            background: #E0F2FE;
+            color: #0369A1;
+            border: 1px solid #7DD3FC;
+        }
+
+        .glass-size-ratio-pill.is-custom {
+            background: #0284C7;
+            color: #FFFFFF;
+            border-color: #0284C7;
+        }
+
+        .glass-size-chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            align-items: center;
+        }
+
+        .glass-size-chip {
+            padding: 0.28rem 0.64rem;
+            border-radius: 50px;
+            border: 1px solid #BAE6FD;
+            background: white;
+            color: #075985;
+            font-size: 0.77rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .glass-size-chip.active {
+            background: #0284C7;
+            border-color: #0284C7;
+            color: white;
+            box-shadow: 0 3px 8px rgba(2, 132, 199, 0.22);
+        }
+
+        .glass-size-slider-row {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-top: 0.55rem;
+        }
+
+        .glass-size-slider-row input[type="range"] {
+            flex: 1;
+            accent-color: #0284C7;
+            height: 6px;
+            cursor: pointer;
+        }
+
+        .glass-size-actions-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.5rem;
+        }
+
+        .glass-size-action-btn {
+            padding: 0.24rem 0.62rem;
+            border-radius: 8px;
+            border: 1px solid #7DD3FC;
+            background: white;
+            color: #0369A1;
+            font-size: 0.74rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .glass-size-action-btn.primary {
+            background: #0284C7;
+            border-color: #0284C7;
+            color: white;
+        }
+
+        .glass-size-settings-box {
+            background: #F0F9FF;
+            border: 1.5px solid #BAE6FD;
+            border-radius: 14px;
+            padding: 0.95rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .glass-size-type-card {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid #E0F2FE;
+            border-radius: 12px;
+            padding: 0.75rem 0.85rem;
+        }
+
+        .glass-size-preview-note {
+            font-size: 0.81rem;
+            color: #0C4A6E;
+            background: rgba(255, 255, 255, 0.88);
+            padding: 0.58rem 0.78rem;
+            border-radius: 9px;
+            line-height: 1.48;
+            border: 1px solid #BAE6FD;
+        }
+
+        .glass-adj-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            padding: 0.14rem 0.48rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            background: #E0F2FE;
+            color: #0369A1;
+            border: 1px solid #BAE6FD;
+        }
+
         /* Unit Preference Controls (큰술·작은술 vs g·ml) */
         .unit-pref-inline-bar {
             margin-top: 0.75rem;
@@ -4464,21 +4618,55 @@
     const SYNC_TIMEOUT_MS = 4500;    // 네트워크 지연 시 빠르게 로컬 보관본으로 폴백
     const AUTO_SYNC_COOLDOWN_MS = 2500;
 
+    // Glass size standards (ml) for proportional recipe scaling by user's glass size
+    const GLASS_SIZE_STANDARDS = {
+        highball: { code: 'highball', label: '하이볼 글라스', shortLabel: '하이볼', icon: '🥂', baseMl: 350, minMl: 200, maxMl: 600, step: 10, presets: [250, 300, 350, 400, 500] },
+        rocks:    { code: 'rocks',    label: '온더락 글라스', shortLabel: '온더락', icon: '🥃', baseMl: 280, minMl: 150, maxMl: 450, step: 10, presets: [200, 250, 280, 330, 400] },
+        cocktail: { code: 'cocktail', label: '칵테일 글라스', shortLabel: '칵테일', icon: '🍸', baseMl: 150, minMl: 90,  maxMl: 300, step: 10, presets: [120, 150, 180, 220, 260] },
+        hot_mug:  { code: 'hot_mug',  label: '핫 글라스 · 머그', shortLabel: '핫 머그', icon: '☕', baseMl: 300, minMl: 150, maxMl: 500, step: 10, presets: [200, 250, 300, 350, 450] }
+    };
+    const GLASS_SIZE_ORDER = ['highball', 'rocks', 'cocktail', 'hot_mug'];
+
+    function createDefaultGlassSizes() {
+        return {
+            highball: GLASS_SIZE_STANDARDS.highball.baseMl,
+            rocks: GLASS_SIZE_STANDARDS.rocks.baseMl,
+            cocktail: GLASS_SIZE_STANDARDS.cocktail.baseMl,
+            hot_mug: GLASS_SIZE_STANDARDS.hot_mug.baseMl
+        };
+    }
+
     // Extensible global app settings schema (추후 새로운 설정 항목도 여기에 추가하면 자동 연동)
     const DEFAULT_APP_SETTINGS = {
         unitPreference: 'jigger',   // 계량 단위 표시 선호 ('jigger': 15/30/45ml 지거 우선 | 'metric': ml·소주잔 우선 | 'spoon': oz·바스푼 우선)
         jiggerStandard: '15_30_45', // 지거 규격 ('15_30_45': 15/30/45ml 표준 지거 | '30_45': 30/45ml 지거 | '15_30': 15/30ml 지거)
         gochujangRatio: 1.0,        // 알코올 기주 투입 비율 (0.3 ~ 1.3, 예: 0.75 = 75%)
+        glassSizes: createDefaultGlassSizes(), // 글라스별 내 기본 용량 (ml)
         defaultSmartScale: true,    // 스마트 비율 보정
         autoWakeLockOnCook: false,  // 레시피 진입 시 조리 화면 자동 켜짐 유지
         timerSoundEnabled: true,    // 타이머 완료 알람음 사용
         timerVibrateEnabled: true   // 타이머 완료 진동 알림 사용
     };
 
+    function sanitizeGlassSizes(rawSizes) {
+        const defaults = createDefaultGlassSizes();
+        if (!rawSizes || typeof rawSizes !== 'object') return defaults;
+        const out = { ...defaults };
+        for (const code of GLASS_SIZE_ORDER) {
+            const std = GLASS_SIZE_STANDARDS[code];
+            const val = parseFloat(rawSizes[code]);
+            if (!isNaN(val)) {
+                const stepped = Math.round(val / std.step) * std.step;
+                out[code] = Math.max(std.minMl, Math.min(std.maxMl, stepped));
+            }
+        }
+        return out;
+    }
+
     function loadAppSettings() {
         try {
             const raw = localStorage.getItem(APP_SETTINGS_KEY);
-            if (!raw) return { ...DEFAULT_APP_SETTINGS };
+            if (!raw) return { ...DEFAULT_APP_SETTINGS, glassSizes: createDefaultGlassSizes() };
             const parsed = JSON.parse(raw) || {};
             const ratio = typeof parsed.gochujangRatio === 'number' && !isNaN(parsed.gochujangRatio)
                 ? Math.max(0.3, Math.min(1.3, Math.round(parsed.gochujangRatio * 20) / 20))
@@ -4489,15 +4677,17 @@
             const jiggerStandard = (parsed.jiggerStandard === '15_30_45' || parsed.jiggerStandard === '30_45' || parsed.jiggerStandard === '15_30')
                 ? parsed.jiggerStandard
                 : DEFAULT_APP_SETTINGS.jiggerStandard;
+            const glassSizes = sanitizeGlassSizes(parsed.glassSizes);
             return {
                 ...DEFAULT_APP_SETTINGS,
                 ...parsed,
                 unitPreference,
                 jiggerStandard,
-                gochujangRatio: ratio
+                gochujangRatio: ratio,
+                glassSizes
             };
         } catch (_) {
-            return { ...DEFAULT_APP_SETTINGS };
+            return { ...DEFAULT_APP_SETTINGS, glassSizes: createDefaultGlassSizes() };
         }
     }
 
@@ -5271,6 +5461,7 @@
     let currentSortMode = loadSavedSortMode(); // 'recent_viewed' | 'newly_added' | 'most_viewed'
     let activeRecipeId = null;
     let currentServings = 1;
+    let currentGlassMl = null; // 현재 열린 레시피 모달의 활성 글라스 용량 (ml)
     let smartScaleEnabled = appSettings.defaultSmartScale;
     let activeVariationMode = 'base';
     let activeAddonIds = new Set();
@@ -5302,6 +5493,60 @@
         if (std === '30_45') return '30·45ml';
         if (std === '15_30') return '15·30ml';
         return '15·30·45ml';
+    }
+
+    function inferGlassCodeFromText(text) {
+        const s = (text || '').trim();
+        if (!s) return '';
+        if (/핫|머그|내열/i.test(s)) return 'hot_mug';
+        if (/온더락|올드\s*패션드|로우볼|락\s*글라스|락/i.test(s)) return 'rocks';
+        if (/칵테일|쿠페|마티니|마가리타|플루트|닉\s*앤\s*노라/i.test(s)) return 'cocktail';
+        if (/하이볼|콜린스|허리케인|롱\s*글라스|롱드링크/i.test(s)) return 'highball';
+        return '';
+    }
+
+    function getGlassSizeStandard(glassCode) {
+        return GLASS_SIZE_STANDARDS[glassCode] || GLASS_SIZE_STANDARDS.highball;
+    }
+
+    function getSavedGlassSize(glassCode) {
+        const std = getGlassSizeStandard(glassCode);
+        const saved = appSettings.glassSizes && appSettings.glassSizes[std.code];
+        return (typeof saved === 'number' && !isNaN(saved)) ? saved : std.baseMl;
+    }
+
+    function getEffectiveGlassCode(recipe) {
+        if (!recipe) return 'highball';
+        if (activeVariationMode && activeVariationMode !== 'base') {
+            const mode = (recipe.modes || []).find(m => m.id === activeVariationMode);
+            if (mode && Array.isArray(mode.containers) && mode.containers.length > 0) {
+                for (const ct of mode.containers) {
+                    const inferred = inferGlassCodeFromText(`${ct.name || ''} ${ct.rawNote || ''}`);
+                    if (inferred) return inferred;
+                }
+            }
+        }
+        if (recipe.glassCode && GLASS_SIZE_STANDARDS[recipe.glassCode]) return recipe.glassCode;
+        const fromType = inferGlassCodeFromText(recipe.glassType || '');
+        return fromType || 'highball';
+    }
+
+    function getActiveGlassScaleInfo(recipe) {
+        const glassCode = getEffectiveGlassCode(recipe);
+        const std = getGlassSizeStandard(glassCode);
+        const savedMl = getSavedGlassSize(glassCode);
+        const activeMl = (typeof currentGlassMl === 'number' && !isNaN(currentGlassMl))
+            ? Math.max(std.minMl, Math.min(std.maxMl, Math.round(currentGlassMl / std.step) * std.step))
+            : savedMl;
+        const glassRatio = activeMl / std.baseMl;
+        const isCustomSize = Math.abs(glassRatio - 1) >= 0.01;
+        const isUnsaved = activeMl !== savedMl;
+        return { glassCode, std, savedMl, activeMl, glassRatio, isCustomSize, isUnsaved };
+    }
+
+    function formatGlassRatioLabel(ratio) {
+        if (Math.abs(ratio - 1) < 0.01) return '표준 1.0배';
+        return `${Number(ratio.toFixed(2))}배`;
     }
 
     function updateGochujangPillsUI() {
@@ -8268,6 +8513,10 @@
         if (preview) {
             preview.innerHTML = buildGochujangPreviewText(clamped);
         }
+        const glassPreview = document.getElementById('settings-glass-preview');
+        if (glassPreview) {
+            glassPreview.innerHTML = buildGlassSizePreviewText();
+        }
         document.querySelectorAll('[data-gochujang-preset]').forEach(btn => {
             const pVal = parseFloat(btn.getAttribute('data-gochujang-preset'));
             btn.classList.toggle('active', Math.abs(pVal - clamped) < 0.01);
@@ -8329,6 +8578,10 @@
         const gochujangPreview = document.getElementById('settings-gochujang-preview');
         if (gochujangPreview) {
             gochujangPreview.innerHTML = buildGochujangPreviewText(appSettings.gochujangRatio);
+        }
+        const glassPreview = document.getElementById('settings-glass-preview');
+        if (glassPreview) {
+            glassPreview.innerHTML = buildGlassSizePreviewText();
         }
         if (currentTab === 'finder') {
             renderFinderView();
@@ -8403,8 +8656,63 @@
         showToast('🕘 최근 조회 및 많이 본 기록이 초기화되었습니다.');
     }
 
+    function buildGlassSizePreviewText() {
+        const hbStd = GLASS_SIZE_STANDARDS.highball;
+        const hbMl = getSavedGlassSize('highball');
+        const ratio = hbMl / hbStd.baseMl;
+        const gRatio = appSettings.gochujangRatio;
+        const spirit = formatAmountByUnitPreference(scaleAmountText('45ml (1.5oz)', ratio * gRatio)).primaryAmt;
+        const tonic = formatAmountByUnitPreference(scaleAmountText('135ml (4.5oz)', ratio)).primaryAmt;
+        const lemon = formatAmountByUnitPreference(scaleAmountText('15ml (0.5oz)', ratio)).primaryAmt;
+        const ice = scaleAmountText('150g', ratio);
+        const pct = Math.round(gRatio * 100);
+        return `📌 <strong>현재 하이볼 잔 (${hbMl}ml · ${formatGlassRatioLabel(ratio)}${pct !== 100 ? ` · 도수 ${pct}%` : ''}) 환산 예시:</strong><br>• 기주 45ml → <strong>${spirit}</strong> · 토닉 135ml → <strong>${tonic}</strong><br>• 레몬즙 15ml → <strong>${lemon}</strong> · 얼음 150g → <strong>${ice}</strong>`;
+    }
+
+    function setGlassSizeForType(glassCode, newMl, fromSlider = false, silent = false) {
+        const std = getGlassSizeStandard(glassCode);
+        const parsed = parseFloat(newMl);
+        if (isNaN(parsed)) return;
+        const stepped = Math.round(parsed / std.step) * std.step;
+        const clamped = Math.max(std.minMl, Math.min(std.maxMl, stepped));
+        if (!appSettings.glassSizes || typeof appSettings.glassSizes !== 'object') {
+            appSettings.glassSizes = createDefaultGlassSizes();
+        }
+        appSettings.glassSizes[std.code] = clamped;
+        saveAppSettings();
+
+        const ratio = clamped / std.baseMl;
+        const readout = document.getElementById(`settings-glass-readout-${std.code}`);
+        if (readout) {
+            readout.textContent = `${clamped}ml (${formatGlassRatioLabel(ratio)})`;
+        }
+        const slider = document.getElementById(`settings-glass-slider-${std.code}`);
+        if (slider && !fromSlider) slider.value = clamped;
+        document.querySelectorAll(`[data-settings-glass="${std.code}"]`).forEach(btn => {
+            const pVal = parseFloat(btn.getAttribute('data-glass-ml'));
+            btn.classList.toggle('active', pVal === clamped);
+        });
+        const preview = document.getElementById('settings-glass-preview');
+        if (preview) {
+            preview.innerHTML = buildGlassSizePreviewText();
+        }
+
+        // If a recipe modal is currently open and uses this glass type, sync live!
+        if (activeRecipeId && modal.classList.contains('active')) {
+            const recipe = allRecipes.find(r => r.id === activeRecipeId);
+            if (recipe && getEffectiveGlassCode(recipe) === std.code) {
+                currentGlassMl = clamped;
+                updateServingPortion(1);
+            }
+        }
+
+        if (!fromSlider && !silent) {
+            showToast(`${std.icon} 내 ${std.shortLabel} 글라스 기본 용량이 ${clamped}ml (${formatGlassRatioLabel(ratio)})로 저장되었습니다!`);
+        }
+    }
+
     function resetAllAppSettings() {
-        appSettings = { ...DEFAULT_APP_SETTINGS };
+        appSettings = { ...DEFAULT_APP_SETTINGS, glassSizes: createDefaultGlassSizes() };
         smartScaleEnabled = appSettings.defaultSmartScale;
         saveAppSettings();
         renderSettingsView();
@@ -8433,7 +8741,46 @@
         ];
 
         container.innerHTML = `
-            <!-- CARD 1: ALCOHOL STRENGTH (알코올 도수 설정) -->
+            <!-- CARD 1: HOME BAR GLASS SIZES (내 글라스 사이즈 설정) -->
+            <div class="settings-card">
+                <div class="settings-card-title">🥂 내 홈바 글라스 사이즈 (ml) 설정</div>
+                <p class="settings-card-desc">
+                    집에서 사용하는 <strong>글라스 용량(ml)</strong>을 등록해 두면, 각 글라스 표준 용량 대비 비율로 <strong>모든 액체 재료와 얼음 양</strong>이 자동 환산됩니다. 레시피 화면에서도 바로 미세 조절할 수 있습니다.
+                </p>
+
+                <div class="glass-size-settings-box">
+                    ${GLASS_SIZE_ORDER.map(code => {
+                        const std = GLASS_SIZE_STANDARDS[code];
+                        const curMl = getSavedGlassSize(code);
+                        const ratio = curMl / std.baseMl;
+                        return `
+                            <div class="glass-size-type-card">
+                                <div class="glass-size-inline-header" style="margin-bottom:0.45rem;">
+                                    <span class="glass-size-inline-label">${std.icon} ${std.label} <span style="font-size:0.74rem; font-weight:600; color:#475569;">(표준 ${std.baseMl}ml)</span></span>
+                                    <span id="settings-glass-readout-${code}" class="glass-size-ratio-pill ${Math.abs(ratio - 1) >= 0.01 ? 'is-custom' : ''}">${curMl}ml (${formatGlassRatioLabel(ratio)})</span>
+                                </div>
+                                <div class="glass-size-chip-group">
+                                    ${std.presets.map(pMl => `
+                                        <button class="glass-size-chip ${curMl === pMl ? 'active' : ''}" data-settings-glass="${code}" data-glass-ml="${pMl}" onclick="setGlassSizeForType('${code}', ${pMl}, false)">
+                                            ${pMl}ml${pMl === std.baseMl ? ' (표준)' : ''}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <div class="glass-size-slider-row">
+                                    <span style="font-size:0.74rem; font-weight:700; color:#0369A1;">${std.minMl}ml</span>
+                                    <input id="settings-glass-slider-${code}" type="range" min="${std.minMl}" max="${std.maxMl}" step="${std.step}" value="${curMl}" oninput="setGlassSizeForType('${code}', this.value, true)" onchange="showToast('${std.icon} 내 ${std.shortLabel} 글라스 용량이 ' + this.value + 'ml로 저장되었습니다!')">
+                                    <span style="font-size:0.74rem; font-weight:700; color:#0369A1;">${std.maxMl}ml</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                    <div id="settings-glass-preview" class="glass-size-preview-note">
+                        ${buildGlassSizePreviewText()}
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2: ALCOHOL STRENGTH (알코올 도수 설정) -->
             <div class="settings-card">
                 <div class="settings-card-title">🍸 알코올 도수 (기주 투입 비율) 설정</div>
                 <p class="settings-card-desc">
@@ -9173,7 +9520,14 @@
     }
 
     function computeScaledEntry(entry, rawRatio, smartEnabled, gRatio = appSettings.gochujangRatio) {
-        const { factor, reason } = getSmartScaleFactor(entry.role || 'main', rawRatio, smartEnabled);
+        // Glass-size proportional scaling: scale all liquids, ice, syrups, citrus, and bitters proportionally;
+        // only gently dampen discrete garnish items ('oil') so 1 wedge/cherry doesn't scale awkwardly.
+        let factor = rawRatio;
+        let reason = null;
+        if (entry.role === 'oil' && Math.abs(rawRatio - 1) >= 0.01) {
+            factor = rawRatio > 1 ? 1 + (rawRatio - 1) * 0.45 : Math.max(0.5, rawRatio);
+            reason = '🍋 가니쉬 수량 보정';
+        }
         const isGochujang = isGochujangIngredient(entry.name || '');
         const finalFactor = isGochujang ? (factor * gRatio) : factor;
         const rawScaledAmt = scaleAmountText(entry.amount || '', finalFactor);
@@ -9205,7 +9559,8 @@
 
     function buildVariableContext(recipe, targetServings = currentServings, smartEnabled = smartScaleEnabled) {
         const baseServ = (recipe && recipe.baseServings) ? recipe.baseServings : 1;
-        const rawRatio = targetServings / baseServ;
+        const glassInfo = getActiveGlassScaleInfo(recipe);
+        const rawRatio = (targetServings / baseServ) * glassInfo.glassRatio;
         const gRatio = appSettings.gochujangRatio;
         const varMap = new Map();
 
@@ -9249,13 +9604,15 @@
 
         // 4) Built-in serving tokens
         const isServingChanged = Math.abs(rawRatio - 1) >= 0.01;
-        const servText = `${targetServings}잔`;
+        const servText = glassInfo.isCustomSize
+            ? `${targetServings}잔 (${glassInfo.activeMl}ml)`
+            : `${targetServings}잔`;
         varMap.set('servings', { scaledAmt: servText, mainAmt: servText, isScaled: isServingChanged });
         varMap.set('인분', { scaledAmt: servText, mainAmt: servText, isScaled: isServingChanged });
         varMap.set('잔', { scaledAmt: servText, mainAmt: servText, isScaled: isServingChanged });
         varMap.set('servings_num', { scaledAmt: String(targetServings), mainAmt: String(targetServings), isScaled: isServingChanged });
 
-        return { varMap, rawRatio };
+        return { varMap, rawRatio, glassInfo };
     }
 
     function resolveTokensPlain(rawText, varMap) {
@@ -9463,7 +9820,8 @@
 
     function renderIngredientsHtml(recipe, targetServings, smartEnabled, varContext = null) {
         const ctx = varContext || buildVariableContext(recipe, targetServings, smartEnabled);
-        const { varMap, rawRatio } = ctx;
+        const { varMap, rawRatio, glassInfo } = ctx;
+        const activeGlassInfo = glassInfo || getActiveGlassScaleInfo(recipe);
         let anySmartAdjusted = false;
         const { ingredients: effectiveIngredients } = getEffectiveRecipeView(recipe, varMap);
         const gRatio = appSettings.gochujangRatio;
@@ -9502,12 +9860,16 @@
                 ? `<span class="gochujang-adj-badge">🍸 도수 ${Math.round(gRatio * 100)}%</span>`
                 : '';
 
+            const glassBadgeHtml = (activeGlassInfo.isCustomSize && computed.isScaled)
+                ? `<span class="glass-adj-badge">${activeGlassInfo.std.icon} ${activeGlassInfo.activeMl}ml (${formatGlassRatioLabel(activeGlassInfo.glassRatio)})</span>`
+                : '';
+
             const addonBadgeHtml = ing.isAddon
                 ? `<span class="addon-ing-badge">➕ ${ing.addonTitle || '옵션 추가'}</span>`
                 : '';
 
             const resolvedNote = resolveTokensPlain(ing.rawNote || ing.note || '', varMap);
-            const rightBadges = [addonBadgeHtml, gochujangBadgeHtml, ratioDiffText].filter(Boolean).join(' ');
+            const rightBadges = [addonBadgeHtml, glassBadgeHtml, gochujangBadgeHtml, ratioDiffText].filter(Boolean).join(' ');
 
             const infoLines = [];
             if (nameSub) {
@@ -9526,7 +9888,7 @@
             const hasInfo = infoLines.length > 0;
             const ingKey = ing.varKey || `ing_${idx}`;
             const liClasses = [
-                ing.isAddon ? 'addon-ing-item' : ((isNonLinearAdjusted || (isGochujang && isGochujangCustom)) ? 'scaled-highlight' : ''),
+                ing.isAddon ? 'addon-ing-item' : ((computed.isScaled || isNonLinearAdjusted || (isGochujang && isGochujangCustom)) ? 'scaled-highlight' : ''),
                 hasInfo ? 'has-info' : ''
             ].filter(Boolean).join(' ');
 
@@ -9642,12 +10004,13 @@
             const stepMentionsGochujang = isGochujangCustom && /위스키|버번|스카치|럼|보드카|피치트리|아마레또|디사론노|코인트로|깔루아|깔바도스|드라이\s*진|데킬라/.test((stepBodyHtml || '') + ' ' + addonAdditionsHtml);
             let gochujangStepNoteHtml = '';
             if (stepMentionsGochujang && gochujangIng) {
+                const gGlassInfo = getActiveGlassScaleInfo(recipe);
                 const gComp = (gochujangIng.varKey && ctxMap.has(gochujangIng.varKey))
                     ? ctxMap.get(gochujangIng.varKey)
-                    : computeScaledEntry(gochujangIng, currentServings / (recipe.baseServings || 1), smartScaleEnabled, gRatio);
+                    : computeScaledEntry(gochujangIng, (currentServings / (recipe.baseServings || 1)) * gGlassInfo.glassRatio, smartScaleEnabled, gRatio);
                 gochujangStepNoteHtml = `
                     <div class="step-gochujang-note">
-                        🍸 알코올 도수 ${Math.round(gRatio * 100)}% 설정 반영됨 (${currentServings}잔 기준 <strong>${gComp.scaledAmt}</strong>)
+                        🍸 알코올 도수 ${Math.round(gRatio * 100)}%${gGlassInfo.isCustomSize ? ` · ${gGlassInfo.std.shortLabel} ${gGlassInfo.activeMl}ml` : ''} 반영됨 (<strong>${gComp.scaledAmt}</strong>)
                     </div>
                 `;
             }
@@ -9721,12 +10084,14 @@
             .replace(/^\*\s+\*\*검증\s*상태:\*\*[^\r\n]*\r?\n/gm, '')
             .replace(/\n###+\s*📌?\s*조리\s*내\s*계량\s*변수[\s\S]*?(?=\n###|\n---|\n##\s|$)/g, '\n');
 
-        // Update overview & ingredients headings to reflect targetServings
-        const servNote = Math.abs(targetServings - (recipe.baseServings || 1)) >= 0.01
-            ? `${targetServings}잔 기준 *(기본 ${recipe.baseServings}잔에서 자동 환산)*`
+        const glassInfo = getActiveGlassScaleInfo(recipe);
+        const glassSuffix = glassInfo.isCustomSize ? ` · ${glassInfo.std.shortLabel} ${glassInfo.activeMl}ml (${formatGlassRatioLabel(glassInfo.glassRatio)})` : '';
+        // Update overview & ingredients headings to reflect targetServings + glass size
+        const servNote = glassInfo.isCustomSize
+            ? `${targetServings}잔 · ${glassInfo.std.label} ${glassInfo.activeMl}ml 기준 *(표준 ${glassInfo.std.baseMl}ml 대비 ${formatGlassRatioLabel(glassInfo.glassRatio)})*`
             : `${targetServings}잔 기준`;
         md = md.replace(/^([*-]\s+\*\*(?:조리\s*분량|분량):\*\*)\s*[^\r\n]+/m, `$1 ${servNote}`);
-        md = md.replace(/^(##\s*🛒?\s*재료)[^\r\n]*/m, `$1 (${targetServings}잔 기준)`);
+        md = md.replace(/^(##\s*🛒?\s*재료)[^\r\n]*/m, `$1 (${targetServings}잔${glassSuffix} 기준)`);
         md = md.replace(/^(###+\s+Step\s*\d+\.\s*)\[(?:재료\s*손질|사전\s*손질|밑준비)\]\s*/gim, '$1🔪 [사전 재료 손질] ');
         md = md.replace(/^(####\s+)\[\s*Step\s*(\d+)\s*에\s*추가\s*\]\s*/gim, '$1➕ [Step $2 단계에 함께 진행] ');
         md = md.replace(/^(####\s+)\[\s*Step\s*(\d+)\s*다음\s*\]\s*/gim, '$1➕ [Step $2 직후 진행] ');
@@ -9801,8 +10166,123 @@
         updateServingPortion(currentServings);
     }
 
+    function formatGlassMetaBadgeHtml(recipe) {
+        const g = getActiveGlassScaleInfo(recipe);
+        if (!g.isCustomSize) {
+            return `${g.std.icon} <strong>글라스:</strong> ${g.std.label} (${g.activeMl}ml 표준)`;
+        }
+        return `${g.std.icon} <strong>글라스:</strong> <strong style="color:#0284C7;">${g.std.label} ${g.activeMl}ml</strong> <span style="font-size:0.82em; opacity:0.8;">(${formatGlassRatioLabel(g.glassRatio)})</span>`;
+    }
+
+    function buildModalGlassActionsHtml(g) {
+        const btns = [];
+        if (g.isUnsaved) {
+            btns.push(`<button type="button" class="glass-size-action-btn primary" onclick="saveCurrentModalGlassAsDefault()">💾 내 ${g.std.shortLabel} 기본값(${g.activeMl}ml) 저장</button>`);
+        }
+        if (g.isCustomSize) {
+            btns.push(`<button type="button" class="glass-size-action-btn" onclick="resetCurrentModalGlassToStandard()">↺ 표준(${g.std.baseMl}ml)</button>`);
+        }
+        return btns.join('');
+    }
+
+    function buildModalGlassControllerHtml(recipe) {
+        const g = getActiveGlassScaleInfo(recipe);
+        const actionsHtml = buildModalGlassActionsHtml(g);
+        return `
+            <div class="glass-size-inline-box" data-glass-code="${g.glassCode}">
+                <div class="glass-size-inline-header">
+                    <span class="glass-size-inline-label">
+                        ${g.std.icon} ${g.std.label} 사이즈:
+                        <strong id="modal-glass-readout" style="color:#0284C7;">${g.activeMl}ml</strong>
+                        <span id="modal-glass-ratio-pill" class="glass-size-ratio-pill ${g.isCustomSize ? 'is-custom' : ''}">${formatGlassRatioLabel(g.glassRatio)}</span>
+                    </span>
+                    <span style="font-size:0.73rem; font-weight:600; color:#475569;">표준 ${g.std.baseMl}ml 기준 비례 환산</span>
+                </div>
+                <div class="glass-size-chip-group">
+                    ${g.std.presets.map(pMl => `
+                        <button type="button" class="glass-size-chip ${g.activeMl === pMl ? 'active' : ''}" data-modal-glass-preset="${pMl}" onclick="setModalGlassSize(${pMl}, false)">
+                            ${pMl}ml${pMl === g.std.baseMl ? ' (표준)' : ''}
+                        </button>
+                    `).join('')}
+                </div>
+                <div class="glass-size-slider-row">
+                    <span style="font-size:0.74rem; font-weight:700; color:#0369A1;">${g.std.minMl}ml</span>
+                    <input id="modal-glass-slider" type="range" min="${g.std.minMl}" max="${g.std.maxMl}" step="${g.std.step}" value="${g.activeMl}" oninput="setModalGlassSize(this.value, true)" onchange="showToast('${g.std.icon} 글라스 사이즈가 ' + this.value + 'ml로 적용되었습니다!')">
+                    <span style="font-size:0.74rem; font-weight:700; color:#0369A1;">${g.std.maxMl}ml</span>
+                </div>
+                <div id="modal-glass-actions" class="glass-size-actions-row" style="${actionsHtml ? '' : 'display:none;'}">
+                    ${actionsHtml}
+                </div>
+            </div>
+        `;
+    }
+
+    function syncModalGlassControllerUI(recipe, fromSlider = false) {
+        const wrap = document.getElementById('modal-glass-controller');
+        if (!wrap) return;
+        const g = getActiveGlassScaleInfo(recipe);
+        const existingBox = wrap.querySelector('.glass-size-inline-box');
+        if (!existingBox || existingBox.getAttribute('data-glass-code') !== g.glassCode) {
+            wrap.innerHTML = buildModalGlassControllerHtml(recipe);
+            return;
+        }
+        const readout = document.getElementById('modal-glass-readout');
+        if (readout) readout.textContent = `${g.activeMl}ml`;
+        const ratioPill = document.getElementById('modal-glass-ratio-pill');
+        if (ratioPill) {
+            ratioPill.textContent = formatGlassRatioLabel(g.glassRatio);
+            ratioPill.classList.toggle('is-custom', g.isCustomSize);
+        }
+        const slider = document.getElementById('modal-glass-slider');
+        if (slider && !fromSlider) slider.value = g.activeMl;
+        wrap.querySelectorAll('[data-modal-glass-preset]').forEach(btn => {
+            const pMl = parseFloat(btn.getAttribute('data-modal-glass-preset'));
+            btn.classList.toggle('active', pMl === g.activeMl);
+        });
+        const actionsEl = document.getElementById('modal-glass-actions');
+        if (actionsEl) {
+            const actionsHtml = buildModalGlassActionsHtml(g);
+            actionsEl.innerHTML = actionsHtml;
+            actionsEl.style.display = actionsHtml ? 'flex' : 'none';
+        }
+    }
+
+    function setModalGlassSize(newMl, fromSlider = false) {
+        const recipe = allRecipes.find(r => r.id === activeRecipeId);
+        if (!recipe) return;
+        const std = getGlassSizeStandard(getEffectiveGlassCode(recipe));
+        const parsed = parseFloat(newMl);
+        if (isNaN(parsed)) return;
+        const stepped = Math.round(parsed / std.step) * std.step;
+        currentGlassMl = Math.max(std.minMl, Math.min(std.maxMl, stepped));
+        updateServingPortion(1, fromSlider);
+        if (!fromSlider) {
+            const ratio = currentGlassMl / std.baseMl;
+            showToast(`${std.icon} ${std.shortLabel} ${currentGlassMl}ml (${formatGlassRatioLabel(ratio)}) 기준으로 재료를 환산했습니다!`);
+        }
+    }
+
+    function saveCurrentModalGlassAsDefault() {
+        const recipe = allRecipes.find(r => r.id === activeRecipeId);
+        if (!recipe) return;
+        const g = getActiveGlassScaleInfo(recipe);
+        setGlassSizeForType(g.glassCode, g.activeMl, false, false);
+        syncModalGlassControllerUI(recipe, false);
+    }
+
+    function resetCurrentModalGlassToStandard() {
+        const recipe = allRecipes.find(r => r.id === activeRecipeId);
+        if (!recipe) return;
+        const std = getGlassSizeStandard(getEffectiveGlassCode(recipe));
+        setModalGlassSize(std.baseMl, false);
+    }
+
     function selectVariationMode(modeId) {
         activeVariationMode = modeId;
+        const recipe = allRecipes.find(r => r.id === activeRecipeId);
+        if (recipe) {
+            currentGlassMl = getSavedGlassSize(getEffectiveGlassCode(recipe));
+        }
         refreshModalVariationSections();
     }
 
@@ -9815,7 +10295,7 @@
         refreshModalVariationSections();
     }
 
-    function updateServingPortion(newServings) {
+    function updateServingPortion(newServings, fromGlassSlider = false) {
         const recipe = allRecipes.find(r => r.id === activeRecipeId);
         if (!recipe) return;
 
@@ -9836,9 +10316,13 @@
             chip.classList.toggle('active', Math.abs(val - currentServings) < 0.01);
         });
 
-        // Single-source-of-truth variable context for current N servings
+        // Sync glass size controller UI (preserving slider focus when dragging)
+        syncModalGlassControllerUI(recipe, fromGlassSlider);
+
+        // Single-source-of-truth variable context for current glass size & servings
         const varContext = buildVariableContext(recipe, currentServings, smartScaleEnabled);
         const { itemsHtml, anySmartAdjusted, rawRatio, varMap } = renderIngredientsHtml(recipe, currentServings, smartScaleEnabled, varContext);
+        const glassInfo = varContext.glassInfo || getActiveGlassScaleInfo(recipe);
 
         // 1) Top modal title + meta badge & section headers
         const modalHeaderBox = document.getElementById('modal-recipe-header-box');
@@ -9847,12 +10331,17 @@
         }
         const servMetaEl = document.getElementById('modal-servings-meta');
         if (servMetaEl) servMetaEl.innerHTML = formatServingsMetaBadgeHtml(recipe, currentServings);
+        const glassMetaEl = document.getElementById('modal-glass-meta');
+        if (glassMetaEl) glassMetaEl.innerHTML = formatGlassMetaBadgeHtml(recipe);
 
         const pct = Math.round(appSettings.gochujangRatio * 100);
         const strengthBadge = pct !== 100 ? ` · 도수 ${pct}%` : '';
+        const glassPillLabel = glassInfo.isCustomSize
+            ? `${glassInfo.std.icon} ${glassInfo.std.shortLabel} ${glassInfo.activeMl}ml (${formatGlassRatioLabel(glassInfo.glassRatio)})`
+            : `${glassInfo.std.icon} ${glassInfo.std.shortLabel} ${glassInfo.activeMl}ml`;
         const ingHeadingEl = document.getElementById('modal-ingredients-heading');
         if (ingHeadingEl) {
-            ingHeadingEl.innerHTML = `🛒 필요 재료 <span class="section-serving-pill">1잔 기준${strengthBadge}</span>`;
+            ingHeadingEl.innerHTML = `🛒 필요 재료 <span class="section-serving-pill">${glassPillLabel}${strengthBadge}</span>`;
         }
         const stepsHeadingEl = document.getElementById('modal-steps-heading');
         if (stepsHeadingEl) {
@@ -9975,10 +10464,12 @@
             activeVariationMode = validInitialMode || 'base';
             activeAddonIds = new Set();
             currentServings = recipe.baseServings || 1;
+            currentGlassMl = getSavedGlassSize(getEffectiveGlassCode(recipe));
             startRecipeViewTracker(id);
         } else if (validInitialMode) {
             activeVariationMode = validInitialMode;
             activeAddonIds = new Set();
+            currentGlassMl = getSavedGlassSize(getEffectiveGlassCode(recipe));
         }
 
         const varContext = buildVariableContext(recipe, currentServings, smartScaleEnabled);
@@ -10041,7 +10532,7 @@
 
             <div class="recipe-meta">
                 <span id="modal-servings-meta">${formatServingsMetaBadgeHtml(recipe, currentServings)}</span>
-                <span>${getGlassIcon(recipe.glassType)} <strong>글라스:</strong> ${recipe.glassType || '하이볼 글라스'}</span>
+                <span id="modal-glass-meta">${formatGlassMetaBadgeHtml(recipe)}</span>
                 <span>🕒 <strong>소요시간:</strong> ${recipe.time}</span>
                 <span>📊 <strong>난이도:</strong> ${recipe.difficulty}</span>
                 <span>🍽️ <strong>분류:</strong> ${recipe.category}</span>
@@ -10049,14 +10540,17 @@
 
             ${variationSelectorHtml}
 
-            <!-- ALCOHOL STRENGTH & JIGGER UNIT CONTROLLER (잔수 조절 제거 · 도수 및 지거 계량 전용) -->
+            <!-- GLASS SIZE, ALCOHOL STRENGTH & JIGGER UNIT CONTROLLER -->
             ${(recipe.ingredients.length > 0 || hasVariations) ? `
             <div class="serving-calculator-card">
                 <div class="serving-top-row">
                     <div class="serving-title-group">
-                        <h4>🍸 알코올 도수(기주 비율) & 지거 계량 설정</h4>
-                        <span class="serving-base-hint">1잔 기준 · 도수나 지거 규격 변경 시 아래 재료와 제조 순서의 분량이 즉시 바뀝니다</span>
+                        <h4>🥂 글라스 사이즈 · 알코올 도수 · 지거 계량</h4>
+                        <span class="serving-base-hint">내 글라스 용량에 맞춰 모든 액체·얼음 양이 비례 환산되며, 도수(%)와 함께 즉시 반영됩니다</span>
                     </div>
+                </div>
+                <div id="modal-glass-controller">
+                    ${buildModalGlassControllerHtml(recipe)}
                 </div>
                 <div class="gochujang-inline-bar" style="margin-top:0.65rem; padding-top:0.65rem;">
                     <span class="gochujang-inline-label">🍸 알코올 도수(기주량): <strong id="modal-strength-readout" style="color:#DC2626;">${Math.round(appSettings.gochujangRatio * 100)}%</strong></span>
