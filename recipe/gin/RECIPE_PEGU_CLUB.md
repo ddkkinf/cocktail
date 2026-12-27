@@ -2,7 +2,7 @@
 
 1920년대 미얀마(버마) 양곤의 전설적인 사교 클럽에서 탄생해 《사보이 칵테일 북》에 오른 **페구 클럽(Pegu Club)**! 보유하신 **드라이 진 + 코인트로 + 라임즙**으로 만드는 마가리타의 진(Gin) 사촌 같은 드라이·시트러스 명작입니다.
 
-![페구 클럽 (Pegu Club) 완성 일러스트](../../docs/images/recipes/pegu-club-hero.svg)
+![페구 클럽 (Pegu Club) 완성 사진](../../docs/images/recipes/pegu-club-hero.jpg)
 
 ---
 

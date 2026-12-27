@@ -2,7 +2,7 @@
 
 클래식 아마레또 사워에 **달콤한 오렌지 주스**를 더해 과일 풍미를 2배로 끌어올린 **아마레또 스톤 사워(Amaretto Stone Sour)**! 보유하신 **디사론노 + 레몬즙 + 오렌지 주스**로 만드는 디저트처럼 매끄러운 시트러스 아몬드 칵테일입니다.
 
-![아마레또 스톤 사워 (Amaretto Stone Sour) 완성 일러스트](../../docs/images/recipes/amaretto-stone-sour-hero.svg)
+![아마레또 스톤 사워 (Amaretto Stone Sour) 완성 사진](../../docs/images/recipes/amaretto-stone-sour-hero.jpg)
 
 ---
 

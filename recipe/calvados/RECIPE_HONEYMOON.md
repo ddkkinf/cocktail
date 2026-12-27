@@ -2,7 +2,7 @@
 
 1917년 휴고 엔슬린의 《믹스드 드링크 레시피》에 처음 등장한 로맨틱한 빈티지 클래식 **허니문 칵테일(Honeymoon Cocktail)**! **깔바도스 + 코인트로 + 레몬즙 + 베네딕틴(또는 홈바 꿀시럽·디사론노)**으로 완성하는 우아한 사과 브랜디 숏드링크입니다.
 
-![허니문 칵테일 (Honeymoon Cocktail) 완성 일러스트](../../docs/images/recipes/honeymoon-hero.svg)
+![허니문 칵테일 (Honeymoon Cocktail) 완성 사진](../../docs/images/recipes/honeymoon-hero.jpg)
 
 ---
 

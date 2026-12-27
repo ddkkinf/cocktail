@@ -2,7 +2,7 @@
 
 1930년 해리 크래독의 《사보이 칵테일 북》에 수록된 오리지널 클래식 **깔바도스 칵테일(Calvados Cocktail)**! 보유하신 **깔바도스 + 코인트로 + 오렌지 주스** 3가지 핵심 재료만으로 구운 사과와 상큼한 오렌지가 어우러지는 황금빛 숏드링크를 완성합니다.
 
-![깔바도스 칵테일 (Calvados Cocktail) 완성 일러스트](../../docs/images/recipes/calvados-cocktail-hero.svg)
+![깔바도스 칵테일 (Calvados Cocktail) 완성 사진](../../docs/images/recipes/calvados-cocktail-hero.jpg)
 
 ---
 

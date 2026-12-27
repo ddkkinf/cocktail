@@ -2,7 +2,7 @@
 
 제1차 세계대전 프랑스 75mm 야포에서 이름을 따온 **IBA 공식 컨템포러리 클래식 프렌치 75(French 75)**! 드라이 진, 생레몬즙, 심플시럽에 스파클링 와인(샴페인)을 채워 우아하지만 묵직한 한 방이 있는 축배 칵테일입니다.
 
-![프렌치 75 (French 75) 완성 일러스트](../../docs/images/recipes/french-75-hero.svg)
+![프렌치 75 (French 75) 완성 사진](../../docs/images/recipes/french-75-hero.jpg)
 
 ---
 

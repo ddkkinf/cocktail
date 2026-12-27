@@ -2,7 +2,7 @@
 
 진(Gin)과 생민트가 만나는 가장 세련된 클래식 칵테일! '진 버전 모히또'로 불리는 금주법 시대 명작 **사우스사이드(Southside · 기본)**부터, 탄산수를 더한 청량한 **사우스사이드 피즈**, 진저에일과 민트가 폭발하는 모던 클래식 **진-진 뮬(Gin-Gin Mule)**, 그리고 진과 오렌지 주스로 만드는 **오렌지 블로썸(Orange Blossom)**까지 한 번에 지원하는 레시피입니다.
 
-![사우스사이드 완성 일러스트](../../docs/images/recipes/southside-hero.svg)
+![사우스사이드 완성 사진](../../docs/images/recipes/southside-hero.jpg)
 
 ---
 

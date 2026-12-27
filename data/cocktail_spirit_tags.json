@@ -2,17 +2,17 @@
   "schema_version": 3,
   "table": "cocktail_spirit_tags",
   "description": "칵테일-기주 태그 매핑 테이블 (FK: cocktail_id -> master_cocktails.id, spirit_id -> master_ingredients.id)",
-  "generated_at": "2026-12-20T14:23:28.621Z",
+  "generated_at": "2026-12-27T04:57:44.093Z",
   "rows": [
     {
-      "id": "calvados-cocktail::calvados",
+      "id": "calvados-cocktail-hero.jpg::calvados",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
       "spirit_id": "calvados",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "calvados-cocktail::cointreau",
+      "id": "calvados-cocktail-hero.jpg::cointreau",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
       "spirit_id": "cointreau",
       "is_primary": false,
@@ -40,21 +40,21 @@
       "scope": "base"
     },
     {
-      "id": "calvados-sidecar::calvados",
+      "id": "calvados-sidecar-hero.jpg::calvados",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
       "spirit_id": "calvados",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "calvados-sidecar::cointreau",
+      "id": "calvados-sidecar-hero.jpg::cointreau",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
       "spirit_id": "cointreau",
       "is_primary": false,
       "scope": "base"
     },
     {
-      "id": "calvados-sidecar::amaretto",
+      "id": "calvados-sidecar-hero.jpg::amaretto",
       "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
       "spirit_id": "amaretto",
       "is_primary": false,
@@ -82,28 +82,28 @@
       "scope": "variant"
     },
     {
-      "id": "honeymoon::calvados",
+      "id": "honeymoon-hero.jpg::calvados",
       "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
       "spirit_id": "calvados",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "honeymoon::cointreau",
+      "id": "honeymoon-hero.jpg::cointreau",
       "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
       "spirit_id": "cointreau",
       "is_primary": false,
       "scope": "base"
     },
     {
-      "id": "honeymoon::amaretto",
+      "id": "honeymoon-hero.jpg::amaretto",
       "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
       "spirit_id": "amaretto",
       "is_primary": false,
       "scope": "variant"
     },
     {
-      "id": "honeymoon::benedictine",
+      "id": "honeymoon-hero.jpg::benedictine",
       "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
       "spirit_id": "benedictine",
       "is_primary": false,
@@ -117,35 +117,35 @@
       "scope": "base"
     },
     {
-      "id": "french-75::gin",
+      "id": "french-75-hero.jpg::gin",
       "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
       "spirit_id": "gin",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "french-75::sparkling_wine",
+      "id": "french-75-hero.jpg::sparkling_wine",
       "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
       "spirit_id": "sparkling_wine",
       "is_primary": false,
       "scope": "base"
     },
     {
-      "id": "gin-basil-smash::gin",
+      "id": "gin-basil-smash-hero.jpg::gin",
       "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
       "spirit_id": "gin",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "gin-fizz::gin",
+      "id": "gin-fizz-hero.jpg::gin",
       "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
       "spirit_id": "gin",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "gin-tonic::gin",
+      "id": "gin-tonic-hero.jpg::gin",
       "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
       "spirit_id": "gin",
       "is_primary": true,
@@ -180,42 +180,42 @@
       "scope": "base"
     },
     {
-      "id": "pegu-club::gin",
+      "id": "pegu-club-hero.jpg::gin",
       "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
       "spirit_id": "gin",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "pegu-club::cointreau",
+      "id": "pegu-club-hero.jpg::cointreau",
       "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
       "spirit_id": "cointreau",
       "is_primary": false,
       "scope": "base"
     },
     {
-      "id": "southside::gin",
+      "id": "southside-hero.jpg::gin",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
       "spirit_id": "gin",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "southside::cointreau",
+      "id": "southside-hero.jpg::cointreau",
       "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
       "spirit_id": "cointreau",
       "is_primary": false,
       "scope": "variant"
     },
     {
-      "id": "white-lady::gin",
+      "id": "white-lady-hero.jpg::gin",
       "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
       "spirit_id": "gin",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "white-lady::cointreau",
+      "id": "white-lady-hero.jpg::cointreau",
       "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
       "spirit_id": "cointreau",
       "is_primary": false,
@@ -236,7 +236,7 @@
       "scope": "variant"
     },
     {
-      "id": "amaretto-stone-sour::amaretto",
+      "id": "amaretto-stone-sour-hero.jpg::amaretto",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
       "spirit_id": "amaretto",
       "is_primary": true,

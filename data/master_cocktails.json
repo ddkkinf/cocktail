@@ -2,7 +2,7 @@
   "schema_version": 3,
   "table": "master_cocktails",
   "description": "앱 표시 칵테일 마스터 테이블 (data/published_cocktails.json의 enabled=true 항목만 발행)",
-  "generated_at": "2026-12-20T14:23:28.621Z",
+  "generated_at": "2026-12-27T04:57:44.093Z",
   "glass_types": [
     {
       "code": "highball",
@@ -1401,7 +1401,7 @@
     },
     {
       "id": "recipe/gin/RECIPE_GIN_FIZZ.md",
-      "slug": "gin-fizz",
+      "slug": "gin-fizz-hero.jpg",
       "collected_id": "iba:gin-fizz",
       "origin": "iba_official",
       "iba_category": "The Unforgettables",
@@ -1434,7 +1434,7 @@
       "prep_time": "약 3분",
       "difficulty": "쉬움",
       "abv_label": "약 13% ABV",
-      "hero_image": "./images/recipes/gin-fizz-hero.svg",
+      "hero_image": "./images/recipes/gin-fizz-hero.jpg",
       "recipe_path": "recipe/gin/RECIPE_GIN_FIZZ.md",
       "variants": [
         {
@@ -1459,7 +1459,7 @@
     },
     {
       "id": "recipe/gin/RECIPE_GIN_TONIC.md",
-      "slug": "gin-tonic",
+      "slug": "gin-tonic-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -1493,7 +1493,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "약 10% ABV",
-      "hero_image": "./images/recipes/gin-tonic-hero.svg",
+      "hero_image": "./images/recipes/gin-tonic-hero.jpg",
       "recipe_path": "recipe/gin/RECIPE_GIN_TONIC.md",
       "variants": [
         {
@@ -2104,7 +2104,7 @@
     },
     {
       "id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
-      "slug": "calvados-sidecar",
+      "slug": "calvados-sidecar-hero.jpg",
       "collected_id": "iba:sidecar",
       "origin": "iba_official",
       "iba_category": "The Unforgettables",
@@ -2145,7 +2145,7 @@
       "prep_time": "약 3분",
       "difficulty": "보통",
       "abv_label": "약 24% ABV",
-      "hero_image": "./images/recipes/calvados-sidecar-hero.svg",
+      "hero_image": "./images/recipes/calvados-sidecar-hero.jpg",
       "recipe_path": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
       "variants": [
         {
@@ -2176,7 +2176,7 @@
     },
     {
       "id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
-      "slug": "calvados-cocktail",
+      "slug": "calvados-cocktail-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -2211,7 +2211,7 @@
       "prep_time": "약 3분",
       "difficulty": "쉬움",
       "abv_label": "약 18% ABV",
-      "hero_image": "./images/recipes/calvados-cocktail-hero.svg",
+      "hero_image": "./images/recipes/calvados-cocktail-hero.jpg",
       "recipe_path": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
       "variants": [
         {
@@ -2513,7 +2513,7 @@
     },
     {
       "id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-      "slug": "southside",
+      "slug": "southside-hero.jpg",
       "collected_id": "iba:south-side",
       "origin": "iba_official",
       "iba_category": "New Era Drinks",
@@ -2550,7 +2550,7 @@
       "prep_time": "약 3분",
       "difficulty": "쉬움",
       "abv_label": "",
-      "hero_image": "./images/recipes/southside-hero.svg",
+      "hero_image": "./images/recipes/southside-hero.jpg",
       "recipe_path": "recipe/gin/RECIPE_SOUTHSIDE.md",
       "variants": [
         {
@@ -2767,7 +2767,7 @@
     },
     {
       "id": "recipe/gin/RECIPE_PEGU_CLUB.md",
-      "slug": "pegu-club",
+      "slug": "pegu-club-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -2803,7 +2803,7 @@
       "prep_time": "약 3분",
       "difficulty": "쉬움",
       "abv_label": "약 24% ABV",
-      "hero_image": "./images/recipes/pegu-club-hero.svg",
+      "hero_image": "./images/recipes/pegu-club-hero.jpg",
       "recipe_path": "recipe/gin/RECIPE_PEGU_CLUB.md",
       "variants": [
         {
@@ -2822,7 +2822,7 @@
     },
     {
       "id": "recipe/gin/RECIPE_FRENCH_75.md",
-      "slug": "french-75",
+      "slug": "french-75-hero.jpg",
       "collected_id": "iba:french-75",
       "origin": "iba_official",
       "iba_category": "Contemporary Classics",
@@ -2857,7 +2857,7 @@
       "prep_time": "약 3분",
       "difficulty": "쉬움",
       "abv_label": "약 15% ABV",
-      "hero_image": "./images/recipes/french-75-hero.svg",
+      "hero_image": "./images/recipes/french-75-hero.jpg",
       "recipe_path": "recipe/gin/RECIPE_FRENCH_75.md",
       "variants": [
         {
@@ -2927,7 +2927,7 @@
     },
     {
       "id": "recipe/calvados/RECIPE_HONEYMOON.md",
-      "slug": "honeymoon",
+      "slug": "honeymoon-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -2965,7 +2965,7 @@
       "prep_time": "약 3분",
       "difficulty": "보통",
       "abv_label": "약 22% ABV",
-      "hero_image": "./images/recipes/honeymoon-hero.svg",
+      "hero_image": "./images/recipes/honeymoon-hero.jpg",
       "recipe_path": "recipe/calvados/RECIPE_HONEYMOON.md",
       "variants": [
         {
@@ -2984,7 +2984,7 @@
     },
     {
       "id": "recipe/gin/RECIPE_WHITE_LADY.md",
-      "slug": "white-lady",
+      "slug": "white-lady-hero.jpg",
       "collected_id": "iba:white-lady",
       "origin": "iba_official",
       "iba_category": "The Unforgettables",
@@ -3020,7 +3020,7 @@
       "prep_time": "약 3분",
       "difficulty": "보통",
       "abv_label": "약 23% ABV",
-      "hero_image": "./images/recipes/white-lady-hero.svg",
+      "hero_image": "./images/recipes/white-lady-hero.jpg",
       "recipe_path": "recipe/gin/RECIPE_WHITE_LADY.md",
       "variants": [
         {
@@ -3849,7 +3849,7 @@
     },
     {
       "id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
-      "slug": "amaretto-stone-sour",
+      "slug": "amaretto-stone-sour-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -3881,7 +3881,7 @@
       "prep_time": "약 3분",
       "difficulty": "쉬움",
       "abv_label": "약 11% ABV",
-      "hero_image": "./images/recipes/amaretto-stone-sour-hero.svg",
+      "hero_image": "./images/recipes/amaretto-stone-sour-hero.jpg",
       "recipe_path": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
       "variants": [
         {
@@ -4018,7 +4018,7 @@
     },
     {
       "id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
-      "slug": "gin-basil-smash",
+      "slug": "gin-basil-smash-hero.jpg",
       "collected_id": "iba:gin-basil-smash",
       "origin": "iba_official",
       "iba_category": "New Era Drinks",
@@ -4051,7 +4051,7 @@
       "prep_time": "약 3분",
       "difficulty": "보통",
       "abv_label": "약 20% ABV",
-      "hero_image": "./images/recipes/gin-basil-smash-hero.svg",
+      "hero_image": "./images/recipes/gin-basil-smash-hero.jpg",
       "recipe_path": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
       "variants": [
         {

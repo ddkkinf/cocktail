@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-20T14:23:28.621Z",
-  "db_hash": "77ac61da4f7c",
+  "generated_at": "2026-12-27T04:57:44.093Z",
+  "db_hash": "c06707316f59",
   "ingredient_categories": [
     {
       "code": "spirit",
@@ -6122,7 +6122,7 @@
       },
       {
         "id": "recipe/gin/RECIPE_GIN_FIZZ.md",
-        "slug": "gin-fizz",
+        "slug": "gin-fizz-hero.jpg",
         "collected_id": "iba:gin-fizz",
         "origin": "iba_official",
         "iba_category": "The Unforgettables",
@@ -6155,7 +6155,7 @@
         "prep_time": "약 3분",
         "difficulty": "쉬움",
         "abv_label": "약 13% ABV",
-        "hero_image": "./images/recipes/gin-fizz-hero.svg",
+        "hero_image": "./images/recipes/gin-fizz-hero.jpg",
         "recipe_path": "recipe/gin/RECIPE_GIN_FIZZ.md",
         "variants": [
           {
@@ -6180,7 +6180,7 @@
       },
       {
         "id": "recipe/gin/RECIPE_GIN_TONIC.md",
-        "slug": "gin-tonic",
+        "slug": "gin-tonic-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -6214,7 +6214,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "약 10% ABV",
-        "hero_image": "./images/recipes/gin-tonic-hero.svg",
+        "hero_image": "./images/recipes/gin-tonic-hero.jpg",
         "recipe_path": "recipe/gin/RECIPE_GIN_TONIC.md",
         "variants": [
           {
@@ -6825,7 +6825,7 @@
       },
       {
         "id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
-        "slug": "calvados-sidecar",
+        "slug": "calvados-sidecar-hero.jpg",
         "collected_id": "iba:sidecar",
         "origin": "iba_official",
         "iba_category": "The Unforgettables",
@@ -6866,7 +6866,7 @@
         "prep_time": "약 3분",
         "difficulty": "보통",
         "abv_label": "약 24% ABV",
-        "hero_image": "./images/recipes/calvados-sidecar-hero.svg",
+        "hero_image": "./images/recipes/calvados-sidecar-hero.jpg",
         "recipe_path": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "variants": [
           {
@@ -6897,7 +6897,7 @@
       },
       {
         "id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
-        "slug": "calvados-cocktail",
+        "slug": "calvados-cocktail-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -6932,7 +6932,7 @@
         "prep_time": "약 3분",
         "difficulty": "쉬움",
         "abv_label": "약 18% ABV",
-        "hero_image": "./images/recipes/calvados-cocktail-hero.svg",
+        "hero_image": "./images/recipes/calvados-cocktail-hero.jpg",
         "recipe_path": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
         "variants": [
           {
@@ -7234,7 +7234,7 @@
       },
       {
         "id": "recipe/gin/RECIPE_SOUTHSIDE.md",
-        "slug": "southside",
+        "slug": "southside-hero.jpg",
         "collected_id": "iba:south-side",
         "origin": "iba_official",
         "iba_category": "New Era Drinks",
@@ -7271,7 +7271,7 @@
         "prep_time": "약 3분",
         "difficulty": "쉬움",
         "abv_label": "",
-        "hero_image": "./images/recipes/southside-hero.svg",
+        "hero_image": "./images/recipes/southside-hero.jpg",
         "recipe_path": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variants": [
           {
@@ -7488,7 +7488,7 @@
       },
       {
         "id": "recipe/gin/RECIPE_PEGU_CLUB.md",
-        "slug": "pegu-club",
+        "slug": "pegu-club-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -7524,7 +7524,7 @@
         "prep_time": "약 3분",
         "difficulty": "쉬움",
         "abv_label": "약 24% ABV",
-        "hero_image": "./images/recipes/pegu-club-hero.svg",
+        "hero_image": "./images/recipes/pegu-club-hero.jpg",
         "recipe_path": "recipe/gin/RECIPE_PEGU_CLUB.md",
         "variants": [
           {
@@ -7543,7 +7543,7 @@
       },
       {
         "id": "recipe/gin/RECIPE_FRENCH_75.md",
-        "slug": "french-75",
+        "slug": "french-75-hero.jpg",
         "collected_id": "iba:french-75",
         "origin": "iba_official",
         "iba_category": "Contemporary Classics",
@@ -7578,7 +7578,7 @@
         "prep_time": "약 3분",
         "difficulty": "쉬움",
         "abv_label": "약 15% ABV",
-        "hero_image": "./images/recipes/french-75-hero.svg",
+        "hero_image": "./images/recipes/french-75-hero.jpg",
         "recipe_path": "recipe/gin/RECIPE_FRENCH_75.md",
         "variants": [
           {
@@ -7648,7 +7648,7 @@
       },
       {
         "id": "recipe/calvados/RECIPE_HONEYMOON.md",
-        "slug": "honeymoon",
+        "slug": "honeymoon-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -7686,7 +7686,7 @@
         "prep_time": "약 3분",
         "difficulty": "보통",
         "abv_label": "약 22% ABV",
-        "hero_image": "./images/recipes/honeymoon-hero.svg",
+        "hero_image": "./images/recipes/honeymoon-hero.jpg",
         "recipe_path": "recipe/calvados/RECIPE_HONEYMOON.md",
         "variants": [
           {
@@ -7705,7 +7705,7 @@
       },
       {
         "id": "recipe/gin/RECIPE_WHITE_LADY.md",
-        "slug": "white-lady",
+        "slug": "white-lady-hero.jpg",
         "collected_id": "iba:white-lady",
         "origin": "iba_official",
         "iba_category": "The Unforgettables",
@@ -7741,7 +7741,7 @@
         "prep_time": "약 3분",
         "difficulty": "보통",
         "abv_label": "약 23% ABV",
-        "hero_image": "./images/recipes/white-lady-hero.svg",
+        "hero_image": "./images/recipes/white-lady-hero.jpg",
         "recipe_path": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variants": [
           {
@@ -8570,7 +8570,7 @@
       },
       {
         "id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
-        "slug": "amaretto-stone-sour",
+        "slug": "amaretto-stone-sour-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -8602,7 +8602,7 @@
         "prep_time": "약 3분",
         "difficulty": "쉬움",
         "abv_label": "약 11% ABV",
-        "hero_image": "./images/recipes/amaretto-stone-sour-hero.svg",
+        "hero_image": "./images/recipes/amaretto-stone-sour-hero.jpg",
         "recipe_path": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
         "variants": [
           {
@@ -8739,7 +8739,7 @@
       },
       {
         "id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
-        "slug": "gin-basil-smash",
+        "slug": "gin-basil-smash-hero.jpg",
         "collected_id": "iba:gin-basil-smash",
         "origin": "iba_official",
         "iba_category": "New Era Drinks",
@@ -8772,7 +8772,7 @@
         "prep_time": "약 3분",
         "difficulty": "보통",
         "abv_label": "약 20% ABV",
-        "hero_image": "./images/recipes/gin-basil-smash-hero.svg",
+        "hero_image": "./images/recipes/gin-basil-smash-hero.jpg",
         "recipe_path": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
         "variants": [
           {
@@ -8963,7 +8963,7 @@
     ],
     "cocktail_ingredients": [
       {
-        "id": "calvados-cocktail::base::calvados",
+        "id": "calvados-cocktail-hero.jpg::base::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
         "variant_id": "base",
         "ingredient_id": "calvados",
@@ -8974,7 +8974,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-cocktail::base::cointreau",
+        "id": "calvados-cocktail-hero.jpg::base::cointreau",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
         "variant_id": "base",
         "ingredient_id": "cointreau",
@@ -8985,7 +8985,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-cocktail::base::orange_juice",
+        "id": "calvados-cocktail-hero.jpg::base::orange_juice",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
         "variant_id": "base",
         "ingredient_id": "orange_juice",
@@ -8996,7 +8996,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-cocktail::base::bitters",
+        "id": "calvados-cocktail-hero.jpg::base::bitters",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
         "variant_id": "base",
         "ingredient_id": "bitters",
@@ -9007,7 +9007,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-cocktail::mode_0::apple_juice",
+        "id": "calvados-cocktail-hero.jpg::mode_0::apple_juice",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
         "variant_id": "mode_0",
         "ingredient_id": "apple_juice",
@@ -9018,7 +9018,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-cocktail::mode_0::orange_juice",
+        "id": "calvados-cocktail-hero.jpg::mode_0::orange_juice",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
         "variant_id": "mode_0",
         "ingredient_id": "orange_juice",
@@ -9029,7 +9029,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-cocktail::mode_0::lemon",
+        "id": "calvados-cocktail-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -9308,7 +9308,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-sidecar::base::calvados",
+        "id": "calvados-sidecar-hero.jpg::base::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "variant_id": "base",
         "ingredient_id": "calvados",
@@ -9319,7 +9319,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-sidecar::base::cointreau",
+        "id": "calvados-sidecar-hero.jpg::base::cointreau",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "variant_id": "base",
         "ingredient_id": "cointreau",
@@ -9330,7 +9330,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-sidecar::base::lemon",
+        "id": "calvados-sidecar-hero.jpg::base::lemon",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -9341,7 +9341,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-sidecar::base::sugar_syrup",
+        "id": "calvados-sidecar-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -9352,7 +9352,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-sidecar::mode_0::calvados",
+        "id": "calvados-sidecar-hero.jpg::mode_0::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "variant_id": "mode_0",
         "ingredient_id": "calvados",
@@ -9363,7 +9363,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-sidecar::mode_0::amaretto",
+        "id": "calvados-sidecar-hero.jpg::mode_0::amaretto",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "variant_id": "mode_0",
         "ingredient_id": "amaretto",
@@ -9374,7 +9374,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-sidecar::mode_1::calvados",
+        "id": "calvados-sidecar-hero.jpg::mode_1::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "variant_id": "mode_1",
         "ingredient_id": "calvados",
@@ -9385,7 +9385,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "calvados-sidecar::mode_1::lemon",
+        "id": "calvados-sidecar-hero.jpg::mode_1::lemon",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "variant_id": "mode_1",
         "ingredient_id": "lemon",
@@ -9398,7 +9398,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-sidecar::mode_1::ginger_ale",
+        "id": "calvados-sidecar-hero.jpg::mode_1::ginger_ale",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "variant_id": "mode_1",
         "ingredient_id": "ginger_ale",
@@ -9412,7 +9412,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-sidecar::mode_2::apple_juice",
+        "id": "calvados-sidecar-hero.jpg::mode_2::apple_juice",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "variant_id": "mode_2",
         "ingredient_id": "apple_juice",
@@ -9423,7 +9423,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-sidecar::mode_2::orange_juice",
+        "id": "calvados-sidecar-hero.jpg::mode_2::orange_juice",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "variant_id": "mode_2",
         "ingredient_id": "orange_juice",
@@ -9434,7 +9434,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-sidecar::mode_2::lemon",
+        "id": "calvados-sidecar-hero.jpg::mode_2::lemon",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "variant_id": "mode_2",
         "ingredient_id": "lemon",
@@ -9445,7 +9445,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "calvados-sidecar::mode_2::sugar_syrup",
+        "id": "calvados-sidecar-hero.jpg::mode_2::sugar_syrup",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "variant_id": "mode_2",
         "ingredient_id": "sugar_syrup",
@@ -9590,7 +9590,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "honeymoon::base::calvados",
+        "id": "honeymoon-hero.jpg::base::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
         "variant_id": "base",
         "ingredient_id": "calvados",
@@ -9601,7 +9601,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "honeymoon::base::benedictine",
+        "id": "honeymoon-hero.jpg::base::benedictine",
         "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
         "variant_id": "base",
         "ingredient_id": "benedictine",
@@ -9612,7 +9612,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "honeymoon::base::cointreau",
+        "id": "honeymoon-hero.jpg::base::cointreau",
         "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
         "variant_id": "base",
         "ingredient_id": "cointreau",
@@ -9623,7 +9623,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "honeymoon::base::lemon",
+        "id": "honeymoon-hero.jpg::base::lemon",
         "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -9634,7 +9634,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "honeymoon::mode_0::calvados",
+        "id": "honeymoon-hero.jpg::mode_0::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
         "variant_id": "mode_0",
         "ingredient_id": "calvados",
@@ -9645,7 +9645,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "honeymoon::mode_0::cointreau",
+        "id": "honeymoon-hero.jpg::mode_0::cointreau",
         "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
         "variant_id": "mode_0",
         "ingredient_id": "cointreau",
@@ -9656,7 +9656,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "honeymoon::mode_0::amaretto",
+        "id": "honeymoon-hero.jpg::mode_0::amaretto",
         "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
         "variant_id": "mode_0",
         "ingredient_id": "amaretto",
@@ -9667,7 +9667,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "honeymoon::mode_0::honey",
+        "id": "honeymoon-hero.jpg::mode_0::honey",
         "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
         "variant_id": "mode_0",
         "ingredient_id": "honey",
@@ -9678,7 +9678,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "honeymoon::mode_0::lemon",
+        "id": "honeymoon-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -9766,7 +9766,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "french-75::base::gin",
+        "id": "french-75-hero.jpg::base::gin",
         "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
         "variant_id": "base",
         "ingredient_id": "gin",
@@ -9777,7 +9777,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "french-75::base::lemon",
+        "id": "french-75-hero.jpg::base::lemon",
         "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -9788,7 +9788,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "french-75::base::sugar_syrup",
+        "id": "french-75-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -9799,7 +9799,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "french-75::base::sparkling_wine",
+        "id": "french-75-hero.jpg::base::sparkling_wine",
         "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
         "variant_id": "base",
         "ingredient_id": "sparkling_wine",
@@ -9810,7 +9810,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "french-75::mode_0::lemon",
+        "id": "french-75-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -9821,7 +9821,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "french-75::mode_0::sugar_syrup",
+        "id": "french-75-hero.jpg::mode_0::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
         "variant_id": "mode_0",
         "ingredient_id": "sugar_syrup",
@@ -9832,7 +9832,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "french-75::mode_0::ginger_ale",
+        "id": "french-75-hero.jpg::mode_0::ginger_ale",
         "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
         "variant_id": "mode_0",
         "ingredient_id": "ginger_ale",
@@ -9843,7 +9843,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "french-75::mode_0::soda",
+        "id": "french-75-hero.jpg::mode_0::soda",
         "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
         "variant_id": "mode_0",
         "ingredient_id": "soda",
@@ -9854,7 +9854,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-basil-smash::base::gin",
+        "id": "gin-basil-smash-hero.jpg::base::gin",
         "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
         "variant_id": "base",
         "ingredient_id": "gin",
@@ -9865,7 +9865,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "gin-basil-smash::base::lemon",
+        "id": "gin-basil-smash-hero.jpg::base::lemon",
         "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -9876,7 +9876,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-basil-smash::base::sugar_syrup",
+        "id": "gin-basil-smash-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -9887,7 +9887,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-basil-smash::base::basil",
+        "id": "gin-basil-smash-hero.jpg::base::basil",
         "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
         "variant_id": "base",
         "ingredient_id": "basil",
@@ -9900,7 +9900,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-basil-smash::mode_0::gin",
+        "id": "gin-basil-smash-hero.jpg::mode_0::gin",
         "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
         "variant_id": "mode_0",
         "ingredient_id": "gin",
@@ -9911,7 +9911,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "gin-basil-smash::mode_0::lemon",
+        "id": "gin-basil-smash-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -9922,7 +9922,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-basil-smash::mode_0::sugar_syrup",
+        "id": "gin-basil-smash-hero.jpg::mode_0::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
         "variant_id": "mode_0",
         "ingredient_id": "sugar_syrup",
@@ -9933,7 +9933,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-basil-smash::mode_0::mint",
+        "id": "gin-basil-smash-hero.jpg::mode_0::mint",
         "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
         "variant_id": "mode_0",
         "ingredient_id": "mint",
@@ -9944,7 +9944,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-basil-smash::mode_1::mint",
+        "id": "gin-basil-smash-hero.jpg::mode_1::mint",
         "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
         "variant_id": "mode_1",
         "ingredient_id": "mint",
@@ -9957,7 +9957,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-basil-smash::mode_1::lemon",
+        "id": "gin-basil-smash-hero.jpg::mode_1::lemon",
         "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
         "variant_id": "mode_1",
         "ingredient_id": "lemon",
@@ -9968,7 +9968,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-basil-smash::mode_1::sugar_syrup",
+        "id": "gin-basil-smash-hero.jpg::mode_1::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
         "variant_id": "mode_1",
         "ingredient_id": "sugar_syrup",
@@ -9979,7 +9979,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-basil-smash::mode_1::soda",
+        "id": "gin-basil-smash-hero.jpg::mode_1::soda",
         "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
         "variant_id": "mode_1",
         "ingredient_id": "soda",
@@ -9990,7 +9990,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-fizz::base::gin",
+        "id": "gin-fizz-hero.jpg::base::gin",
         "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
         "variant_id": "base",
         "ingredient_id": "gin",
@@ -10001,7 +10001,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "gin-fizz::base::lemon",
+        "id": "gin-fizz-hero.jpg::base::lemon",
         "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -10012,7 +10012,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-fizz::base::sugar_syrup",
+        "id": "gin-fizz-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -10023,7 +10023,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-fizz::base::soda",
+        "id": "gin-fizz-hero.jpg::base::soda",
         "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
         "variant_id": "base",
         "ingredient_id": "soda",
@@ -10034,7 +10034,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-fizz::mode_0::gin",
+        "id": "gin-fizz-hero.jpg::mode_0::gin",
         "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
         "variant_id": "mode_0",
         "ingredient_id": "gin",
@@ -10045,7 +10045,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "gin-fizz::mode_0::lemon",
+        "id": "gin-fizz-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -10056,7 +10056,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-fizz::mode_0::sugar_syrup",
+        "id": "gin-fizz-hero.jpg::mode_0::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
         "variant_id": "mode_0",
         "ingredient_id": "sugar_syrup",
@@ -10067,7 +10067,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-fizz::mode_0::egg_white",
+        "id": "gin-fizz-hero.jpg::mode_0::egg_white",
         "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
         "variant_id": "mode_0",
         "ingredient_id": "egg_white",
@@ -10078,7 +10078,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-fizz::mode_0::soda",
+        "id": "gin-fizz-hero.jpg::mode_0::soda",
         "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
         "variant_id": "mode_0",
         "ingredient_id": "soda",
@@ -10089,7 +10089,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-fizz::mode_1::lemon",
+        "id": "gin-fizz-hero.jpg::mode_1::lemon",
         "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
         "variant_id": "mode_1",
         "ingredient_id": "lemon",
@@ -10100,7 +10100,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-fizz::mode_1::sugar_syrup",
+        "id": "gin-fizz-hero.jpg::mode_1::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
         "variant_id": "mode_1",
         "ingredient_id": "sugar_syrup",
@@ -10113,7 +10113,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-fizz::mode_1::soda",
+        "id": "gin-fizz-hero.jpg::mode_1::soda",
         "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
         "variant_id": "mode_1",
         "ingredient_id": "soda",
@@ -10124,7 +10124,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-tonic::base::gin",
+        "id": "gin-tonic-hero.jpg::base::gin",
         "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
         "variant_id": "base",
         "ingredient_id": "gin",
@@ -10135,7 +10135,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "gin-tonic::base::tonic",
+        "id": "gin-tonic-hero.jpg::base::tonic",
         "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
         "variant_id": "base",
         "ingredient_id": "tonic",
@@ -10146,7 +10146,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-tonic::base::lime",
+        "id": "gin-tonic-hero.jpg::base::lime",
         "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -10159,7 +10159,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-tonic::mode_0::gin",
+        "id": "gin-tonic-hero.jpg::mode_0::gin",
         "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
         "variant_id": "mode_0",
         "ingredient_id": "gin",
@@ -10170,7 +10170,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "gin-tonic::mode_0::lime",
+        "id": "gin-tonic-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -10181,7 +10181,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-tonic::mode_0::soda",
+        "id": "gin-tonic-hero.jpg::mode_0::soda",
         "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
         "variant_id": "mode_0",
         "ingredient_id": "soda",
@@ -10192,7 +10192,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-tonic::mode_1::gin",
+        "id": "gin-tonic-hero.jpg::mode_1::gin",
         "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
         "variant_id": "mode_1",
         "ingredient_id": "gin",
@@ -10203,7 +10203,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "gin-tonic::mode_1::lemon",
+        "id": "gin-tonic-hero.jpg::mode_1::lemon",
         "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
         "variant_id": "mode_1",
         "ingredient_id": "lemon",
@@ -10216,7 +10216,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-tonic::mode_1::ginger_ale",
+        "id": "gin-tonic-hero.jpg::mode_1::ginger_ale",
         "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
         "variant_id": "mode_1",
         "ingredient_id": "ginger_ale",
@@ -10227,7 +10227,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-tonic::mode_2::tonic",
+        "id": "gin-tonic-hero.jpg::mode_2::tonic",
         "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
         "variant_id": "mode_2",
         "ingredient_id": "tonic",
@@ -10238,7 +10238,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-tonic::mode_2::lime",
+        "id": "gin-tonic-hero.jpg::mode_2::lime",
         "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
         "variant_id": "mode_2",
         "ingredient_id": "lime",
@@ -10249,7 +10249,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "gin-tonic::mode_2::mint",
+        "id": "gin-tonic-hero.jpg::mode_2::mint",
         "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
         "variant_id": "mode_2",
         "ingredient_id": "mint",
@@ -10359,7 +10359,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pegu-club::base::gin",
+        "id": "pegu-club-hero.jpg::base::gin",
         "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
         "variant_id": "base",
         "ingredient_id": "gin",
@@ -10370,7 +10370,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "pegu-club::base::cointreau",
+        "id": "pegu-club-hero.jpg::base::cointreau",
         "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
         "variant_id": "base",
         "ingredient_id": "cointreau",
@@ -10381,7 +10381,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "pegu-club::base::lime",
+        "id": "pegu-club-hero.jpg::base::lime",
         "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -10392,7 +10392,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pegu-club::base::bitters",
+        "id": "pegu-club-hero.jpg::base::bitters",
         "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
         "variant_id": "base",
         "ingredient_id": "bitters",
@@ -10403,7 +10403,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pegu-club::mode_0::orange_juice",
+        "id": "pegu-club-hero.jpg::mode_0::orange_juice",
         "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
         "variant_id": "mode_0",
         "ingredient_id": "orange_juice",
@@ -10414,7 +10414,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pegu-club::mode_0::lime",
+        "id": "pegu-club-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -10425,7 +10425,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pegu-club::mode_0::sugar_syrup",
+        "id": "pegu-club-hero.jpg::mode_0::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
         "variant_id": "mode_0",
         "ingredient_id": "sugar_syrup",
@@ -10436,7 +10436,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pegu-club::mode_0::tonic",
+        "id": "pegu-club-hero.jpg::mode_0::tonic",
         "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
         "variant_id": "mode_0",
         "ingredient_id": "tonic",
@@ -10447,7 +10447,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::base::gin",
+        "id": "southside-hero.jpg::base::gin",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "base",
         "ingredient_id": "gin",
@@ -10458,7 +10458,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "southside::base::lime",
+        "id": "southside-hero.jpg::base::lime",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -10471,7 +10471,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::base::sugar_syrup",
+        "id": "southside-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -10482,7 +10482,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::base::mint",
+        "id": "southside-hero.jpg::base::mint",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "base",
         "ingredient_id": "mint",
@@ -10493,7 +10493,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::mode_0::gin",
+        "id": "southside-hero.jpg::mode_0::gin",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_0",
         "ingredient_id": "gin",
@@ -10504,7 +10504,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "southside::mode_0::lime",
+        "id": "southside-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -10517,7 +10517,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::mode_0::sugar_syrup",
+        "id": "southside-hero.jpg::mode_0::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_0",
         "ingredient_id": "sugar_syrup",
@@ -10528,7 +10528,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::mode_0::mint",
+        "id": "southside-hero.jpg::mode_0::mint",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_0",
         "ingredient_id": "mint",
@@ -10539,7 +10539,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::mode_0::soda",
+        "id": "southside-hero.jpg::mode_0::soda",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_0",
         "ingredient_id": "soda",
@@ -10550,7 +10550,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::mode_1::gin",
+        "id": "southside-hero.jpg::mode_1::gin",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_1",
         "ingredient_id": "gin",
@@ -10561,7 +10561,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "southside::mode_1::lime",
+        "id": "southside-hero.jpg::mode_1::lime",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_1",
         "ingredient_id": "lime",
@@ -10572,7 +10572,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::mode_1::sugar_syrup",
+        "id": "southside-hero.jpg::mode_1::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_1",
         "ingredient_id": "sugar_syrup",
@@ -10583,7 +10583,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::mode_1::mint",
+        "id": "southside-hero.jpg::mode_1::mint",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_1",
         "ingredient_id": "mint",
@@ -10594,7 +10594,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::mode_1::ginger_ale",
+        "id": "southside-hero.jpg::mode_1::ginger_ale",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_1",
         "ingredient_id": "ginger_ale",
@@ -10605,7 +10605,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::mode_2::gin",
+        "id": "southside-hero.jpg::mode_2::gin",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_2",
         "ingredient_id": "gin",
@@ -10616,7 +10616,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "southside::mode_2::orange_juice",
+        "id": "southside-hero.jpg::mode_2::orange_juice",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_2",
         "ingredient_id": "orange_juice",
@@ -10627,7 +10627,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::mode_2::cointreau",
+        "id": "southside-hero.jpg::mode_2::cointreau",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_2",
         "ingredient_id": "cointreau",
@@ -10638,7 +10638,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "southside::mode_3::lime",
+        "id": "southside-hero.jpg::mode_3::lime",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_3",
         "ingredient_id": "lime",
@@ -10649,7 +10649,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::mode_3::sugar_syrup",
+        "id": "southside-hero.jpg::mode_3::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_3",
         "ingredient_id": "sugar_syrup",
@@ -10660,7 +10660,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::mode_3::mint",
+        "id": "southside-hero.jpg::mode_3::mint",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_3",
         "ingredient_id": "mint",
@@ -10671,7 +10671,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "southside::mode_3::soda",
+        "id": "southside-hero.jpg::mode_3::soda",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "variant_id": "mode_3",
         "ingredient_id": "soda",
@@ -10682,7 +10682,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "white-lady::base::gin",
+        "id": "white-lady-hero.jpg::base::gin",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "base",
         "ingredient_id": "gin",
@@ -10693,7 +10693,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "white-lady::base::cointreau",
+        "id": "white-lady-hero.jpg::base::cointreau",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "base",
         "ingredient_id": "cointreau",
@@ -10704,7 +10704,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "white-lady::base::lemon",
+        "id": "white-lady-hero.jpg::base::lemon",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -10715,7 +10715,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "white-lady::base::sugar_syrup",
+        "id": "white-lady-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -10726,7 +10726,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "white-lady::mode_0::gin",
+        "id": "white-lady-hero.jpg::mode_0::gin",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "mode_0",
         "ingredient_id": "gin",
@@ -10737,7 +10737,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "white-lady::mode_0::lime",
+        "id": "white-lady-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -10748,7 +10748,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "white-lady::mode_0::sugar_syrup",
+        "id": "white-lady-hero.jpg::mode_0::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "mode_0",
         "ingredient_id": "sugar_syrup",
@@ -10759,7 +10759,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "white-lady::mode_1::gin",
+        "id": "white-lady-hero.jpg::mode_1::gin",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "mode_1",
         "ingredient_id": "gin",
@@ -10770,7 +10770,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "white-lady::mode_1::lemon",
+        "id": "white-lady-hero.jpg::mode_1::lemon",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "mode_1",
         "ingredient_id": "lemon",
@@ -10781,7 +10781,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "white-lady::mode_1::sugar_syrup",
+        "id": "white-lady-hero.jpg::mode_1::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "mode_1",
         "ingredient_id": "sugar_syrup",
@@ -10792,7 +10792,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "white-lady::mode_1::soda",
+        "id": "white-lady-hero.jpg::mode_1::soda",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "mode_1",
         "ingredient_id": "soda",
@@ -10803,7 +10803,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "white-lady::mode_2::lemon",
+        "id": "white-lady-hero.jpg::mode_2::lemon",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "mode_2",
         "ingredient_id": "lemon",
@@ -10814,7 +10814,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "white-lady::mode_2::orange_juice",
+        "id": "white-lady-hero.jpg::mode_2::orange_juice",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "mode_2",
         "ingredient_id": "orange_juice",
@@ -10825,7 +10825,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "white-lady::mode_2::sugar_syrup",
+        "id": "white-lady-hero.jpg::mode_2::sugar_syrup",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "mode_2",
         "ingredient_id": "sugar_syrup",
@@ -10836,7 +10836,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "white-lady::mode_2::soda",
+        "id": "white-lady-hero.jpg::mode_2::soda",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "variant_id": "mode_2",
         "ingredient_id": "soda",
@@ -11040,7 +11040,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-stone-sour::base::amaretto",
+        "id": "amaretto-stone-sour-hero.jpg::base::amaretto",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
         "variant_id": "base",
         "ingredient_id": "amaretto",
@@ -11051,7 +11051,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "amaretto-stone-sour::base::lemon",
+        "id": "amaretto-stone-sour-hero.jpg::base::lemon",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -11062,7 +11062,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-stone-sour::base::orange_juice",
+        "id": "amaretto-stone-sour-hero.jpg::base::orange_juice",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
         "variant_id": "base",
         "ingredient_id": "orange_juice",
@@ -11073,7 +11073,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-stone-sour::base::egg_white",
+        "id": "amaretto-stone-sour-hero.jpg::base::egg_white",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
         "variant_id": "base",
         "ingredient_id": "egg_white",
@@ -11084,7 +11084,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-stone-sour::mode_0::orange_juice",
+        "id": "amaretto-stone-sour-hero.jpg::mode_0::orange_juice",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
         "variant_id": "mode_0",
         "ingredient_id": "orange_juice",
@@ -11095,7 +11095,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-stone-sour::mode_0::lemon",
+        "id": "amaretto-stone-sour-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -11106,7 +11106,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-stone-sour::mode_0::sugar_syrup",
+        "id": "amaretto-stone-sour-hero.jpg::mode_0::sugar_syrup",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
         "variant_id": "mode_0",
         "ingredient_id": "sugar_syrup",
@@ -17198,14 +17198,14 @@
     ],
     "cocktail_spirit_tags": [
       {
-        "id": "calvados-cocktail::calvados",
+        "id": "calvados-cocktail-hero.jpg::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
         "spirit_id": "calvados",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "calvados-cocktail::cointreau",
+        "id": "calvados-cocktail-hero.jpg::cointreau",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_COCKTAIL.md",
         "spirit_id": "cointreau",
         "is_primary": false,
@@ -17233,21 +17233,21 @@
         "scope": "base"
       },
       {
-        "id": "calvados-sidecar::calvados",
+        "id": "calvados-sidecar-hero.jpg::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "spirit_id": "calvados",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "calvados-sidecar::cointreau",
+        "id": "calvados-sidecar-hero.jpg::cointreau",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "spirit_id": "cointreau",
         "is_primary": false,
         "scope": "base"
       },
       {
-        "id": "calvados-sidecar::amaretto",
+        "id": "calvados-sidecar-hero.jpg::amaretto",
         "cocktail_id": "recipe/calvados/RECIPE_CALVADOS_SIDECAR.md",
         "spirit_id": "amaretto",
         "is_primary": false,
@@ -17275,28 +17275,28 @@
         "scope": "variant"
       },
       {
-        "id": "honeymoon::calvados",
+        "id": "honeymoon-hero.jpg::calvados",
         "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
         "spirit_id": "calvados",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "honeymoon::cointreau",
+        "id": "honeymoon-hero.jpg::cointreau",
         "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
         "spirit_id": "cointreau",
         "is_primary": false,
         "scope": "base"
       },
       {
-        "id": "honeymoon::amaretto",
+        "id": "honeymoon-hero.jpg::amaretto",
         "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
         "spirit_id": "amaretto",
         "is_primary": false,
         "scope": "variant"
       },
       {
-        "id": "honeymoon::benedictine",
+        "id": "honeymoon-hero.jpg::benedictine",
         "cocktail_id": "recipe/calvados/RECIPE_HONEYMOON.md",
         "spirit_id": "benedictine",
         "is_primary": false,
@@ -17310,35 +17310,35 @@
         "scope": "base"
       },
       {
-        "id": "french-75::gin",
+        "id": "french-75-hero.jpg::gin",
         "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
         "spirit_id": "gin",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "french-75::sparkling_wine",
+        "id": "french-75-hero.jpg::sparkling_wine",
         "cocktail_id": "recipe/gin/RECIPE_FRENCH_75.md",
         "spirit_id": "sparkling_wine",
         "is_primary": false,
         "scope": "base"
       },
       {
-        "id": "gin-basil-smash::gin",
+        "id": "gin-basil-smash-hero.jpg::gin",
         "cocktail_id": "recipe/gin/RECIPE_GIN_BASIL_SMASH.md",
         "spirit_id": "gin",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "gin-fizz::gin",
+        "id": "gin-fizz-hero.jpg::gin",
         "cocktail_id": "recipe/gin/RECIPE_GIN_FIZZ.md",
         "spirit_id": "gin",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "gin-tonic::gin",
+        "id": "gin-tonic-hero.jpg::gin",
         "cocktail_id": "recipe/gin/RECIPE_GIN_TONIC.md",
         "spirit_id": "gin",
         "is_primary": true,
@@ -17373,42 +17373,42 @@
         "scope": "base"
       },
       {
-        "id": "pegu-club::gin",
+        "id": "pegu-club-hero.jpg::gin",
         "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
         "spirit_id": "gin",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "pegu-club::cointreau",
+        "id": "pegu-club-hero.jpg::cointreau",
         "cocktail_id": "recipe/gin/RECIPE_PEGU_CLUB.md",
         "spirit_id": "cointreau",
         "is_primary": false,
         "scope": "base"
       },
       {
-        "id": "southside::gin",
+        "id": "southside-hero.jpg::gin",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "spirit_id": "gin",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "southside::cointreau",
+        "id": "southside-hero.jpg::cointreau",
         "cocktail_id": "recipe/gin/RECIPE_SOUTHSIDE.md",
         "spirit_id": "cointreau",
         "is_primary": false,
         "scope": "variant"
       },
       {
-        "id": "white-lady::gin",
+        "id": "white-lady-hero.jpg::gin",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "spirit_id": "gin",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "white-lady::cointreau",
+        "id": "white-lady-hero.jpg::cointreau",
         "cocktail_id": "recipe/gin/RECIPE_WHITE_LADY.md",
         "spirit_id": "cointreau",
         "is_primary": false,
@@ -17429,7 +17429,7 @@
         "scope": "variant"
       },
       {
-        "id": "amaretto-stone-sour::amaretto",
+        "id": "amaretto-stone-sour-hero.jpg::amaretto",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_STONE_SOUR.md",
         "spirit_id": "amaretto",
         "is_primary": true,

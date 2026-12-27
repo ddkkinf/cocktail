@@ -2,7 +2,7 @@
 
 My Bar(mybar.app) 진(Gin) 카테고리의 영원한 스테디셀러! 주니퍼 베리(노간주나무 열매)의 솔향과 쌉싸름한 토닉워터, 상큼한 라임이 만나는 **클래식 진토닉(기본)**부터, 당분 제로로 깔끔하게 즐기는 **진 리키(Gin Rickey · 탄산수+라임)**, 진저에일로 만드는 **진 벅(Gin Buck · 런던 뮬)**까지 한 번에 지원하는 레시피입니다.
 
-![진토닉 완성 일러스트](../../docs/images/recipes/gin-tonic-hero.svg)
+![진토닉 완성 사진](../../docs/images/recipes/gin-tonic-hero.jpg)
 
 ---
 

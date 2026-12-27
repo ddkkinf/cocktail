@@ -2,7 +2,7 @@
 
 **IBA 공식 언포게터블 클래식 진 피즈(Gin Fizz)**! 드라이 진, 생레몬즙, 심플시럽을 차갑게 쉐이킹해 탄산수로 띄우는 가장 정석적인 스파클링 사워입니다. 집 냉장고의 **계란 흰자** 하나만 더하면 폭신한 머랭 거품이 올라오는 클래식 **실버 피즈(Silver Fizz)**로 업그레이드됩니다.
 
-![진 피즈 (Gin Fizz) 완성 일러스트](../../docs/images/recipes/gin-fizz-hero.svg)
+![진 피즈 (Gin Fizz) 완성 사진](../../docs/images/recipes/gin-fizz-hero.jpg)
 
 ---
 

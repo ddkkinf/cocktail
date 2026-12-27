@@ -2,7 +2,7 @@
 
 2008년 독일 함부르크에서 탄생해 단숨에 **IBA 공식 뉴 에라 칵테일**에 등극한 **진 바질 스매시(Gin Basil Smash)**! 눈부신 에메랄드빛과 신선한 허브 향이 폭발하는 현대 진 칵테일의 걸작입니다.
 
-![진 바질 스매시 (Gin Basil Smash · 진 민트 스매시) 완성 일러스트](../../docs/images/recipes/gin-basil-smash-hero.svg)
+![진 바질 스매시 (Gin Basil Smash · 진 민트 스매시) 완성 사진](../../docs/images/recipes/gin-basil-smash-hero.jpg)
 
 ---
 
