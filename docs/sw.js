@@ -2,7 +2,7 @@
 // Enables offline launch on iOS Safari "Add to Home Screen" & mobile browsers
 // while always fetching the latest recipes/UI when online.
 
-const CACHE_VERSION = 'dev-cocktail-pwa-v14';
+const CACHE_VERSION = 'dev-cocktail-pwa-v15';
 
 const CORE_ASSETS = [
   './',
@@ -16,14 +16,14 @@ const CORE_ASSETS = [
   './images/app-icon-192.png',
   './images/app-icon-512.png',
   './images/app-icon.svg',
-  './images/recipes/amaretto-sour-hero.svg',
+  './images/recipes/amaretto-sour-hero.jpg',
   './images/recipes/amaretto-stone-sour-hero.jpg',
   './images/recipes/balalaika-hero.svg',
   './images/recipes/bay-breeze-hero.jpg',
   './images/recipes/bees-knees-hero.jpg',
   './images/recipes/black-russian-hero.svg',
   './images/recipes/bloody-mary-hero.svg',
-  './images/recipes/cable-car-hero.svg',
+  './images/recipes/cable-car-hero.jpg',
   './images/recipes/calvados-cocktail-hero.jpg',
   './images/recipes/calvados-collins-hero.jpg',
   './images/recipes/calvados-mojito-hero.jpg',
@@ -31,12 +31,12 @@ const CORE_ASSETS = [
   './images/recipes/calvados-sidecar-hero.jpg',
   './images/recipes/calvados-tonic-hero.jpg',
   './images/recipes/cantarito-hero.svg',
-  './images/recipes/cointreau-fizz-hero.svg',
-  './images/recipes/cointreau-mule-hero.svg',
+  './images/recipes/cointreau-fizz-hero.jpg',
+  './images/recipes/cointreau-mule-hero.jpg',
   './images/recipes/cosmopolitan-hero.svg',
   './images/recipes/cuba-libre-hero.jpg',
   './images/recipes/cuba-libre-step.svg',
-  './images/recipes/daiquiri-hero.svg',
+  './images/recipes/daiquiri-hero.jpg',
   './images/recipes/dirty-shirley-hero.jpg',
   './images/recipes/disaronno-fizz-hero.svg',
   './images/recipes/el-diablo-hero.svg',
@@ -57,7 +57,7 @@ const CORE_ASSETS = [
   './images/recipes/john-daly-hero.jpg',
   './images/recipes/juan-collins-hero.svg',
   './images/recipes/kahlua-milk-hero.svg',
-  './images/recipes/kahlua-sour-hero.svg',
+  './images/recipes/kahlua-sour-hero.jpg',
   './images/recipes/long-island-iced-tea-hero.jpg',
   './images/recipes/lynchburg-lemonade-hero.jpg',
   './images/recipes/mai-tai-hero.svg',
@@ -65,7 +65,7 @@ const CORE_ASSETS = [
   './images/recipes/margarita-hero.svg',
   './images/recipes/matador-hero.svg',
   './images/recipes/mint-julep-hero.svg',
-  './images/recipes/mojito-hero.svg',
+  './images/recipes/mojito-hero.jpg',
   './images/recipes/mojito-step.svg',
   './images/recipes/moscow-mule-hero.jpg',
   './images/recipes/negroni-hero.jpg',
@@ -75,10 +75,10 @@ const CORE_ASSETS = [
   './images/recipes/peach-crush-step.svg',
   './images/recipes/pegu-club-hero.jpg',
   './images/recipes/pina-colada-hero.jpg',
-  './images/recipes/pineapple-daiquiri-hero.svg',
+  './images/recipes/pineapple-daiquiri-hero.jpg',
   './images/recipes/ranch-water-hero.jpg',
   './images/recipes/rum-collins-hero.jpg',
-  './images/recipes/rum-punch-hero.svg',
+  './images/recipes/rum-punch-hero.jpg',
   './images/recipes/salty-dog-hero.svg',
   './images/recipes/sea-breeze-hero.svg',
   './images/recipes/sex-on-the-beach-hero.svg',
@@ -92,7 +92,7 @@ const CORE_ASSETS = [
   './images/recipes/whiskey-sour-hero.svg',
   './images/recipes/whisky-apple-hero.jpg',
   './images/recipes/white-lady-hero.jpg',
-  './images/recipes/xyz-between-the-sheets-hero.svg'
+  './images/recipes/xyz-between-the-sheets-hero.jpg'
 ];
 
 self.addEventListener('install', (event) => {

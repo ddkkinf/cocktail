@@ -2,7 +2,7 @@
 
 **깔루아(Kahlúa) 공식 사이트**가 제안하는 의외의 대반전 칵테일 **깔루아 사워(Kahlúa Sour)**! 진한 멕시코 커피 리큐르에 상큼한 생레몬즙을 쉐이킹하면, 마치 고급 스페셜티 산미 원두 커피처럼 깔끔하고 산뜻한 커피 사워가 탄생합니다. 진한 디저트 클래식 **머드슬라이드(Mudslide)** 모드도 함께 수록했습니다.
 
-![깔루아 사워 & 머드슬라이드 (Kahlúa Sour & Mudslide) 완성 일러스트](../../docs/images/recipes/kahlua-sour-hero.svg)
+![깔루아 사워 & 머드슬라이드 (Kahlúa Sour & Mudslide) 완성 사진](../../docs/images/recipes/kahlua-sour-hero.jpg)
 
 ---
 

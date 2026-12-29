@@ -2,7 +2,7 @@
 
 자메이카 카리브해의 유구한 전통을 간직한 **IBA 공식 언포게터블 플랜터스 펀치(Planter's Punch)**! 보유하신 **럼 + 오렌지 주스 + 생라임즙 + 크랜베리 주스(또는 그레나딘) + 심플시럽**으로 완성하는 화려한 과일 펀치 하이볼입니다.
 
-![플랜터스 펀치 (Planter's Punch · 카리브 럼 펀치) 완성 일러스트](../../docs/images/recipes/rum-punch-hero.svg)
+![플랜터스 펀치 (Planter's Punch · 카리브 럼 펀치) 완성 사진](../../docs/images/recipes/rum-punch-hero.jpg)
 
 ---
 

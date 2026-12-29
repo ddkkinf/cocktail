@@ -2,7 +2,7 @@
   "schema_version": 3,
   "table": "cocktail_spirit_tags",
   "description": "칵테일-기주 태그 매핑 테이블 (FK: cocktail_id -> master_cocktails.id, spirit_id -> master_ingredients.id)",
-  "generated_at": "2026-12-27T04:57:44.093Z",
+  "generated_at": "2026-12-29T14:52:24.678Z",
   "rows": [
     {
       "id": "calvados-cocktail-hero.jpg::calvados",
@@ -222,14 +222,14 @@
       "scope": "base"
     },
     {
-      "id": "amaretto-sour::amaretto",
+      "id": "amaretto-sour-hero.jpg::amaretto",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
       "spirit_id": "amaretto",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "amaretto-sour::kahlua",
+      "id": "amaretto-sour-hero.jpg::kahlua",
       "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
       "spirit_id": "kahlua",
       "is_primary": false,
@@ -243,14 +243,14 @@
       "scope": "base"
     },
     {
-      "id": "cointreau-fizz::cointreau",
+      "id": "cointreau-fizz-hero.jpg::cointreau",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
       "spirit_id": "cointreau",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "cointreau-mule::cointreau",
+      "id": "cointreau-mule-hero.jpg::cointreau",
       "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
       "spirit_id": "cointreau",
       "is_primary": true,
@@ -299,14 +299,14 @@
       "scope": "base"
     },
     {
-      "id": "kahlua-sour::vodka",
+      "id": "kahlua-sour-hero.jpg::vodka",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
       "spirit_id": "vodka",
       "is_primary": false,
       "scope": "variant"
     },
     {
-      "id": "kahlua-sour::kahlua",
+      "id": "kahlua-sour-hero.jpg::kahlua",
       "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
       "spirit_id": "kahlua",
       "is_primary": true,
@@ -362,14 +362,14 @@
       "scope": "base"
     },
     {
-      "id": "cable-car::rum",
+      "id": "cable-car-hero.jpg::rum",
       "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
       "spirit_id": "rum",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "cable-car::cointreau",
+      "id": "cable-car-hero.jpg::cointreau",
       "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
       "spirit_id": "cointreau",
       "is_primary": false,
@@ -383,7 +383,7 @@
       "scope": "base"
     },
     {
-      "id": "daiquiri::rum",
+      "id": "daiquiri-hero.jpg::rum",
       "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
       "spirit_id": "rum",
       "is_primary": true,
@@ -404,7 +404,7 @@
       "scope": "base"
     },
     {
-      "id": "mojito::rum",
+      "id": "mojito-hero.jpg::rum",
       "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
       "spirit_id": "rum",
       "is_primary": true,
@@ -418,7 +418,7 @@
       "scope": "base"
     },
     {
-      "id": "pineapple-daiquiri::rum",
+      "id": "pineapple-daiquiri-hero.jpg::rum",
       "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
       "spirit_id": "rum",
       "is_primary": true,
@@ -432,35 +432,35 @@
       "scope": "base"
     },
     {
-      "id": "rum-punch::rum",
+      "id": "rum-punch-hero.jpg::rum",
       "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
       "spirit_id": "rum",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "xyz-between-the-sheets::rum",
+      "id": "xyz-between-the-sheets-hero.jpg::rum",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
       "spirit_id": "rum",
       "is_primary": true,
       "scope": "base"
     },
     {
-      "id": "xyz-between-the-sheets::calvados",
+      "id": "xyz-between-the-sheets-hero.jpg::calvados",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
       "spirit_id": "calvados",
       "is_primary": false,
       "scope": "variant"
     },
     {
-      "id": "xyz-between-the-sheets::cointreau",
+      "id": "xyz-between-the-sheets-hero.jpg::cointreau",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
       "spirit_id": "cointreau",
       "is_primary": false,
       "scope": "base"
     },
     {
-      "id": "xyz-between-the-sheets::amaretto",
+      "id": "xyz-between-the-sheets-hero.jpg::amaretto",
       "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
       "spirit_id": "amaretto",
       "is_primary": false,

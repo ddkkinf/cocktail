@@ -2,7 +2,7 @@
   "schema_version": 3,
   "table": "master_cocktails",
   "description": "앱 표시 칵테일 마스터 테이블 (data/published_cocktails.json의 enabled=true 항목만 발행)",
-  "generated_at": "2026-12-27T04:57:44.093Z",
+  "generated_at": "2026-12-29T14:52:24.678Z",
   "glass_types": [
     {
       "code": "highball",
@@ -1578,7 +1578,7 @@
     },
     {
       "id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
-      "slug": "cointreau-mule",
+      "slug": "cointreau-mule-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -1609,7 +1609,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "약 11% ABV",
-      "hero_image": "./images/recipes/cointreau-mule-hero.svg",
+      "hero_image": "./images/recipes/cointreau-mule-hero.jpg",
       "recipe_path": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
       "variants": [
         {
@@ -1628,7 +1628,7 @@
     },
     {
       "id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
-      "slug": "cointreau-fizz",
+      "slug": "cointreau-fizz-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -1664,7 +1664,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "",
-      "hero_image": "./images/recipes/cointreau-fizz-hero.svg",
+      "hero_image": "./images/recipes/cointreau-fizz-hero.jpg",
       "recipe_path": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
       "variants": [
         {
@@ -1753,7 +1753,7 @@
     },
     {
       "id": "recipe/rum/RECIPE_MOJITO.md",
-      "slug": "mojito",
+      "slug": "mojito-hero.jpg",
       "collected_id": "iba:mojito",
       "origin": "iba_official",
       "iba_category": "Contemporary Classics",
@@ -1787,7 +1787,7 @@
       "prep_time": "약 4분",
       "difficulty": "보통",
       "abv_label": "약 10% ABV",
-      "hero_image": "./images/recipes/mojito-hero.svg",
+      "hero_image": "./images/recipes/mojito-hero.jpg",
       "recipe_path": "recipe/rum/RECIPE_MOJITO.md",
       "variants": [
         {
@@ -1930,7 +1930,7 @@
     },
     {
       "id": "recipe/rum/RECIPE_RUM_PUNCH.md",
-      "slug": "rum-punch",
+      "slug": "rum-punch-hero.jpg",
       "collected_id": "iba:planters-punch",
       "origin": "iba_official",
       "iba_category": "The Unforgettables",
@@ -1965,7 +1965,7 @@
       "prep_time": "약 3분",
       "difficulty": "쉬움",
       "abv_label": "약 12% ABV",
-      "hero_image": "./images/recipes/rum-punch-hero.svg",
+      "hero_image": "./images/recipes/rum-punch-hero.jpg",
       "recipe_path": "recipe/rum/RECIPE_RUM_PUNCH.md",
       "variants": [
         {
@@ -2230,7 +2230,7 @@
     },
     {
       "id": "recipe/rum/RECIPE_DAIQUIRI.md",
-      "slug": "daiquiri",
+      "slug": "daiquiri-hero.jpg",
       "collected_id": "iba:daiquiri",
       "origin": "iba_official",
       "iba_category": "The Unforgettables",
@@ -2263,7 +2263,7 @@
       "prep_time": "약 3분",
       "difficulty": "보통",
       "abv_label": "",
-      "hero_image": "./images/recipes/daiquiri-hero.svg",
+      "hero_image": "./images/recipes/daiquiri-hero.jpg",
       "recipe_path": "recipe/rum/RECIPE_DAIQUIRI.md",
       "variants": [
         {
@@ -2587,7 +2587,7 @@
     },
     {
       "id": "recipe/rum/RECIPE_CABLE_CAR.md",
-      "slug": "cable-car",
+      "slug": "cable-car-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -2621,7 +2621,7 @@
       "prep_time": "약 3분",
       "difficulty": "보통",
       "abv_label": "약 20% ABV",
-      "hero_image": "./images/recipes/cable-car-hero.svg",
+      "hero_image": "./images/recipes/cable-car-hero.jpg",
       "recipe_path": "recipe/rum/RECIPE_CABLE_CAR.md",
       "variants": [
         {
@@ -2708,7 +2708,7 @@
     },
     {
       "id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
-      "slug": "pineapple-daiquiri",
+      "slug": "pineapple-daiquiri-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -2742,7 +2742,7 @@
       "prep_time": "약 2분",
       "difficulty": "쉬움",
       "abv_label": "약 14% ABV",
-      "hero_image": "./images/recipes/pineapple-daiquiri-hero.svg",
+      "hero_image": "./images/recipes/pineapple-daiquiri-hero.jpg",
       "recipe_path": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
       "variants": [
         {
@@ -3051,7 +3051,7 @@
     },
     {
       "id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-      "slug": "xyz-between-the-sheets",
+      "slug": "xyz-between-the-sheets-hero.jpg",
       "collected_id": "iba:between-the-sheets",
       "origin": "iba_official",
       "iba_category": "The Unforgettables",
@@ -3092,7 +3092,7 @@
       "prep_time": "약 3분",
       "difficulty": "보통",
       "abv_label": "약 24% ABV",
-      "hero_image": "./images/recipes/xyz-between-the-sheets-hero.svg",
+      "hero_image": "./images/recipes/xyz-between-the-sheets-hero.jpg",
       "recipe_path": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
       "variants": [
         {
@@ -3306,7 +3306,7 @@
     },
     {
       "id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
-      "slug": "kahlua-sour",
+      "slug": "kahlua-sour-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -3341,7 +3341,7 @@
       "prep_time": "약 3분",
       "difficulty": "보통",
       "abv_label": "약 11% ABV",
-      "hero_image": "./images/recipes/kahlua-sour-hero.svg",
+      "hero_image": "./images/recipes/kahlua-sour-hero.jpg",
       "recipe_path": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
       "variants": [
         {
@@ -3772,7 +3772,7 @@
     },
     {
       "id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-      "slug": "amaretto-sour",
+      "slug": "amaretto-sour-hero.jpg",
       "collected_id": null,
       "origin": "curated_classic",
       "iba_category": null,
@@ -3812,7 +3812,7 @@
       "prep_time": "약 3분",
       "difficulty": "쉬움",
       "abv_label": "",
-      "hero_image": "./images/recipes/amaretto-sour-hero.svg",
+      "hero_image": "./images/recipes/amaretto-sour-hero.jpg",
       "recipe_path": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
       "variants": [
         {

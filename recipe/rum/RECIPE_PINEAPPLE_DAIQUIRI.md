@@ -2,7 +2,7 @@
 
 클래식 다이키리에 마트에서 쉽게 구하는 **파인애플 주스**를 더해 과즙미와 폭신한 거품을 극대화한 트로피컬 클래식 **파인애플 다이키리(Pineapple Daiquiri)**! 코코넛 밀크가 있다면 시원한 **코코넛 럼 쿨러**로도 바로 변주할 수 있습니다.
 
-![파인애플 다이키리 (Pineapple Daiquiri) 완성 일러스트](../../docs/images/recipes/pineapple-daiquiri-hero.svg)
+![파인애플 다이키리 (Pineapple Daiquiri) 완성 사진](../../docs/images/recipes/pineapple-daiquiri-hero.jpg)
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-12-27T04:57:44.093Z",
-  "db_hash": "c06707316f59",
+  "generated_at": "2026-12-29T14:52:24.678Z",
+  "db_hash": "8bd0be7d518c",
   "ingredient_categories": [
     {
       "code": "spirit",
@@ -6299,7 +6299,7 @@
       },
       {
         "id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
-        "slug": "cointreau-mule",
+        "slug": "cointreau-mule-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -6330,7 +6330,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "약 11% ABV",
-        "hero_image": "./images/recipes/cointreau-mule-hero.svg",
+        "hero_image": "./images/recipes/cointreau-mule-hero.jpg",
         "recipe_path": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
         "variants": [
           {
@@ -6349,7 +6349,7 @@
       },
       {
         "id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
-        "slug": "cointreau-fizz",
+        "slug": "cointreau-fizz-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -6385,7 +6385,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "",
-        "hero_image": "./images/recipes/cointreau-fizz-hero.svg",
+        "hero_image": "./images/recipes/cointreau-fizz-hero.jpg",
         "recipe_path": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variants": [
           {
@@ -6474,7 +6474,7 @@
       },
       {
         "id": "recipe/rum/RECIPE_MOJITO.md",
-        "slug": "mojito",
+        "slug": "mojito-hero.jpg",
         "collected_id": "iba:mojito",
         "origin": "iba_official",
         "iba_category": "Contemporary Classics",
@@ -6508,7 +6508,7 @@
         "prep_time": "약 4분",
         "difficulty": "보통",
         "abv_label": "약 10% ABV",
-        "hero_image": "./images/recipes/mojito-hero.svg",
+        "hero_image": "./images/recipes/mojito-hero.jpg",
         "recipe_path": "recipe/rum/RECIPE_MOJITO.md",
         "variants": [
           {
@@ -6651,7 +6651,7 @@
       },
       {
         "id": "recipe/rum/RECIPE_RUM_PUNCH.md",
-        "slug": "rum-punch",
+        "slug": "rum-punch-hero.jpg",
         "collected_id": "iba:planters-punch",
         "origin": "iba_official",
         "iba_category": "The Unforgettables",
@@ -6686,7 +6686,7 @@
         "prep_time": "약 3분",
         "difficulty": "쉬움",
         "abv_label": "약 12% ABV",
-        "hero_image": "./images/recipes/rum-punch-hero.svg",
+        "hero_image": "./images/recipes/rum-punch-hero.jpg",
         "recipe_path": "recipe/rum/RECIPE_RUM_PUNCH.md",
         "variants": [
           {
@@ -6951,7 +6951,7 @@
       },
       {
         "id": "recipe/rum/RECIPE_DAIQUIRI.md",
-        "slug": "daiquiri",
+        "slug": "daiquiri-hero.jpg",
         "collected_id": "iba:daiquiri",
         "origin": "iba_official",
         "iba_category": "The Unforgettables",
@@ -6984,7 +6984,7 @@
         "prep_time": "약 3분",
         "difficulty": "보통",
         "abv_label": "",
-        "hero_image": "./images/recipes/daiquiri-hero.svg",
+        "hero_image": "./images/recipes/daiquiri-hero.jpg",
         "recipe_path": "recipe/rum/RECIPE_DAIQUIRI.md",
         "variants": [
           {
@@ -7308,7 +7308,7 @@
       },
       {
         "id": "recipe/rum/RECIPE_CABLE_CAR.md",
-        "slug": "cable-car",
+        "slug": "cable-car-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -7342,7 +7342,7 @@
         "prep_time": "약 3분",
         "difficulty": "보통",
         "abv_label": "약 20% ABV",
-        "hero_image": "./images/recipes/cable-car-hero.svg",
+        "hero_image": "./images/recipes/cable-car-hero.jpg",
         "recipe_path": "recipe/rum/RECIPE_CABLE_CAR.md",
         "variants": [
           {
@@ -7429,7 +7429,7 @@
       },
       {
         "id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
-        "slug": "pineapple-daiquiri",
+        "slug": "pineapple-daiquiri-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -7463,7 +7463,7 @@
         "prep_time": "약 2분",
         "difficulty": "쉬움",
         "abv_label": "약 14% ABV",
-        "hero_image": "./images/recipes/pineapple-daiquiri-hero.svg",
+        "hero_image": "./images/recipes/pineapple-daiquiri-hero.jpg",
         "recipe_path": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "variants": [
           {
@@ -7772,7 +7772,7 @@
       },
       {
         "id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
-        "slug": "xyz-between-the-sheets",
+        "slug": "xyz-between-the-sheets-hero.jpg",
         "collected_id": "iba:between-the-sheets",
         "origin": "iba_official",
         "iba_category": "The Unforgettables",
@@ -7813,7 +7813,7 @@
         "prep_time": "약 3분",
         "difficulty": "보통",
         "abv_label": "약 24% ABV",
-        "hero_image": "./images/recipes/xyz-between-the-sheets-hero.svg",
+        "hero_image": "./images/recipes/xyz-between-the-sheets-hero.jpg",
         "recipe_path": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variants": [
           {
@@ -8027,7 +8027,7 @@
       },
       {
         "id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
-        "slug": "kahlua-sour",
+        "slug": "kahlua-sour-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -8062,7 +8062,7 @@
         "prep_time": "약 3분",
         "difficulty": "보통",
         "abv_label": "약 11% ABV",
-        "hero_image": "./images/recipes/kahlua-sour-hero.svg",
+        "hero_image": "./images/recipes/kahlua-sour-hero.jpg",
         "recipe_path": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
         "variants": [
           {
@@ -8493,7 +8493,7 @@
       },
       {
         "id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
-        "slug": "amaretto-sour",
+        "slug": "amaretto-sour-hero.jpg",
         "collected_id": null,
         "origin": "curated_classic",
         "iba_category": null,
@@ -8533,7 +8533,7 @@
         "prep_time": "약 3분",
         "difficulty": "쉬움",
         "abv_label": "",
-        "hero_image": "./images/recipes/amaretto-sour-hero.svg",
+        "hero_image": "./images/recipes/amaretto-sour-hero.jpg",
         "recipe_path": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variants": [
           {
@@ -10847,7 +10847,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-sour::base::amaretto",
+        "id": "amaretto-sour-hero.jpg::base::amaretto",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "base",
         "ingredient_id": "amaretto",
@@ -10858,7 +10858,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "amaretto-sour::base::lemon",
+        "id": "amaretto-sour-hero.jpg::base::lemon",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -10869,7 +10869,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-sour::base::sugar_syrup",
+        "id": "amaretto-sour-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -10880,7 +10880,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-sour::base::egg_white",
+        "id": "amaretto-sour-hero.jpg::base::egg_white",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "base",
         "ingredient_id": "egg_white",
@@ -10891,7 +10891,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-sour::mode_0::amaretto",
+        "id": "amaretto-sour-hero.jpg::mode_0::amaretto",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "mode_0",
         "ingredient_id": "amaretto",
@@ -10902,7 +10902,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "amaretto-sour::mode_0::lemon",
+        "id": "amaretto-sour-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -10913,7 +10913,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-sour::mode_0::orange_juice",
+        "id": "amaretto-sour-hero.jpg::mode_0::orange_juice",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "mode_0",
         "ingredient_id": "orange_juice",
@@ -10928,7 +10928,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-sour::mode_1::amaretto",
+        "id": "amaretto-sour-hero.jpg::mode_1::amaretto",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "mode_1",
         "ingredient_id": "amaretto",
@@ -10939,7 +10939,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "amaretto-sour::mode_1::kahlua",
+        "id": "amaretto-sour-hero.jpg::mode_1::kahlua",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "mode_1",
         "ingredient_id": "kahlua",
@@ -10950,7 +10950,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "amaretto-sour::mode_1::milk_cream",
+        "id": "amaretto-sour-hero.jpg::mode_1::milk_cream",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "mode_1",
         "ingredient_id": "milk_cream",
@@ -10961,7 +10961,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-sour::mode_2::amaretto",
+        "id": "amaretto-sour-hero.jpg::mode_2::amaretto",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "mode_2",
         "ingredient_id": "amaretto",
@@ -10972,7 +10972,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "amaretto-sour::mode_2::cola",
+        "id": "amaretto-sour-hero.jpg::mode_2::cola",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "mode_2",
         "ingredient_id": "cola",
@@ -10983,7 +10983,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-sour::mode_2::lime",
+        "id": "amaretto-sour-hero.jpg::mode_2::lime",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "mode_2",
         "ingredient_id": "lime",
@@ -10996,7 +10996,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-sour::mode_3::lemon",
+        "id": "amaretto-sour-hero.jpg::mode_3::lemon",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "mode_3",
         "ingredient_id": "lemon",
@@ -11007,7 +11007,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-sour::mode_3::orange_juice",
+        "id": "amaretto-sour-hero.jpg::mode_3::orange_juice",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "mode_3",
         "ingredient_id": "orange_juice",
@@ -11018,7 +11018,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-sour::mode_3::cranberry_juice",
+        "id": "amaretto-sour-hero.jpg::mode_3::cranberry_juice",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "mode_3",
         "ingredient_id": "cranberry_juice",
@@ -11029,7 +11029,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "amaretto-sour::mode_3::sugar_syrup",
+        "id": "amaretto-sour-hero.jpg::mode_3::sugar_syrup",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "variant_id": "mode_3",
         "ingredient_id": "sugar_syrup",
@@ -11117,7 +11117,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-fizz::base::cointreau",
+        "id": "cointreau-fizz-hero.jpg::base::cointreau",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variant_id": "base",
         "ingredient_id": "cointreau",
@@ -11128,7 +11128,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "cointreau-fizz::base::lime",
+        "id": "cointreau-fizz-hero.jpg::base::lime",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -11139,7 +11139,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-fizz::base::soda",
+        "id": "cointreau-fizz-hero.jpg::base::soda",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variant_id": "base",
         "ingredient_id": "soda",
@@ -11150,7 +11150,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-fizz::mode_0::cointreau",
+        "id": "cointreau-fizz-hero.jpg::mode_0::cointreau",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variant_id": "mode_0",
         "ingredient_id": "cointreau",
@@ -11161,7 +11161,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "cointreau-fizz::mode_0::tonic",
+        "id": "cointreau-fizz-hero.jpg::mode_0::tonic",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variant_id": "mode_0",
         "ingredient_id": "tonic",
@@ -11172,7 +11172,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-fizz::mode_0::lemon",
+        "id": "cointreau-fizz-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -11185,7 +11185,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-fizz::mode_1::cointreau",
+        "id": "cointreau-fizz-hero.jpg::mode_1::cointreau",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variant_id": "mode_1",
         "ingredient_id": "cointreau",
@@ -11196,7 +11196,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "cointreau-fizz::mode_1::cranberry_juice",
+        "id": "cointreau-fizz-hero.jpg::mode_1::cranberry_juice",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variant_id": "mode_1",
         "ingredient_id": "cranberry_juice",
@@ -11207,7 +11207,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-fizz::mode_1::lime",
+        "id": "cointreau-fizz-hero.jpg::mode_1::lime",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variant_id": "mode_1",
         "ingredient_id": "lime",
@@ -11218,7 +11218,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-fizz::mode_1::soda",
+        "id": "cointreau-fizz-hero.jpg::mode_1::soda",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variant_id": "mode_1",
         "ingredient_id": "soda",
@@ -11231,7 +11231,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-fizz::mode_2::orange_juice",
+        "id": "cointreau-fizz-hero.jpg::mode_2::orange_juice",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variant_id": "mode_2",
         "ingredient_id": "orange_juice",
@@ -11242,7 +11242,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-fizz::mode_2::lime",
+        "id": "cointreau-fizz-hero.jpg::mode_2::lime",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variant_id": "mode_2",
         "ingredient_id": "lime",
@@ -11253,7 +11253,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-fizz::mode_2::sugar_syrup",
+        "id": "cointreau-fizz-hero.jpg::mode_2::sugar_syrup",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variant_id": "mode_2",
         "ingredient_id": "sugar_syrup",
@@ -11264,7 +11264,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-fizz::mode_2::soda",
+        "id": "cointreau-fizz-hero.jpg::mode_2::soda",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "variant_id": "mode_2",
         "ingredient_id": "soda",
@@ -11275,7 +11275,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-mule::base::cointreau",
+        "id": "cointreau-mule-hero.jpg::base::cointreau",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
         "variant_id": "base",
         "ingredient_id": "cointreau",
@@ -11286,7 +11286,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "cointreau-mule::base::lime",
+        "id": "cointreau-mule-hero.jpg::base::lime",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -11297,7 +11297,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-mule::base::ginger_ale",
+        "id": "cointreau-mule-hero.jpg::base::ginger_ale",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
         "variant_id": "base",
         "ingredient_id": "ginger_ale",
@@ -11308,7 +11308,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-mule::mode_0::orange_juice",
+        "id": "cointreau-mule-hero.jpg::mode_0::orange_juice",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
         "variant_id": "mode_0",
         "ingredient_id": "orange_juice",
@@ -11319,7 +11319,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-mule::mode_0::lime",
+        "id": "cointreau-mule-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -11330,7 +11330,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cointreau-mule::mode_0::ginger_ale",
+        "id": "cointreau-mule-hero.jpg::mode_0::ginger_ale",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
         "variant_id": "mode_0",
         "ingredient_id": "ginger_ale",
@@ -11681,7 +11681,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "kahlua-sour::base::kahlua",
+        "id": "kahlua-sour-hero.jpg::base::kahlua",
         "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
         "variant_id": "base",
         "ingredient_id": "kahlua",
@@ -11692,7 +11692,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "kahlua-sour::base::lemon",
+        "id": "kahlua-sour-hero.jpg::base::lemon",
         "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -11703,7 +11703,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "kahlua-sour::base::sugar_syrup",
+        "id": "kahlua-sour-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -11714,7 +11714,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "kahlua-sour::base::egg_white",
+        "id": "kahlua-sour-hero.jpg::base::egg_white",
         "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
         "variant_id": "base",
         "ingredient_id": "egg_white",
@@ -11725,7 +11725,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "kahlua-sour::mode_0::kahlua",
+        "id": "kahlua-sour-hero.jpg::mode_0::kahlua",
         "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
         "variant_id": "mode_0",
         "ingredient_id": "kahlua",
@@ -11736,7 +11736,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "kahlua-sour::mode_0::vodka",
+        "id": "kahlua-sour-hero.jpg::mode_0::vodka",
         "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
         "variant_id": "mode_0",
         "ingredient_id": "vodka",
@@ -11747,7 +11747,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "kahlua-sour::mode_0::milk_cream",
+        "id": "kahlua-sour-hero.jpg::mode_0::milk_cream",
         "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
         "variant_id": "mode_0",
         "ingredient_id": "milk_cream",
@@ -11758,7 +11758,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "kahlua-sour::mode_1::espresso",
+        "id": "kahlua-sour-hero.jpg::mode_1::espresso",
         "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
         "variant_id": "mode_1",
         "ingredient_id": "espresso",
@@ -11769,7 +11769,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "kahlua-sour::mode_1::lemon",
+        "id": "kahlua-sour-hero.jpg::mode_1::lemon",
         "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
         "variant_id": "mode_1",
         "ingredient_id": "lemon",
@@ -11780,7 +11780,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "kahlua-sour::mode_1::sugar_syrup",
+        "id": "kahlua-sour-hero.jpg::mode_1::sugar_syrup",
         "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
         "variant_id": "mode_1",
         "ingredient_id": "sugar_syrup",
@@ -12187,7 +12187,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cable-car::base::rum",
+        "id": "cable-car-hero.jpg::base::rum",
         "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
         "variant_id": "base",
         "ingredient_id": "rum",
@@ -12198,7 +12198,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "cable-car::base::cointreau",
+        "id": "cable-car-hero.jpg::base::cointreau",
         "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
         "variant_id": "base",
         "ingredient_id": "cointreau",
@@ -12209,7 +12209,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "cable-car::base::lemon",
+        "id": "cable-car-hero.jpg::base::lemon",
         "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -12220,7 +12220,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cable-car::base::sugar_syrup",
+        "id": "cable-car-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -12231,7 +12231,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cable-car::mode_0::orange_juice",
+        "id": "cable-car-hero.jpg::mode_0::orange_juice",
         "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
         "variant_id": "mode_0",
         "ingredient_id": "orange_juice",
@@ -12242,7 +12242,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cable-car::mode_0::lemon",
+        "id": "cable-car-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -12253,7 +12253,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "cable-car::mode_0::sugar_syrup",
+        "id": "cable-car-hero.jpg::mode_0::sugar_syrup",
         "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
         "variant_id": "mode_0",
         "ingredient_id": "sugar_syrup",
@@ -12367,7 +12367,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "daiquiri::base::rum",
+        "id": "daiquiri-hero.jpg::base::rum",
         "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
         "variant_id": "base",
         "ingredient_id": "rum",
@@ -12378,7 +12378,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "daiquiri::base::lime",
+        "id": "daiquiri-hero.jpg::base::lime",
         "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -12389,7 +12389,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "daiquiri::base::sugar_syrup",
+        "id": "daiquiri-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -12400,7 +12400,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "daiquiri::mode_0::rum",
+        "id": "daiquiri-hero.jpg::mode_0::rum",
         "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
         "variant_id": "mode_0",
         "ingredient_id": "rum",
@@ -12411,7 +12411,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "daiquiri::mode_0::lime",
+        "id": "daiquiri-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -12422,7 +12422,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "daiquiri::mode_0::ginger_ale",
+        "id": "daiquiri-hero.jpg::mode_0::ginger_ale",
         "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
         "variant_id": "mode_0",
         "ingredient_id": "ginger_ale",
@@ -12433,7 +12433,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "daiquiri::mode_1::lime",
+        "id": "daiquiri-hero.jpg::mode_1::lime",
         "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
         "variant_id": "mode_1",
         "ingredient_id": "lime",
@@ -12444,7 +12444,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "daiquiri::mode_1::sugar_syrup",
+        "id": "daiquiri-hero.jpg::mode_1::sugar_syrup",
         "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
         "variant_id": "mode_1",
         "ingredient_id": "sugar_syrup",
@@ -12455,7 +12455,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "daiquiri::mode_1::soda",
+        "id": "daiquiri-hero.jpg::mode_1::soda",
         "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
         "variant_id": "mode_1",
         "ingredient_id": "soda",
@@ -12560,7 +12560,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "mojito::base::rum",
+        "id": "mojito-hero.jpg::base::rum",
         "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
         "variant_id": "base",
         "ingredient_id": "rum",
@@ -12571,7 +12571,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "mojito::base::mint",
+        "id": "mojito-hero.jpg::base::mint",
         "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
         "variant_id": "base",
         "ingredient_id": "mint",
@@ -12582,7 +12582,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "mojito::base::lime",
+        "id": "mojito-hero.jpg::base::lime",
         "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -12593,7 +12593,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "mojito::base::sugar_syrup",
+        "id": "mojito-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -12604,7 +12604,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "mojito::base::soda",
+        "id": "mojito-hero.jpg::base::soda",
         "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
         "variant_id": "base",
         "ingredient_id": "soda",
@@ -12615,7 +12615,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "mojito::mode_0::rum",
+        "id": "mojito-hero.jpg::mode_0::rum",
         "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
         "variant_id": "mode_0",
         "ingredient_id": "rum",
@@ -12626,7 +12626,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "mojito::mode_0::mint",
+        "id": "mojito-hero.jpg::mode_0::mint",
         "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
         "variant_id": "mode_0",
         "ingredient_id": "mint",
@@ -12637,7 +12637,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "mojito::mode_0::lime",
+        "id": "mojito-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -12650,7 +12650,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "mojito::mode_0::cider",
+        "id": "mojito-hero.jpg::mode_0::cider",
         "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
         "variant_id": "mode_0",
         "ingredient_id": "cider",
@@ -12661,7 +12661,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "mojito::mode_1::mint",
+        "id": "mojito-hero.jpg::mode_1::mint",
         "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
         "variant_id": "mode_1",
         "ingredient_id": "mint",
@@ -12672,7 +12672,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "mojito::mode_1::lime",
+        "id": "mojito-hero.jpg::mode_1::lime",
         "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
         "variant_id": "mode_1",
         "ingredient_id": "lime",
@@ -12683,7 +12683,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "mojito::mode_1::cider",
+        "id": "mojito-hero.jpg::mode_1::cider",
         "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
         "variant_id": "mode_1",
         "ingredient_id": "cider",
@@ -12778,7 +12778,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pineapple-daiquiri::base::rum",
+        "id": "pineapple-daiquiri-hero.jpg::base::rum",
         "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "variant_id": "base",
         "ingredient_id": "rum",
@@ -12789,7 +12789,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "pineapple-daiquiri::base::apple_juice",
+        "id": "pineapple-daiquiri-hero.jpg::base::apple_juice",
         "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "variant_id": "base",
         "ingredient_id": "apple_juice",
@@ -12802,7 +12802,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pineapple-daiquiri::base::lime",
+        "id": "pineapple-daiquiri-hero.jpg::base::lime",
         "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -12813,7 +12813,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pineapple-daiquiri::base::sugar_syrup",
+        "id": "pineapple-daiquiri-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -12824,7 +12824,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pineapple-daiquiri::mode_0::rum",
+        "id": "pineapple-daiquiri-hero.jpg::mode_0::rum",
         "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "variant_id": "mode_0",
         "ingredient_id": "rum",
@@ -12835,7 +12835,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "pineapple-daiquiri::mode_0::apple_juice",
+        "id": "pineapple-daiquiri-hero.jpg::mode_0::apple_juice",
         "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "variant_id": "mode_0",
         "ingredient_id": "apple_juice",
@@ -12848,7 +12848,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pineapple-daiquiri::mode_0::coconut_milk",
+        "id": "pineapple-daiquiri-hero.jpg::mode_0::coconut_milk",
         "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "variant_id": "mode_0",
         "ingredient_id": "coconut_milk",
@@ -12859,7 +12859,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pineapple-daiquiri::mode_0::lime",
+        "id": "pineapple-daiquiri-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -12870,7 +12870,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pineapple-daiquiri::mode_0::soda",
+        "id": "pineapple-daiquiri-hero.jpg::mode_0::soda",
         "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "variant_id": "mode_0",
         "ingredient_id": "soda",
@@ -12881,7 +12881,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pineapple-daiquiri::mode_1::apple_juice",
+        "id": "pineapple-daiquiri-hero.jpg::mode_1::apple_juice",
         "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "variant_id": "mode_1",
         "ingredient_id": "apple_juice",
@@ -12894,7 +12894,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pineapple-daiquiri::mode_1::lime",
+        "id": "pineapple-daiquiri-hero.jpg::mode_1::lime",
         "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "variant_id": "mode_1",
         "ingredient_id": "lime",
@@ -12905,7 +12905,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pineapple-daiquiri::mode_1::sugar_syrup",
+        "id": "pineapple-daiquiri-hero.jpg::mode_1::sugar_syrup",
         "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "variant_id": "mode_1",
         "ingredient_id": "sugar_syrup",
@@ -12916,7 +12916,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "pineapple-daiquiri::mode_1::soda",
+        "id": "pineapple-daiquiri-hero.jpg::mode_1::soda",
         "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "variant_id": "mode_1",
         "ingredient_id": "soda",
@@ -13017,7 +13017,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-punch::base::rum",
+        "id": "rum-punch-hero.jpg::base::rum",
         "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
         "variant_id": "base",
         "ingredient_id": "rum",
@@ -13028,7 +13028,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "rum-punch::base::orange_juice",
+        "id": "rum-punch-hero.jpg::base::orange_juice",
         "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
         "variant_id": "base",
         "ingredient_id": "orange_juice",
@@ -13039,7 +13039,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-punch::base::cranberry_juice",
+        "id": "rum-punch-hero.jpg::base::cranberry_juice",
         "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
         "variant_id": "base",
         "ingredient_id": "cranberry_juice",
@@ -13052,7 +13052,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-punch::base::lime",
+        "id": "rum-punch-hero.jpg::base::lime",
         "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
         "variant_id": "base",
         "ingredient_id": "lime",
@@ -13063,7 +13063,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-punch::base::sugar_syrup",
+        "id": "rum-punch-hero.jpg::base::sugar_syrup",
         "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
         "variant_id": "base",
         "ingredient_id": "sugar_syrup",
@@ -13074,7 +13074,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-punch::mode_0::orange_juice",
+        "id": "rum-punch-hero.jpg::mode_0::orange_juice",
         "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
         "variant_id": "mode_0",
         "ingredient_id": "orange_juice",
@@ -13085,7 +13085,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-punch::mode_0::cranberry_juice",
+        "id": "rum-punch-hero.jpg::mode_0::cranberry_juice",
         "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
         "variant_id": "mode_0",
         "ingredient_id": "cranberry_juice",
@@ -13096,7 +13096,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-punch::mode_0::lime",
+        "id": "rum-punch-hero.jpg::mode_0::lime",
         "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
         "variant_id": "mode_0",
         "ingredient_id": "lime",
@@ -13107,7 +13107,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "rum-punch::mode_0::cider",
+        "id": "rum-punch-hero.jpg::mode_0::cider",
         "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
         "variant_id": "mode_0",
         "ingredient_id": "cider",
@@ -13120,7 +13120,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "xyz-between-the-sheets::base::rum",
+        "id": "xyz-between-the-sheets-hero.jpg::base::rum",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "base",
         "ingredient_id": "rum",
@@ -13131,7 +13131,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "xyz-between-the-sheets::base::cointreau",
+        "id": "xyz-between-the-sheets-hero.jpg::base::cointreau",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "base",
         "ingredient_id": "cointreau",
@@ -13142,7 +13142,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "xyz-between-the-sheets::base::lemon",
+        "id": "xyz-between-the-sheets-hero.jpg::base::lemon",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "base",
         "ingredient_id": "lemon",
@@ -13153,7 +13153,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "xyz-between-the-sheets::mode_0::calvados",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_0::calvados",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_0",
         "ingredient_id": "calvados",
@@ -13164,7 +13164,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "xyz-between-the-sheets::mode_0::rum",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_0::rum",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_0",
         "ingredient_id": "rum",
@@ -13175,7 +13175,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "xyz-between-the-sheets::mode_0::cointreau",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_0::cointreau",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_0",
         "ingredient_id": "cointreau",
@@ -13186,7 +13186,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "xyz-between-the-sheets::mode_0::lemon",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_0::lemon",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_0",
         "ingredient_id": "lemon",
@@ -13197,7 +13197,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "xyz-between-the-sheets::mode_1::rum",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_1::rum",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_1",
         "ingredient_id": "rum",
@@ -13208,7 +13208,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "xyz-between-the-sheets::mode_1::cointreau",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_1::cointreau",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_1",
         "ingredient_id": "cointreau",
@@ -13219,7 +13219,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "xyz-between-the-sheets::mode_1::amaretto",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_1::amaretto",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_1",
         "ingredient_id": "amaretto",
@@ -13230,7 +13230,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "xyz-between-the-sheets::mode_1::lime",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_1::lime",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_1",
         "ingredient_id": "lime",
@@ -13241,7 +13241,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "xyz-between-the-sheets::mode_1::sugar_syrup",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_1::sugar_syrup",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_1",
         "ingredient_id": "sugar_syrup",
@@ -13252,7 +13252,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "xyz-between-the-sheets::mode_2::rum",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_2::rum",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_2",
         "ingredient_id": "rum",
@@ -13263,7 +13263,7 @@
         "is_alcoholic": true
       },
       {
-        "id": "xyz-between-the-sheets::mode_2::tonic",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_2::tonic",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_2",
         "ingredient_id": "tonic",
@@ -13274,7 +13274,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "xyz-between-the-sheets::mode_2::lime",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_2::lime",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_2",
         "ingredient_id": "lime",
@@ -13285,7 +13285,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "xyz-between-the-sheets::mode_3::orange_juice",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_3::orange_juice",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_3",
         "ingredient_id": "orange_juice",
@@ -13296,7 +13296,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "xyz-between-the-sheets::mode_3::lemon",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_3::lemon",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_3",
         "ingredient_id": "lemon",
@@ -13307,7 +13307,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "xyz-between-the-sheets::mode_3::sugar_syrup",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_3::sugar_syrup",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_3",
         "ingredient_id": "sugar_syrup",
@@ -13318,7 +13318,7 @@
         "is_alcoholic": false
       },
       {
-        "id": "xyz-between-the-sheets::mode_3::soda",
+        "id": "xyz-between-the-sheets-hero.jpg::mode_3::soda",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "variant_id": "mode_3",
         "ingredient_id": "soda",
@@ -17415,14 +17415,14 @@
         "scope": "base"
       },
       {
-        "id": "amaretto-sour::amaretto",
+        "id": "amaretto-sour-hero.jpg::amaretto",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "spirit_id": "amaretto",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "amaretto-sour::kahlua",
+        "id": "amaretto-sour-hero.jpg::kahlua",
         "cocktail_id": "recipe/liqueur/RECIPE_AMARETTO_SOUR.md",
         "spirit_id": "kahlua",
         "is_primary": false,
@@ -17436,14 +17436,14 @@
         "scope": "base"
       },
       {
-        "id": "cointreau-fizz::cointreau",
+        "id": "cointreau-fizz-hero.jpg::cointreau",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_FIZZ.md",
         "spirit_id": "cointreau",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "cointreau-mule::cointreau",
+        "id": "cointreau-mule-hero.jpg::cointreau",
         "cocktail_id": "recipe/liqueur/RECIPE_COINTREAU_MULE.md",
         "spirit_id": "cointreau",
         "is_primary": true,
@@ -17492,14 +17492,14 @@
         "scope": "base"
       },
       {
-        "id": "kahlua-sour::vodka",
+        "id": "kahlua-sour-hero.jpg::vodka",
         "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
         "spirit_id": "vodka",
         "is_primary": false,
         "scope": "variant"
       },
       {
-        "id": "kahlua-sour::kahlua",
+        "id": "kahlua-sour-hero.jpg::kahlua",
         "cocktail_id": "recipe/liqueur/RECIPE_KAHLUA_SOUR.md",
         "spirit_id": "kahlua",
         "is_primary": true,
@@ -17555,14 +17555,14 @@
         "scope": "base"
       },
       {
-        "id": "cable-car::rum",
+        "id": "cable-car-hero.jpg::rum",
         "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
         "spirit_id": "rum",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "cable-car::cointreau",
+        "id": "cable-car-hero.jpg::cointreau",
         "cocktail_id": "recipe/rum/RECIPE_CABLE_CAR.md",
         "spirit_id": "cointreau",
         "is_primary": false,
@@ -17576,7 +17576,7 @@
         "scope": "base"
       },
       {
-        "id": "daiquiri::rum",
+        "id": "daiquiri-hero.jpg::rum",
         "cocktail_id": "recipe/rum/RECIPE_DAIQUIRI.md",
         "spirit_id": "rum",
         "is_primary": true,
@@ -17597,7 +17597,7 @@
         "scope": "base"
       },
       {
-        "id": "mojito::rum",
+        "id": "mojito-hero.jpg::rum",
         "cocktail_id": "recipe/rum/RECIPE_MOJITO.md",
         "spirit_id": "rum",
         "is_primary": true,
@@ -17611,7 +17611,7 @@
         "scope": "base"
       },
       {
-        "id": "pineapple-daiquiri::rum",
+        "id": "pineapple-daiquiri-hero.jpg::rum",
         "cocktail_id": "recipe/rum/RECIPE_PINEAPPLE_DAIQUIRI.md",
         "spirit_id": "rum",
         "is_primary": true,
@@ -17625,35 +17625,35 @@
         "scope": "base"
       },
       {
-        "id": "rum-punch::rum",
+        "id": "rum-punch-hero.jpg::rum",
         "cocktail_id": "recipe/rum/RECIPE_RUM_PUNCH.md",
         "spirit_id": "rum",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "xyz-between-the-sheets::rum",
+        "id": "xyz-between-the-sheets-hero.jpg::rum",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "spirit_id": "rum",
         "is_primary": true,
         "scope": "base"
       },
       {
-        "id": "xyz-between-the-sheets::calvados",
+        "id": "xyz-between-the-sheets-hero.jpg::calvados",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "spirit_id": "calvados",
         "is_primary": false,
         "scope": "variant"
       },
       {
-        "id": "xyz-between-the-sheets::cointreau",
+        "id": "xyz-between-the-sheets-hero.jpg::cointreau",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "spirit_id": "cointreau",
         "is_primary": false,
         "scope": "base"
       },
       {
-        "id": "xyz-between-the-sheets::amaretto",
+        "id": "xyz-between-the-sheets-hero.jpg::amaretto",
         "cocktail_id": "recipe/rum/RECIPE_XYZ_BETWEEN_THE_SHEETS.md",
         "spirit_id": "amaretto",
         "is_primary": false,

@@ -2,7 +2,7 @@
 
 보유하신 **럼(Rum), 코인트로(Cointreau), 깔바도스(Calvados), 디사론노(아마레또)**의 매력을 200% 끌어올리는 클래식 럼 칵테일 컬렉션! 알파벳 마지막 세 글자처럼 "더 이상 좋을 수 없는 완벽한 한 잔"이라는 뜻의 **X.Y.Z.(기본 · 럼+코인트로+레몬)**부터, IBA 공식 칵테일 **비트윈 더 시츠(Between the Sheets · 깔바도스+럼+코인트로+레몬)**, 디사론노로 오르자트 아몬드 향을 살린 **홈바 마이 타이(Mai Tai)**, 가볍게 즐기는 **럼 토닉(Rum & Tonic)**까지 한 번에 지원합니다.
 
-![X.Y.Z. & 비트윈 더 시츠 완성 일러스트](../../docs/images/recipes/xyz-between-the-sheets-hero.svg)
+![X.Y.Z. & 비트윈 더 시츠 완성 사진](../../docs/images/recipes/xyz-between-the-sheets-hero.jpg)
 
 ---
 

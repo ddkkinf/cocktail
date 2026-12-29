@@ -2,7 +2,7 @@
 
 1996년 샌프란시스코 스타라이트 룸의 거장 토니 아부-가님이 창작한 현대 클래식 **케이블 카(Cable Car)**! 보유하신 **럼 + 코인트로 + 생레몬즙 + 심플시럽**에 시나몬 슈가 리밍을 더해 사워 칵테일의 신세계를 열어줍니다.
 
-![케이블 카 (Cable Car) 완성 일러스트](../../docs/images/recipes/cable-car-hero.svg)
+![케이블 카 (Cable Car) 완성 사진](../../docs/images/recipes/cable-car-hero.jpg)
 
 ---
 

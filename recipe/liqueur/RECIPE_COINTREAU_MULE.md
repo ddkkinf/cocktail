@@ -2,7 +2,7 @@
 
 프랑스 **코인트로(Cointreau) 공식 사이트 추천 레시피 코인트로 뮬(Cointreau Mule)**! 보유하신 **코인트로 + 생라임즙 + 차가운 진저에일(또는 진저비어)** 3가지 재료만으로 오렌지 껍질의 화사한 향과 생강의 알싸함이 폭발하는 뮬을 2분 만에 완성합니다.
 
-![코인트로 뮬 (Cointreau Mule) 완성 일러스트](../../docs/images/recipes/cointreau-mule-hero.svg)
+![코인트로 뮬 (Cointreau Mule) 완성 사진](../../docs/images/recipes/cointreau-mule-hero.jpg)
 
 ---
 
